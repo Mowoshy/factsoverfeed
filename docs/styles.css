@@ -150,7 +150,6 @@ button { font: inherit; cursor: pointer; }
 .stat-row { display: flex; align-items: center; gap: 14px; }
 .figures { display: flex; gap: 2px; }
 .figures svg { width: 19px; height: 48px; fill: var(--green-700); }
-.figures.single svg { width: 32px; height: 80px; }
 .figures .ghost { fill: var(--line); }
 
 .polaroid-row { flex: none; display: grid; grid-template-columns: repeat(4, 34px); gap: 6px; }
