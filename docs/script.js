@@ -102,21 +102,15 @@ POSTS.forEach((post) => {
 });
 quiz.append(score);
 
-// Fade posts in as they scroll into view
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('seen');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.12 });
+// Fade sections in once they're well into view, and reset them on the way out so they fade again
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => entry.target.classList.toggle('seen', entry.isIntersecting));
+}, { rootMargin: '0px 0px -22% 0px' });
 
-  document.querySelectorAll('.post, .quiz-card, .stat, .promise, .about, .sources').forEach((element) => {
-    element.classList.add('reveal');
-    observer.observe(element);
-  });
-}
+document.querySelectorAll('.reveal, .stories, #check, #between, #spot .section-head, #numbers .section-head, .quiz-card, .stat, .promise, .about, .sources').forEach((element) => {
+  element.classList.add('reveal');
+  observer.observe(element);
+});
 
 // Share
 document.getElementById('share').addEventListener('click', async () => {

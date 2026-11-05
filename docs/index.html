@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
@@ -34,7 +35,7 @@
 <main id="top" class="feed">
 
   <!-- Hero: mirrors the first slide of the carousel -->
-  <section class="hero photo" style="--img:url('https://images.unsplash.com/photo-1653762379954-8943c787e78b?w=1080&q=75&auto=format&fit=crop')">
+  <section class="hero photo reveal" style="--img:url('https://images.unsplash.com/photo-1653762379954-8943c787e78b?w=1080&q=75&auto=format&fit=crop')">
     <div class="photo-text">
       <span class="pill">GLP-1 Facts</span>
       <h1>You've seen the before and after. <em>But what happened in between?</em></h1>
@@ -117,15 +118,9 @@
     </header>
     <div class="stats">
       <article class="stat">
-        <div class="polaroids" role="img" aria-label="Eight polaroids for user posts beside one polaroid for a healthcare professional post">
-          <div>
-            <div class="polaroid-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <small>Users</small>
-          </div>
-          <div>
-            <div class="polaroid-row"><i></i></div>
-            <small>Healthcare professional</small>
-          </div>
+        <div class="stat-row">
+          <div class="polaroid-row" role="img" aria-label="Eight polaroids, one tinted green"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="tint"></i></div>
+          <b>8 to 1</b>
         </div>
         <p>In a sample of 50 Instagram posts tagged #ozempic, users taking the drug made 8 posts for every 1 from a healthcare professional.</p>
         <a href="#s-propfe">Propfe &amp; Seifert, 2026</a>
