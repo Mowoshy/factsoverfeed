@@ -274,7 +274,16 @@ document.querySelectorAll('[data-twinkles]').forEach((host, h) => {
   for (let i = 0; i < n; i++) {
     const [x, y, s] = TWINKLE_SPOTS[(i + h * 5) % TWINKLE_SPOTS.length];
     const tone = (i + h) % 4 === 1 ? ' lav' : (i + h) % 7 === 3 ? ' blue' : '';
-    host.prepend(deco('twinkle' + tone, '0 0 100 100', SPARK, `left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:${-(i * 0.7) % 3.6}s;animation-duration:${3 + (i % 4) * 0.6}s`));
+    const size = Math.round(Math.max(18, s * 1.9)); // bigger sparkles
+    const star = deco('twinkle' + tone, '0 0 100 100', SPARK, `left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${-(i * 0.7) % 3.6}s;animation-duration:${3 + (i % 4) * 0.6}s`);
+    if (i % 3 === 0) { // every third one gets a smaller diagonal glint: an eight-point starburst
+      const glint = document.createElementNS(SVGNS, 'path');
+      glint.setAttribute('d', SPARK);
+      glint.setAttribute('class', 'glint');
+      glint.setAttribute('transform', 'rotate(45 50 50) scale(.6) translate(33 33)');
+      star.append(glint);
+    }
+    host.prepend(star);
   }
 });
 
