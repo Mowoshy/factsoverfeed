@@ -286,3 +286,142 @@ sup a { font-size: 12px; font-weight: 800; text-decoration: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .menu, .bar span { transition: none; }
 }
+
+/* ===== Landing page (index.html): grainy blue gradients, stickers, sparkles ===== */
+.lp { --lp-deep: #1764f0; --lp-mid: #2b7df5; --lp-pale: #eaf4ff; --display: "Unbounded", "League Spartan", sans-serif; }
+
+/* Film-grain overlay */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .22; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Giant ghosted words behind sections */
+.lp-ghost {
+  position: absolute; left: 50%; top: 4%; z-index: -1; transform: translateX(-50%) rotate(-8deg);
+  font: 900 46vw/1 var(--display); letter-spacing: -.04em; color: rgba(255,255,255,.16); white-space: nowrap; pointer-events: none;
+}
+.lp-ghost-bottom { top: auto; bottom: -4vw; transform: translateX(-50%); color: rgba(255,255,255,.1); font-size: 34vw; }
+
+/* Sparkles */
+.sparkle { position: absolute; z-index: 0; fill: #fff; filter: drop-shadow(0 0 14px rgba(255,255,255,.9)); animation: twinkle 3.2s ease-in-out infinite; }
+.sparkle.s1 { width: 64px; height: 64px; top: 64px; right: 7%; }
+.sparkle.s2 { width: 30px; height: 30px; top: 44%; left: 5%; animation-delay: -1s; }
+.sparkle.s3 { width: 44px; height: 44px; top: 58%; right: 4%; fill: #cfe8ff; animation-delay: -2s; }
+.sparkle.s4 { width: 42px; height: 42px; top: 28px; right: 8%; fill: #8fc8ff; filter: drop-shadow(0 0 10px rgba(43,155,255,.6)); }
+@keyframes twinkle { 50% { transform: scale(.75) rotate(12deg); opacity: .7; } }
+
+/* Scalloped stickers */
+.sticker { position: relative; display: grid; place-items: center; }
+.sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 14px rgba(10,40,120,.3)); }
+.sticker span { position: relative; font: 900 13px/1.05 var(--display); color: var(--blue-700); text-align: center; text-transform: uppercase; }
+.lp-sticker { position: absolute; top: 26px; left: 6%; z-index: 2; width: 92px; height: 92px; transform: rotate(-14deg); }
+.sticker.num { width: 60px; height: 60px; margin-bottom: 14px; }
+.sticker.num span { font-size: 22px; }
+.lp-light .sticker.num span { color: #fff; }
+
+/* Hero */
+.lp-hero {
+  overflow: hidden; padding: 30px 0 0; text-align: center; color: #fff;
+  background: linear-gradient(180deg, var(--lp-deep) 0%, var(--blue) 46%, #bfe0ff 76%, var(--lp-pale) 100%);
+}
+.lp-hero-inner { position: relative; z-index: 1; }
+.lp-brand { font: 700 11px/1 var(--display); letter-spacing: .22em; opacity: .9; }
+.lp-hero h1 { margin-top: 108px; }
+.lp-pre { display: block; font: 700 clamp(18px, 5.2vw, 28px)/1.2 var(--display); }
+.lp-display {
+  display: block; margin-top: 8px; font: 900 clamp(66px, 20vw, 168px)/.88 var(--display); letter-spacing: -.035em;
+  text-shadow: 0 6px 30px rgba(10,60,180,.35);
+}
+.lp-lede { margin-top: 22px; font: 700 clamp(19px, 5vw, 26px)/1.3 var(--display); color: var(--dark-900); }
+.lp-lede b { color: var(--blue-700); }
+.lp-meta { margin-top: 10px; font-weight: 800; font-size: 15px; letter-spacing: .02em; color: var(--blue-700); }
+.lp-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 640px; margin: 30px auto 0; }
+.lp-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 6px 56px;
+  border-radius: 24px 24px 0 0; color: #fff; text-decoration: none;
+  background: linear-gradient(180deg, var(--lp-deep) 0%, var(--blue) 45%, rgba(234,244,255,0) 100%);
+}
+.lp-tile span { font: 700 clamp(15px, 4.2vw, 22px)/1.15 var(--display); }
+.lp-tile small { font-size: 12px; font-weight: 700; opacity: .9; }
+.lp-tile:hover span, .lp-tile:focus-visible span { text-decoration: underline; }
+
+/* Section 1: bright blue */
+.lp-blue {
+  overflow: hidden; padding: 64px 0 120px; color: #fff;
+  background: linear-gradient(180deg, var(--lp-deep), var(--lp-mid));
+}
+.lp-split { display: grid; gap: 36px; }
+.lp-split > * { min-width: 0; }
+.lp h2 { font: 700 clamp(26px, 7.4vw, 40px)/1.15 var(--display); letter-spacing: -.01em; }
+.lp h2.blue { color: var(--blue-700); }
+.lp-body { margin-top: 14px; font-size: 19px; line-height: 1.4; font-weight: 600; }
+.lp-body sup a { color: inherit; }
+.lp-small { margin-top: 10px; font-size: 15px; opacity: .88; }
+.lp-small.dark { color: var(--muted); opacity: 1; }
+.lp-pill-btn {
+  display: inline-block; margin-top: 22px; padding: 15px 26px 12px; border: 0; border-radius: 99px;
+  background: #fff; color: var(--blue-700); font: 700 16px/1 var(--display); text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0,30,110,.28);
+}
+.lp-pill-btn:active { transform: translateY(2px); }
+
+/* Tilted "coupon" cards */
+.lp-stack { position: relative; height: 380px; max-width: 360px; width: 100%; margin: 0 auto; }
+.coupon {
+  position: absolute; width: 220px; padding: 22px 20px; border-radius: 24px; color: var(--blue-700);
+  background: linear-gradient(140deg, #fff 52%, #cfe6ff); box-shadow: 0 20px 40px rgba(0,25,90,.32);
+}
+.coupon b { display: block; font: 900 23px/1 var(--display); letter-spacing: -.02em; }
+.coupon span { display: block; margin-top: 10px; font-weight: 700; font-size: 14px; color: var(--dark-800); }
+.coupon.c1 { top: 0; left: 22%; transform: rotate(24deg); }
+.coupon.c2 { top: 128px; left: 2%; transform: rotate(-16deg); }
+.coupon.c3 { top: 248px; left: 18%; transform: rotate(-26deg); }
+
+/* Arrow steps */
+.lp-arrows { display: flex; justify-content: center; align-items: flex-start; gap: 4px; }
+.arrow { position: relative; display: grid; place-items: start center; width: 84px; height: 120px; padding-top: 18px; }
+.arrow::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  clip-path: polygon(26% 0, 74% 0, 74% 60%, 100% 60%, 50% 100%, 0 60%, 26% 60%);
+}
+.arrow.a1::before { background: linear-gradient(180deg, rgba(14,56,170,0), #1450d6); }
+.arrow.a2::before { background: linear-gradient(180deg, rgba(14,56,170,.2), #0f3fb2); }
+.arrow.a3::before { background: linear-gradient(180deg, rgba(10,42,128,.3), #0a2a80); }
+.arrow span { font: 700 13px/1.15 var(--display); text-align: center; }
+.plus { display: grid; place-items: center; flex: none; width: 26px; height: 26px; margin-top: 40px; border: 2px solid #fff; border-radius: 50%; font-weight: 800; line-height: 1; }
+
+/* Section 2: pale with search pill */
+.lp-light { position: relative; padding: 64px 0 72px; background: var(--lp-pale); }
+.lp-search {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; align-self: center;
+  padding: 22px 26px 20px 32px; border: 4px solid var(--blue); border-radius: 99px;
+  background: linear-gradient(90deg, #fff, #dcefff); color: var(--blue-700); text-decoration: none;
+  font: 700 clamp(18px, 5vw, 24px)/1 var(--display);
+  box-shadow: inset 0 0 0 4px #fff, 0 14px 34px rgba(43,155,255,.28);
+}
+.lp-search svg { flex: none; width: 32px; height: 32px; }
+
+/* Section 3: about */
+.lp-about {
+  overflow: hidden; padding: 72px 0 80px; color: #fff;
+  background: linear-gradient(180deg, var(--lp-pale) 0%, var(--blue) 32%, var(--lp-deep) 100%);
+}
+.lp-about .lp-copy { padding-top: 40px; }
+.lp-about .status { color: #fff; }
+.lp-logo { display: block; width: 170px; height: auto; margin: 0 auto; border-radius: 22px; transform: rotate(6deg); box-shadow: 0 20px 44px rgba(0,25,90,.35); }
+
+@media (min-width: 720px) {
+  .lp-ghost { font-size: 30vw; }
+  .lp-sticker { top: 40px; left: 12%; width: 110px; height: 110px; }
+  .lp-split { grid-template-columns: 1fr 1fr; align-items: center; }
+  .lp-blue .lp-split { grid-template-columns: 1.1fr 1fr 150px; }
+  .lp-arrows { flex-direction: column; align-items: center; gap: 0; }
+  .arrow { width: 140px; height: 140px; padding-top: 30px; }
+  .arrow span { font-size: 16px; }
+  .plus { margin: -8px 0; position: relative; z-index: 1; }
+  .lp-logo { width: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .sparkle { animation: none; } }
