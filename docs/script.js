@@ -328,6 +328,48 @@ if (spinner) {
   requestAnimationFrame(loop);
 }
 
+// Example social posts: like (button or double-tap), save, comments, and an inline "what is this?" guess
+const LABELS = { story: 'a personal story', ad: 'a promotion', evidence: 'medical evidence' };
+document.querySelectorAll('.ig-post').forEach((post) => {
+  const likeBtn = post.querySelector('.like');
+  const count = post.querySelector('.ig-likes .n');
+  const media = post.querySelector('.ig-media');
+  const setLike = (on) => {
+    likeBtn.setAttribute('aria-pressed', String(on));
+    const n = Number(count.dataset.n) + (on ? 1 : 0);
+    count.textContent = n.toLocaleString('en-CA');
+  };
+  likeBtn.addEventListener('click', () => setLike(likeBtn.getAttribute('aria-pressed') !== 'true'));
+  media.addEventListener('dblclick', () => {
+    setLike(true);
+    media.classList.remove('pop'); void media.offsetWidth; media.classList.add('pop');
+  });
+  post.querySelector('.save').addEventListener('click', (e) => {
+    const b = e.currentTarget;
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+  });
+  const commentBtn = post.querySelector('.comment');
+  const comments = post.querySelector('.ig-comments');
+  commentBtn.addEventListener('click', () => {
+    comments.hidden = !comments.hidden;
+    commentBtn.setAttribute('aria-expanded', String(!comments.hidden));
+  });
+  const verdict = post.querySelector('.ig-verdict');
+  const opts = [...post.querySelectorAll('.ig-opts button')];
+  opts.forEach((b) => b.addEventListener('click', () => {
+    const right = b.dataset.pick === post.dataset.answer;
+    opts.forEach((o) => {
+      o.disabled = true;
+      if (o.dataset.pick === post.dataset.answer) o.classList.add('correct');
+    });
+    if (!right) b.classList.add('wrong');
+    verdict.innerHTML = '';
+    const head = document.createElement('b');
+    head.textContent = right ? 'You spotted it. ' : `Not quite: it's ${LABELS[post.dataset.answer]}. `;
+    verdict.append(head, post.dataset.why);
+  }));
+});
+
 // Fade sections in as they scroll into view
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
