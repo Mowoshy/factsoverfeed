@@ -262,6 +262,25 @@ const CLOUD_SPOTS = [[-6, 62, 150, 30], [74, 14, 120, -30], [80, 74, 170, 40], [
 const SPARK = 'M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z';
 const TWINKLE_SPOTS = [[8, 12, 22], [90, 8, 14], [22, 34, 10], [70, 28, 26], [94, 46, 12], [4, 54, 16], [32, 70, 12],
   [60, 62, 18], [84, 84, 22], [14, 88, 14], [50, 16, 10], [40, 46, 8], [76, 52, 10], [26, 6, 12], [64, 92, 12], [96, 70, 18]];
+// Little confetti puff of hearts and sparkles around a cloud when it changes shape
+const burst = (host, cloud, shape) => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const h = host.getBoundingClientRect(), c = cloud.getBoundingClientRect();
+  const cx = c.left - h.left + c.width / 2, cy = c.top - h.top + c.height / 2;
+  const bits = shape === 'heart' ? ['♥', '♥', '✦', '♥', '✧', '♥', '✦', '♥'] : shape === 'cat' ? ['✦', '♥', '✧', '✦', 'ᐢ', '✦', '♥', '✧'] : ['✦', '✧', '✦', '✧', '✦', '✧'];
+  bits.forEach((ch, i) => {
+    const s = document.createElement('span');
+    s.className = 'puff' + (ch === '♥' ? ' heart' : '');
+    s.textContent = ch;
+    s.setAttribute('aria-hidden', 'true');
+    const angle = (i / bits.length) * Math.PI * 2 + Math.random() * 0.6;
+    const dist = 40 + Math.random() * 40;
+    s.style.cssText = `left:${cx}px;top:${cy}px;--dx:${Math.cos(angle) * dist}px;--dy:${Math.sin(angle) * dist - 30}px;--rot:${(Math.random() - 0.5) * 80}deg;--size:${12 + Math.random() * 12}px;animation-delay:${Math.random() * 0.08}s`;
+    host.append(s);
+    setTimeout(() => s.remove(), 1300);
+  });
+};
+
 // Tap a cloud and it pops into a heart or a cat face; tap again to turn it back into a cloud
 const HEART = 'M60 56C22 33 25 7 45 8c8 .5 12 6 15 11 3-5 7-10.5 15-11 20-1 23 25-15 48Z';
 const CAT = 'M38 57c-7 0-11-5-11-13V19l8-14 11 12c9-3 19-3 28 0L85 5l8 14v25c0 8-4 13-11 13Z';
@@ -282,8 +301,9 @@ document.querySelectorAll('[data-clouds]').forEach((host, h) => {
         if (next === 'cat') cloud.insertAdjacentHTML('beforeend', CAT_FACE);
         cloud.dataset.shape = next;
         cloud.setAttribute('class', `cloud morphing${next ? ' is-' + next : ''}`);
-      }, 200);
-      setTimeout(() => cloud.classList.remove('morphing'), 650);
+        burst(host, cloud, next);
+      }, 260);
+      setTimeout(() => cloud.classList.remove('morphing'), 900);
     });
     host.prepend(cloud);
   }
