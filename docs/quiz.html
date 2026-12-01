@@ -11,13 +11,29 @@
 <link rel="icon" type="image/png" href="badge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
-<body>
+<body class="lp">
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- Shared shapes: scalloped sticker + four-point sparkle -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="scallop" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40"/>
+      <g id="bump"><circle cx="50" cy="11" r="9"/></g>
+      <use href="#bump" transform="rotate(22.5 50 50)"/><use href="#bump" transform="rotate(45 50 50)"/><use href="#bump" transform="rotate(67.5 50 50)"/>
+      <use href="#bump" transform="rotate(90 50 50)"/><use href="#bump" transform="rotate(112.5 50 50)"/><use href="#bump" transform="rotate(135 50 50)"/>
+      <use href="#bump" transform="rotate(157.5 50 50)"/><use href="#bump" transform="rotate(180 50 50)"/><use href="#bump" transform="rotate(202.5 50 50)"/>
+      <use href="#bump" transform="rotate(225 50 50)"/><use href="#bump" transform="rotate(247.5 50 50)"/><use href="#bump" transform="rotate(270 50 50)"/>
+      <use href="#bump" transform="rotate(292.5 50 50)"/><use href="#bump" transform="rotate(315 50 50)"/><use href="#bump" transform="rotate(337.5 50 50)"/>
+    </symbol>
+    <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z"/></symbol>
+    <linearGradient id="sticker-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd0ff"/></linearGradient>
+  </defs>
+</svg>
 <header class="topbar">
   <a class="logo" href="./"><img src="badge.png" alt="" width="30" height="30"><span>Fact<em>Over</em>Feed</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
@@ -33,10 +49,14 @@
 
 <main id="main">
 
-  <section class="page-hero">
+  <section class="lp-page-hero grain">
+    <span class="lp-ghost" aria-hidden="true">QUIZ</span>
+    <svg class="sparkle s1" aria-hidden="true"><use href="#sparkle"/></svg>
+    <svg class="sparkle s2" aria-hidden="true"><use href="#sparkle"/></svg>
     <div class="wrap">
-      <h1>Take the quiz</h1>
-      <p>to test how well you can spot the post</p>
+      <p class="lp-brand">FACT OVER FEED · TAKE THE QUIZ</p>
+      <div class="sticker lp-sticker" aria-hidden="true"><svg><use href="#scallop" fill="url(#sticker-fill)"/></svg><span>7<br>posts<br>2 min</span></div>
+      <h1><span class="lp-display sm">SPOT<br>THE POST</span><span class="lp-sub">Story, ad, or actual evidence?</span></h1>
     </div>
   </section>
 

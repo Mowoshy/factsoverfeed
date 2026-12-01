@@ -424,4 +424,129 @@ sup a { font-size: 12px; font-weight: 800; text-decoration: none; }
   .lp-logo { width: 220px; }
 }
 
+/* ===== Home page scroll animation =====
+   script.js writes --p (0→1) onto each [data-scroll] element as it moves through the viewport.
+   Individual translate/rotate/scale properties are used so they stack on top of existing transforms. */
+
+/* Load-in: hero text rises in sequence */
+@keyframes rise { from { opacity: 0; translate: 0 30px; } }
+@keyframes pop { from { opacity: 0; scale: .4; rotate: -40deg; } }
+.lp-hero .lp-brand { animation: rise .7s ease-out backwards; }
+.lp-hero .lp-pre { animation: rise .7s .1s ease-out backwards; }
+.lp-hero .lp-display { animation: rise .9s .2s cubic-bezier(.2,.7,.2,1) backwards; }
+.lp-hero .lp-lede { animation: rise .7s .4s ease-out backwards; }
+.lp-hero .lp-meta { animation: rise .7s .5s ease-out backwards; }
+.lp-hero .lp-tile { animation: rise .7s ease-out backwards; }
+.lp-hero .lp-tile:nth-child(1) { animation-delay: .6s; }
+.lp-hero .lp-tile:nth-child(2) { animation-delay: .72s; }
+.lp-hero .lp-tile:nth-child(3) { animation-delay: .84s; }
+.lp-hero .lp-sticker svg, .lp-hero .lp-sticker span { animation: pop .8s .5s cubic-bezier(.3,1.6,.5,1) backwards; }
+
+/* Hero parallax as it scrolls away */
+.lp-hero .lp-display { translate: 0 calc(var(--p, 0) * -70px); scale: calc(1 - var(--p, 0) * .14); }
+.lp-hero .lp-ghost { translate: calc(var(--p, 0) * -30vw) 0; }
+.lp-hero .lp-sticker { rotate: calc(var(--p, 0) * 160deg); translate: 0 calc(var(--p, 0) * 40px); }
+.lp-hero .sparkle.s1 { translate: 0 calc(var(--p, 0) * 160px); }
+.lp-hero .sparkle.s2 { translate: calc(var(--p, 0) * 60px) calc(var(--p, 0) * -80px); }
+.lp-hero .sparkle.s3 { translate: calc(var(--p, 0) * -50px) calc(var(--p, 0) * 120px); }
+
+/* Section 1: ghost word drifts, cards fly in one by one, arrows drop in order */
+.lp-blue .lp-ghost-bottom { translate: calc((.5 - var(--p, .5)) * 60vw) 0; }
+.lp-stack { --c1: clamp(0, var(--p, 1) * 2.2, 1); --c2: clamp(0, var(--p, 1) * 2.2 - .35, 1); --c3: clamp(0, var(--p, 1) * 2.2 - .7, 1); }
+.coupon.c1 { opacity: var(--c1); translate: calc((1 - var(--c1)) * 110vw) calc((1 - var(--c1)) * -60px); rotate: calc((1 - var(--c1)) * 50deg); }
+.coupon.c2 { opacity: var(--c2); translate: calc((1 - var(--c2)) * -110vw) 0; rotate: calc((1 - var(--c2)) * -50deg); }
+.coupon.c3 { opacity: var(--c3); translate: calc((1 - var(--c3)) * 110vw) calc((1 - var(--c3)) * 60px); rotate: calc((1 - var(--c3)) * 40deg); }
+.lp-arrows { --a1: clamp(0, var(--p, 1) * 2.4, 1); --a2: clamp(0, var(--p, 1) * 2.4 - .5, 1); --a3: clamp(0, var(--p, 1) * 2.4 - 1, 1); }
+.arrow.a1 { opacity: var(--a1); translate: 0 calc((1 - var(--a1)) * -40px); }
+.arrow.a2 { opacity: var(--a2); translate: 0 calc((1 - var(--a2)) * -40px); }
+.arrow.a3 { opacity: var(--a3); translate: 0 calc((1 - var(--a3)) * -40px); }
+.lp-arrows .plus:nth-child(2) { scale: var(--a2); }
+.lp-arrows .plus:nth-child(4) { scale: var(--a3); }
+
+/* Section 2 + 3: search pill stretches open, logo spins in */
+.lp-search { --s: clamp(0, var(--p, 1) * 1.8, 1); opacity: var(--s); scale: calc(.7 + var(--s) * .3) 1; }
+.lp-logo { --l: clamp(0, var(--p, 1) * 1.6, 1); opacity: var(--l); rotate: calc((1 - var(--l)) * -35deg); translate: 0 calc((1 - var(--l)) * 80px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-hero *, .lp-hero .lp-sticker svg, .lp-hero .lp-sticker span { animation: none !important; }
+}
+
+/* ===== Inner pages in the landing style (body.lp) ===== */
+.sticker.num.on-light span { color: #fff; }
+.lp-page-hero {
+  position: relative; overflow: hidden; padding: 34px 0 60px; text-align: center; color: #fff;
+  background: linear-gradient(180deg, var(--lp-deep) 0%, var(--blue) 50%, #bfe0ff 82%, var(--lp-pale) 100%);
+}
+.lp-page-hero .wrap { position: relative; z-index: 1; }
+.lp-page-hero h1 { margin-top: 70px; }
+.lp-page-hero .lp-sticker { top: 22px; }
+.lp-display.sm { font-size: clamp(50px, 15vw, 128px); }
+.lp-sub { display: block; margin-top: 18px; font: 700 clamp(18px, 5vw, 26px)/1.25 var(--display); color: var(--dark-900); }
+
+/* Straight section edges, soft blue bands */
+.lp .band.tilt-top { margin-top: 0; padding-top: 56px; clip-path: none; }
+.lp .band { padding-bottom: 64px; }
+.lp .band.soft { background: var(--lp-pale); }
+.lp .band.dark { position: relative; isolation: isolate; background: linear-gradient(180deg, var(--lp-deep), var(--lp-mid)); }
+.lp .band.dark::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .22; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.lp .band.dark a { color: #fff; }
+.lp .section-title { font: 700 clamp(26px, 7.4vw, 40px)/1.15 var(--display); letter-spacing: -.01em; }
+.lp .section-title em { color: #cfe8ff; }
+.lp .band:not(.dark) .section-title em { color: var(--blue); }
+.lp .big { font-weight: 700; }
+.lp .dark .note { color: #dcecff; }
+
+/* Pill buttons */
+.lp .btn, .lp .band .btn {
+  border-radius: 99px; padding: 15px 26px 13px; background: var(--lp-deep); color: #fff;
+  font: 700 16px/1 var(--display); letter-spacing: 0; text-transform: none;
+  box-shadow: 0 10px 26px rgba(23,100,240,.3);
+}
+.lp .band.dark .btn, .lp .result .btn { background: #fff; color: var(--blue-700); box-shadow: 0 10px 26px rgba(0,30,110,.3); }
+.lp .btn.ghost, .lp .band .btn.ghost { background: transparent; color: var(--blue-700); border: 3px solid var(--blue); box-shadow: none; }
+.lp .btn:active { transform: translateY(2px); }
+
+/* Coupon-style cards */
+.lp .slide, .lp .stat, .lp .type, .lp .resource, .lp .post-card, .lp .check-q {
+  border-radius: 24px; border-color: transparent;
+  background: linear-gradient(150deg, #fff 55%, #e3f1ff); box-shadow: 0 14px 34px rgba(23,100,240,.14);
+}
+.lp .dark .slide { box-shadow: 0 18px 40px rgba(0,25,90,.3); }
+.lp .slide .num { background: linear-gradient(140deg, var(--blue), var(--lp-deep)); color: #fff; font-family: var(--display); font-size: 18px; box-shadow: 0 0 0 4px #e3f1ff; }
+.lp .slide h3, .lp .type h3 { font: 700 22px/1.15 var(--display); }
+.lp .stat b { font: 900 clamp(34px, 10.5vw, 46px)/1 var(--display); letter-spacing: -.03em; }
+.lp .stats > * { min-width: 0; }
+.lp .stat-row { flex-wrap: wrap; gap: 10px; }
+.lp .figures svg { width: 16px; height: 42px; }
+.lp .type { border-top: 8px solid; }
+.lp .type.story { border-top-color: #f0a640; }
+.lp .type.promo { border-top-color: var(--red); }
+.lp .type.evidence { border-top-color: var(--blue); }
+.lp .resource strong { font: 700 18px/1.2 var(--display); }
+.lp .dots button.on { background: #fff; border-color: #fff; color: var(--blue-700); }
+.lp .band:not(.dark) .dots button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.lp .factlist li::before { background: linear-gradient(140deg, var(--blue), var(--lp-deep)); color: #fff; font-family: var(--display); }
+
+/* Quiz + checklist */
+.lp .post-card .post { background: transparent; }
+.lp .post-card .options button { border-radius: 99px; padding: 14px 20px 11px; border-color: var(--blue); }
+.lp .post-card .options button.correct { background: var(--lp-deep); border-color: var(--lp-deep); }
+.lp .bar span { background: linear-gradient(90deg, var(--blue), var(--lp-deep)); }
+.lp .result { position: relative; isolation: isolate; overflow: hidden; border-radius: 24px; background: linear-gradient(160deg, var(--lp-deep), var(--blue)); }
+.lp .result h3 { font: 700 26px/1.15 var(--display); }
+.lp .result h3 em { color: #cfe8ff; }
+.lp .scale div { border-radius: 16px; }
+.lp .scale div.on { border-color: var(--lp-deep); box-shadow: 0 8px 20px rgba(23,100,240,.25); }
+.lp .check-q label { border-radius: 99px; border-color: var(--blue); }
+.lp .check-q input:checked + label { background: var(--lp-deep); border-color: var(--lp-deep); }
+.lp .check-q legend { font-family: var(--display); font-weight: 700; font-size: 17px; }
+.lp .refs { background: var(--lp-pale); }
+
+@media (min-width: 720px) {
+  .lp-page-hero .lp-sticker { left: 14%; }
+}
+
 @media (prefers-reduced-motion: reduce) { .sparkle { animation: none; } }

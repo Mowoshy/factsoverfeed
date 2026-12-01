@@ -196,6 +196,36 @@ document.querySelectorAll('[data-share]').forEach((button) => {
   });
 });
 
+// Scroll-linked animation: write each [data-scroll] element's progress through the viewport to --p.
+//   "hero": 0 at the top of the page, 1 once the hero has scrolled away
+//   "raw":  0 as the element enters at the bottom, 1 as it leaves at the top
+//   default: 0 as it enters, 1 once its top reaches 40% down the screen
+const scrollers = [...document.querySelectorAll('[data-scroll]')];
+if (scrollers.length) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (n) => Math.min(1, Math.max(0, n));
+  let queued = false;
+  const tick = () => {
+    queued = false;
+    const vh = innerHeight;
+    scrollers.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const mode = el.dataset.scroll;
+      let p;
+      if (still.matches) p = mode === 'hero' ? 0 : mode === 'raw' ? 0.5 : 1;
+      else if (mode === 'hero') p = clamp(-r.top / r.height);
+      else if (mode === 'raw') p = clamp((vh - r.top) / (vh + r.height));
+      else p = clamp((vh - r.top) / (vh * 0.6));
+      el.style.setProperty('--p', p.toFixed(3));
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  still.addEventListener('change', queue);
+  tick();
+}
+
 // Fade sections in as they scroll into view
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
