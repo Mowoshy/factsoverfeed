@@ -179,7 +179,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .home-hero .lede { max-width: 440px; margin: 20px auto 0; font-size: 17px; font-weight: 800; }
 .home-hero .note { color: #fff; opacity: .9; }
 /* Phones: stickers sit in a row under the buttons; wider screens float them in the sky */
-.sticker-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+.sticker-row { display: none; } /* hidden on phones; floats beside the card on wider screens */
 .sticker-row .chip-card { position: relative; inset: auto; }
 .corner-text { display: none; }
 .curl { width: 26vw; }
