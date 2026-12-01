@@ -259,7 +259,10 @@ const deco = (cls, viewBox, d, style) => {
 };
 const CLOUD = 'M12 56C-2 56-3 36 12 35 10 19 31 12 41 24 45 7 73 5 78 23 86 13 106 17 104 34 119 34 121 56 106 56Z';
 // Spots hug the edges and corners so clouds never hide behind the card, posts or buttons
-const CLOUD_SPOTS = [[-6, 62, 150, 30], [88, 4, 120, -30], [86, 86, 160, 40], [2, 6, 100, -20], [30, 94, 130, 25], [-5, 30, 90, -35]];
+const CLOUD_SPOTS = [
+  [-6, 62, 150, 30], [88, 4, 120, -30], [86, 86, 160, 40], [2, 6, 100, -20], [30, 94, 130, 25], [0, 30, 90, -35],
+  [92, 46, 110, 28], [56, -1, 110, -25], [-8, 88, 120, 22], [94, 22, 90, 34], [66, 96, 120, -22], [16, 97, 95, 30],
+];
 const SPARK = 'M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z';
 const TWINKLE_SPOTS = [[8, 12, 22], [90, 8, 14], [22, 34, 10], [70, 28, 26], [94, 46, 12], [4, 54, 16], [32, 70, 12],
   [60, 62, 18], [84, 84, 22], [14, 88, 14], [50, 16, 10], [40, 46, 8], [76, 52, 10], [26, 6, 12], [64, 92, 12], [96, 70, 18]];
@@ -289,7 +292,9 @@ const CAT_FACE = '<g class="face"><circle cx="49" cy="34" r="3.4"/><circle cx="7
 document.querySelectorAll('[data-clouds]').forEach((host, h) => {
   const n = Number(host.dataset.clouds) || 0;
   for (let i = 0; i < n; i++) {
-    const [x, y, w, drift] = CLOUD_SPOTS[(i + h * 2) % CLOUD_SPOTS.length];
+    let [x, y, w, drift] = CLOUD_SPOTS[(i + h * 2) % CLOUD_SPOTS.length];
+    if (host.matches('.band.dark, .band.lav')) x = Math.min(84, Math.max(3, x)); // keep clouds inside rounded inset panels
+    if (host.querySelector('.feed, .carousel') && y > 12 && y < 86) y = y < 50 ? 2 : 93; // posts/carousels fill the middle: use top and bottom edges
     const cloud = deco('cloud', '0 0 120 60', CLOUD, `left:${x}%;top:${y}%;width:${w}px;--drift:${drift}px;animation-delay:${-i * 2.3}s`);
     cloud.addEventListener('click', () => morphCloud(cloud, host));
     host.prepend(cloud);
