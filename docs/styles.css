@@ -157,7 +157,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .hero-grid { display: grid; gap: 26px; }
 .hero-copy .share-row { justify-content: center; }
 .hero-title { margin-top: 18px; font: 800 clamp(42px, 12vw, 80px)/1.05 var(--display); letter-spacing: -.045em; color: var(--ink); }
-.hero-title .hl { display: inline; padding: 0 .16em; border-radius: .22em; background: #fff; color: var(--blue-800); -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 0 8px 20px rgba(20,88,176,.18); }
+.hero-title .hl { color: var(--blue-800); }
 .home-hero .lede { max-width: 440px; margin: 20px auto 0; font-size: 17px; font-weight: 800; }
 .home-hero .note { color: #fff; opacity: .9; }
 /* Phones: stickers sit in a row under the buttons; wider screens float them in the sky */
