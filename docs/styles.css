@@ -54,6 +54,10 @@ button { font: inherit; cursor: pointer; }
 .prose ul { padding-left: 20px; }
 .note { margin-top: 14px; color: var(--muted); font-size: 13px; }
 sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
+/* APA in-text citations: quiet, but clearly linked to the reference list */
+.cite { font-size: .88em; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.cite a { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.cite a:hover { color: var(--blue-700); }
 
 /* ---------- Header ---------- */
 .strip { display: flex; justify-content: center; gap: 16px; padding: 7px 12px; background: var(--ink); color: #dfeaff; font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }

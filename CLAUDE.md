@@ -8,7 +8,7 @@ Mobile-first awareness site about GLP-1 posts on social media.
 - Home hero: headline and buttons on the left, 3D logo card on the right (stacked on phones). The card (`#spinner`, texture `logo-3d.png`) that spins on drag, arrow keys, idle and scroll. The page structure follows the-proof.ca's landing page.
 - Scroll animation: `script.js` writes `--p` (0→1, eased and smoothed) onto `[data-scroll]` elements; CSS uses it with individual `translate`/`rotate`/`scale` properties. Always keep the `prefers-reduced-motion` fallbacks.
 - Structure is modelled on the-proof.ca: bold home statement, facts page, private quiz with a result scale, tips page. Content comes from the team's proposal and MVP package.
-- Every factual claim needs a numbered reference (`<sup><a href="#ref-N">`) in that page's References list. Only cite sources whose link has been checked.
+- Every factual claim needs an APA in-text citation before the full stop: `<span class="cite">(<a href="#ref-N">Author, Year</a>)</span>`, linking to that page's References list. Same author and year twice on a page → 2026a/2026b (or n.d.-a/n.d.-b), and the reference entry shows the same date. Only cite sources whose link has been checked.
 - Plain HTML/CSS/JS. No build step, no package manager, no frameworks.
 - Design mobile-first: base styles target phones, add wider layouts with `min-width` media queries.
 
