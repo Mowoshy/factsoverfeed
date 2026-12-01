@@ -216,6 +216,7 @@ if (scrollers.length) {
       if (still.matches) p = mode === 'hero' ? 0 : mode === 'raw' ? 0.5 : 1;
       else if (mode === 'hero') p = clamp(-r.top / r.height);
       else if (mode === 'raw') p = clamp((vh - r.top) / (vh + r.height));
+      else if (mode === 'in') p = ease(clamp((vh - r.top) / r.height)); // 1 once the whole element is on screen
       else p = ease(clamp((vh - r.top) / (vh * 0.7)));
       target.set(el, p);
       if (!current.has(el)) current.set(el, p);
@@ -242,25 +243,6 @@ if (scrollers.length) {
   still.addEventListener('change', kick);
   kick();
 }
-
-// Scatter decorative stars (filled and outlined) into [data-stars] sections at fixed, varied spots
-const STAR_SPOTS = [
-  [6, 8, 34], [88, 12, 22], [78, 46, 44], [4, 62, 26], [92, 78, 30],
-  [20, 90, 18], [50, 4, 16], [64, 70, 20], [36, 30, 14], [12, 38, 20],
-];
-document.querySelectorAll('[data-stars]').forEach((section, s) => {
-  const n = Number(section.dataset.stars) || 0;
-  for (let i = 0; i < n; i++) {
-    const [x, y, size] = STAR_SPOTS[(i + s * 3) % STAR_SPOTS.length];
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', (i + s) % 3 === 1 ? 'star o' : 'star');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('viewBox', '0 0 100 100');
-    svg.style.cssText = `left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${-i * 1.3}s`;
-    svg.innerHTML = '<use href="#star"/>';
-    section.prepend(svg);
-  }
-});
 
 // Fade sections in as they scroll into view
 const observer = new IntersectionObserver((entries) => {

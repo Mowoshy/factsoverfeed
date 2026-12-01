@@ -7,41 +7,31 @@
 <meta name="description" content="Seven example GLP-1 posts. Is each one a personal story, a promotion or medical evidence? A private two-minute quiz.">
 <meta property="og:title" content="Can you spot the post? Take the Fact Over Feed quiz">
 <meta property="og:image" content="https://mowoshy.github.io/factsoverfeed/logo.png">
-<meta name="theme-color" content="#1e2530">
+<meta name="theme-color" content="#f3f5f8">
 <link rel="icon" type="image/png" href="badge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Unbounded:wght@700;900&family=VT323&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+<noscript><style>.reveal { opacity: 1; translate: none; filter: none; }</style></noscript>
 </head>
-<body class="lp">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Shared shapes: scalloped sticker + four-point sparkle -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="scallop" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="40"/>
-      <g id="bump"><circle cx="50" cy="11" r="9"/></g>
-      <use href="#bump" transform="rotate(22.5 50 50)"/><use href="#bump" transform="rotate(45 50 50)"/><use href="#bump" transform="rotate(67.5 50 50)"/>
-      <use href="#bump" transform="rotate(90 50 50)"/><use href="#bump" transform="rotate(112.5 50 50)"/><use href="#bump" transform="rotate(135 50 50)"/>
-      <use href="#bump" transform="rotate(157.5 50 50)"/><use href="#bump" transform="rotate(180 50 50)"/><use href="#bump" transform="rotate(202.5 50 50)"/>
-      <use href="#bump" transform="rotate(225 50 50)"/><use href="#bump" transform="rotate(247.5 50 50)"/><use href="#bump" transform="rotate(270 50 50)"/>
-      <use href="#bump" transform="rotate(292.5 50 50)"/><use href="#bump" transform="rotate(315 50 50)"/><use href="#bump" transform="rotate(337.5 50 50)"/>
-    </symbol>
-    <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z"/></symbol>
-    <symbol id="star" viewBox="0 0 100 100"><path d="M50 4l13.5 29.5 32 3.6-23.8 21.7 6.7 31.6L50 74.3 21.6 90.4l6.7-31.6L4.5 37.1l32-3.6z"/></symbol>
-    <linearGradient id="sticker-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd0ff"/></linearGradient>
-  </defs>
-</svg>
+<div class="strip"><span>Free</span><span>No accounts</span><span>Every claim cited</span></div>
 <header class="topbar">
-  <a class="logo" href="./"><img src="badge.png" alt="" width="30" height="30"><span>Fact<em>Over</em>Feed</span></a>
+  <a class="logo" href="./"><img src="badge.png" alt="" width="28" height="28"><span>Fact Over Feed</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="facts.html">Get the facts</a>
+    <a href="quiz.html" aria-current="page">Take the quiz</a>
+    <a href="scroll-smarter.html">Scroll smarter</a>
+  </nav>
+  <a class="top-cta" href="quiz.html">Quiz</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
   </button>
 </header>
-<nav class="menu" id="menu" aria-label="Main">
+<nav class="menu" id="menu" aria-label="Main menu">
   <a href="./">Home</a>
   <a href="facts.html">Get the facts</a>
   <a href="quiz.html" aria-current="page">Take the quiz</a>
@@ -50,16 +40,15 @@
 
 <main id="main">
 
-  <section class="lp-page-hero grain" data-stars="6">
-    <div class="ht-panel hp1" aria-hidden="true"></div><div class="ht-panel hp2" aria-hidden="true"></div>
-    <span class="lp-ghost" aria-hidden="true">QUIZ</span>
-    <svg class="sparkle s1" aria-hidden="true"><use href="#star"/></svg>
-    <svg class="sparkle s2" aria-hidden="true"><use href="#star"/></svg>
+  <section class="page-hero">
+    <span class="hero-line" aria-hidden="true"></span>
     <div class="wrap">
-      <p class="lp-brand">FACT OVER FEED · TAKE THE QUIZ</p>
-      <div class="sticker lp-sticker" aria-hidden="true"><svg><use href="#scallop" fill="url(#sticker-fill)"/></svg><span>7<br>posts<br>2 min</span></div>
-      <h1><span class="lp-display sm">SPOT<br>THE POST</span><span class="lp-sub">Story, ad, or actual evidence?</span></h1>
-      <p class="px-cap dark" aria-hidden="true">stop, check, then trust —</p>
+      <p class="crumb"><a href="./">Home</a> / Take the quiz</p>
+      <h1 class="split-title">
+        <span class="w1"><span>Spot</span></span>
+        <span class="pill-note">7 example posts · 2 minutes · totally private</span>
+        <span class="w2"><span>Posts</span></span>
+      </h1>
     </div>
   </section>
 
@@ -96,7 +85,7 @@
     </div>
   </section>
 
-  <section data-stars="3" class="band soft tilt-top">
+  <section class="band soft">
     <div class="wrap narrow prose reveal">
       <h2 class="section-title">Why practise?</h2>
       <p style="margin-top:14px">Spotting a tactic is easier once you've seen it before. Research on "prebunking" found that short lessons on common manipulation tricks helped people recognize them later, including in a real-world test on YouTube.<sup><a href="#ref-1" id="cite-1">1</a></sup></p>
@@ -117,7 +106,7 @@
 
 <footer class="footer">
   <div class="wrap">
-    <a class="logo" href="./"><img src="badge.png" alt="" width="30" height="30"><span>Fact<em>Over</em>Feed</span></a>
+    <a class="logo" href="./"><img src="badge.png" alt="" width="28" height="28"><span>Fact Over Feed</span></a>
     <p><strong>This site does not give medical advice.</strong> It's an educational student project. Talk to a doctor or pharmacist about your health.</p>
     <p>No accounts, no tracking: quiz answers never leave your device.</p>
   </div>

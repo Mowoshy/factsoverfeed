@@ -8,43 +8,32 @@
 <meta property="og:title" content="Fact Over Feed: your feed isn't your doctor">
 <meta property="og:description" content="Check before you trust a GLP-1 post. Every claim cited.">
 <meta property="og:image" content="https://mowoshy.github.io/factsoverfeed/logo.png">
-<meta name="theme-color" content="#1e2530">
+<meta name="theme-color" content="#f3f5f8">
 <link rel="icon" type="image/png" href="badge.png">
 <link rel="apple-touch-icon" href="badge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Unbounded:wght@700;900&family=VT323&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+<noscript><style>.reveal { opacity: 1; translate: none; filter: none; }</style></noscript>
 </head>
-<body class="lp">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Shared shapes: scalloped sticker + four-point sparkle -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="scallop" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="40"/>
-      <g id="bump"><circle cx="50" cy="11" r="9"/></g>
-      <use href="#bump" transform="rotate(22.5 50 50)"/><use href="#bump" transform="rotate(45 50 50)"/><use href="#bump" transform="rotate(67.5 50 50)"/>
-      <use href="#bump" transform="rotate(90 50 50)"/><use href="#bump" transform="rotate(112.5 50 50)"/><use href="#bump" transform="rotate(135 50 50)"/>
-      <use href="#bump" transform="rotate(157.5 50 50)"/><use href="#bump" transform="rotate(180 50 50)"/><use href="#bump" transform="rotate(202.5 50 50)"/>
-      <use href="#bump" transform="rotate(225 50 50)"/><use href="#bump" transform="rotate(247.5 50 50)"/><use href="#bump" transform="rotate(270 50 50)"/>
-      <use href="#bump" transform="rotate(292.5 50 50)"/><use href="#bump" transform="rotate(315 50 50)"/><use href="#bump" transform="rotate(337.5 50 50)"/>
-    </symbol>
-    <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z"/></symbol>
-    <symbol id="star" viewBox="0 0 100 100"><path d="M50 4l13.5 29.5 32 3.6-23.8 21.7 6.7 31.6L50 74.3 21.6 90.4l6.7-31.6L4.5 37.1l32-3.6z"/></symbol>
-    <linearGradient id="sticker-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd0ff"/></linearGradient>
-  </defs>
-</svg>
-
+<div class="strip"><span>Free</span><span>No accounts</span><span>Every claim cited</span></div>
 <header class="topbar">
-  <a class="logo" href="./"><img src="badge.png" alt="" width="30" height="30"><span>Fact<em>Over</em>Feed</span></a>
+  <a class="logo" href="./"><img src="badge.png" alt="" width="28" height="28"><span>Fact Over Feed</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="facts.html">Get the facts</a>
+    <a href="quiz.html">Take the quiz</a>
+    <a href="scroll-smarter.html">Scroll smarter</a>
+  </nav>
+  <a class="top-cta" href="quiz.html">Quiz</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
   </button>
 </header>
-<nav class="menu" id="menu" aria-label="Main">
+<nav class="menu" id="menu" aria-label="Main menu">
   <a href="./" aria-current="page">Home</a>
   <a href="facts.html">Get the facts</a>
   <a href="quiz.html">Take the quiz</a>
@@ -53,115 +42,182 @@
 
 <main id="main">
 
-  <!-- Hero -->
-  <section class="lp-hero grain" data-scroll="hero" data-stars="6">
-    <span class="lp-ghost" aria-hidden="true">FEED</span>
-    <div class="ht-panel hp1" aria-hidden="true"></div>
-    <div class="ht-panel hp2" aria-hidden="true"></div>
-    <svg class="sparkle s1" aria-hidden="true"><use href="#star"/></svg>
-    <svg class="sparkle s2" aria-hidden="true"><use href="#star"/></svg>
-    <svg class="sparkle s3" aria-hidden="true"><use href="#star"/></svg>
-
-    <div class="wrap lp-hero-inner">
-      <p class="lp-brand">FACT OVER FEED · GLP-1 EDITION</p>
-      <div class="sticker lp-sticker" aria-hidden="true">
-        <svg><use href="#scallop" fill="url(#sticker-fill)"/></svg>
-        <span>every<br>claim<br>cited</span>
-      </div>
-      <h1>
-        <span class="lp-pre">Your feed isn't your doctor.</span>
-        <span class="lp-display">FACT<br>CHECK</span>
-      </h1>
-      <p class="lp-lede">You've seen the before &amp; after.<br><b>But what happened in between?</b></p>
-      <p class="lp-meta">For women 18–25 · 2-minute quiz · 100% private</p>
-      <p class="px-cap dark" aria-hidden="true">scroll, scroll, stop &amp; check —</p>
-
-      <div class="lp-tiles">
-        <a class="lp-tile" href="facts.html"><span>Get the<br>facts</span><small>What GLP-1s really are</small></a>
-        <a class="lp-tile" href="quiz.html"><span>Spot the<br>post</span><small>7-post quiz</small></a>
-        <a class="lp-tile" href="scroll-smarter.html#check"><span>Check<br>a post</span><small>4 quick questions</small></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Poster: Fact / Over / Feed in script over halftone panels -->
-  <section class="lp-poster" data-stars="9" aria-label="Fact over feed">
+  <!-- Hero: FACT | FEED split by the blue line the mascot is holding -->
+  <section class="home-hero" data-scroll="hero">
+    <svg class="doodles" viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 420 C 60 380, 120 470, 200 430 S 330 330, 420 380"/>
+      <path d="M260 120 C 300 80, 380 130, 350 190 S 250 250, 290 310 S 420 330, 430 280"/>
+      <path d="M-10 170 C 40 140, 70 210, 40 250 S 10 330, 70 340"/>
+    </svg>
     <div class="wrap">
-      <p class="px-cap" aria-hidden="true">is it a story, is it an ad,<br>is it the facts —</p>
-      <div class="poster-row r1" data-scroll>
-        <div class="ht-box hb-fade" aria-hidden="true"></div>
-        <span class="script" aria-hidden="true">Fact</span>
-      </div>
-      <div class="poster-row r2" data-scroll>
-        <span class="script" aria-hidden="true">Over</span>
-        <div class="ht-box hb-badge" aria-hidden="true"></div>
-      </div>
-      <p class="px-cap small" aria-hidden="true">a campaign by students, for you</p>
-      <div class="poster-row r3" data-scroll>
-        <div class="ht-box hb-ring" aria-hidden="true"></div>
-        <span class="script" aria-hidden="true">Feed</span>
-      </div>
-      <p class="px-cap" aria-hidden="true">(your feed isn't your doctor) fact over feed</p>
-    </div>
-  </section>
+      <h1 class="split-title">
+        <span class="w1"><span>Fact</span></span>
+        <span class="pill-note">over: the posts on your feed, checked before you trust them</span>
+        <span class="w2"><span>Feed</span></span>
+      </h1>
 
-  <!-- 1: spot the post -->
-  <section class="lp-blue grain" data-scroll="raw" data-stars="5">
-    <div class="ht-panel hp3" aria-hidden="true"></div>
-    <span class="lp-ghost lp-ghost-bottom" aria-hidden="true">SCROLL</span>
-    <div class="wrap lp-split">
-      <div class="lp-copy reveal">
-        <div class="sticker num" aria-hidden="true"><svg><use href="#scallop" fill="url(#sticker-fill)"/></svg><span>1</span></div>
-        <h2>Story, ad, or<br>actual evidence?</h2>
-        <p class="lp-body">On your FYP they all look the same. For every #ozempic post from a healthcare professional, there are 8 from people taking it.<sup><a href="#ref-1" id="cite-1">1</a></sup></p>
-        <p class="lp-small">You don't have to stop scrolling. Just know what you're looking at.</p>
-        <a class="lp-pill-btn" href="quiz.html">Take the quiz →</a>
-      </div>
-
-      <div class="lp-stack" data-scroll aria-label="Three kinds of GLP-1 post">
-        <div class="coupon c1"><b>PERSONAL<br>STORY</b><span>"down two sizes ✨"</span></div>
-        <div class="coupon c2"><b>AD OR<br>PROMO</b><span>code GLOW20 · link in bio</span></div>
-        <div class="coupon c3"><b>MEDICAL<br>EVIDENCE</b><span>sources in caption</span></div>
-      </div>
-
-      <div class="lp-arrows" data-scroll aria-label="Three questions to ask before you trust a post">
-        <div class="arrow a1"><span>Who's<br>posting?</span></div>
-        <span class="plus" aria-hidden="true">+</span>
-        <div class="arrow a2"><span>What's<br>missing?</span></div>
-        <span class="plus" aria-hidden="true">+</span>
-        <div class="arrow a3"><span>Who<br>profits?</span></div>
+      <div class="stage">
+        <div class="mascot-wrap" aria-hidden="true">
+          <svg class="mascot" viewBox="0 0 200 300">
+            <g class="bob">
+              <path class="wave" d="M128 152 C 150 140, 160 120, 160 96"/>
+              <circle class="wave fill" cx="160" cy="90" r="7"/>
+              <rect class="body" x="50" y="70" width="80" height="160" rx="40"/>
+              <path d="M80 92 h20"/>
+              <g class="eyes"><circle class="fill" cx="76" cy="132" r="4.5"/><circle class="fill" cx="104" cy="132" r="4.5"/></g>
+              <path d="M78 152 q12 13 24 0"/>
+              <path d="M52 150 C 30 165, 28 190, 40 206"/>
+              <path d="M76 230 v38"/><path d="M104 230 v38"/>
+              <ellipse cx="68" cy="272" rx="14" ry="6"/><ellipse cx="112" cy="272" rx="14" ry="6"/>
+            </g>
+          </svg>
+        </div>
+        <p class="hero-side"><b>Did you know?</b> For every #ozempic post from a healthcare professional, there are <span class="num">8</span> from people taking it.<sup><a href="#ref-1" id="cite-1">1</a></sup></p>
+        <div class="hero-cta">
+          <p>Personal stories, promos and medical evidence all look the same in your feed. We help you tell them apart, with a source for every claim.</p>
+          <div><a class="btn" href="quiz.html">Start the quiz</a></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 2: check a post -->
-  <section class="lp-light" data-stars="4">
-    <svg class="sparkle s4" aria-hidden="true"><use href="#star"/></svg>
-    <div class="wrap lp-split two">
-      <div class="lp-copy reveal">
-        <div class="sticker num" aria-hidden="true"><svg><use href="#scallop" fill="#2b9bff"/></svg><span>2</span></div>
-        <h2 class="blue">#FactOverFeed<br>check a post<br>you just saw</h2>
-        <p class="lp-small dark">Saw a transformation video or a "link in bio" deal? Run it through our four-question checklist. Your answers never leave your phone.</p>
+  <!-- What's on your feed: product-style cards -->
+  <section class="panel" aria-labelledby="feed-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">01 · For a first look</p>
+      <h2 class="section-title reveal" id="feed-title">What's on <em>your feed</em></h2>
+      <div class="cards-row">
+        <article class="feed-card reveal">
+          <div class="shot"><span class="tag">Personal story</span><div class="mock" aria-hidden="true"><i class="av"></i><i class="img"></i><i class="ln"></i><i class="ln s"></i></div></div>
+          <h3>@glowup_journey</h3>
+          <p class="desc">Before &amp; after, "best decision I ever made."</p>
+          <p class="rate"><span>Sources</span><span class="dots5" aria-label="0 of 5"><i>●●●●●</i></span></p>
+          <p class="rate"><span>Risks mentioned</span><span class="dots5" aria-label="1 of 5">●<i>●●●●</i></span></p>
+          <div class="chips"><span>#ozempic</span><span>one person</span></div>
+          <span class="spacer"></span>
+          <a class="btn" href="quiz.html">Spot it</a>
+        </article>
+        <article class="feed-card reveal">
+          <div class="shot"><span class="tag">Promotion</span><div class="mock" aria-hidden="true"><i class="av"></i><i class="img"></i><i class="ln"></i><span class="chip promo">CODE GLOW20</span></div></div>
+          <h3>@results_daily</h3>
+          <p class="desc">"Results so fast!" Code in bio.</p>
+          <p class="rate"><span>Sources</span><span class="dots5" aria-label="0 of 5"><i>●●●●●</i></span></p>
+          <p class="rate"><span>Risks mentioned</span><span class="dots5" aria-label="0 of 5"><i>●●●●●</i></span></p>
+          <div class="chips"><span>affiliate</span><span>link in bio</span></div>
+          <span class="spacer"></span>
+          <a class="btn" href="quiz.html">Spot it</a>
+        </article>
+        <article class="feed-card reveal">
+          <div class="shot"><span class="tag">Telehealth ad</span><div class="mock" aria-hidden="true"><i class="av"></i><i class="ln"></i><i class="ln s"></i><span class="chip promo">10-MIN Rx</span><i class="img"></i></div></div>
+          <h3>@fastslim_app</h3>
+          <p class="desc">"Prescription in 10 minutes, no visit."</p>
+          <p class="rate"><span>Sources</span><span class="dots5" aria-label="0 of 5"><i>●●●●●</i></span></p>
+          <p class="rate"><span>Risks mentioned</span><span class="dots5" aria-label="1 of 5">●<i>●●●●</i></span></p>
+          <div class="chips"><span>"not sponsored"</span><span>fast access</span></div>
+          <span class="spacer"></span>
+          <a class="btn" href="quiz.html">Spot it</a>
+        </article>
+        <article class="feed-card featured reveal">
+          <div class="shot"><span class="tag">Medical evidence</span><div class="mock" aria-hidden="true"><i class="av"></i><i class="ln"></i><i class="ln"></i><i class="ln s"></i><span class="chip src">SOURCES ↗</span></div></div>
+          <h3>@ask_your_pharmacist</h3>
+          <p class="desc">Who it's for, the side effects, and sources.</p>
+          <p class="rate"><span>Sources</span><span class="dots5" aria-label="5 of 5">●●●●●</span></p>
+          <p class="rate"><span>Risks mentioned</span><span class="dots5" aria-label="5 of 5">●●●●●</span></p>
+          <div class="chips"><span>licensed</span><span>cited</span></div>
+          <span class="spacer"></span>
+          <a class="btn" href="quiz.html">Spot it</a>
+        </article>
       </div>
-      <a class="lp-search" data-scroll href="scroll-smarter.html#check">
-        <span>Check a post</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>
-      </a>
+      <p class="note">Illustrative example posts written by Fact Over Feed. Not real accounts.</p>
     </div>
   </section>
 
-  <!-- 3: about -->
-  <section class="lp-about grain" data-stars="5">
-    <div class="wrap lp-split two">
-      <div class="lp-copy reveal">
-        <div class="sticker num" aria-hidden="true"><svg><use href="#scallop" fill="url(#sticker-fill)"/></svg><span>3</span></div>
-        <h2>No judgement.<br>Just the facts.</h2>
-        <p class="lp-body">We're a student-led, non-profit campaign for young women in Canada. Every claim links to its source, and we take zero money from drug makers, telehealth apps or weight-loss brands.</p>
-        <p class="lp-small">Using a GLP-1 with your doctor is a medical decision, not something to be judged for. This is about the posts, never the people.</p>
-        <button class="lp-pill-btn" type="button" data-share>Share with a friend ♡</button>
+  <!-- Check map: curvy line linking four questions -->
+  <section class="map">
+    <div class="wrap">
+      <div class="map-head reveal">
+        <p class="eyebrow">02 · Four questions</p>
+        <h2 class="section-title">Check posts the way <em class="right">you scroll</em></h2>
+        <p>No lectures, no jargon. Just four questions to ask the next time a GLP-1 post stops your thumb.</p>
+      </div>
+      <div class="map-stage" data-scroll>
+        <svg class="map-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" vector-effect="non-scaling-stroke" d="M18 6 C 70 10, 95 18, 78 30 S 15 42, 22 56 S 90 66, 80 80 S 30 92, 40 100"/>
+          <path pathLength="1" vector-effect="non-scaling-stroke" d="M4 30 C 20 24, 30 40, 14 48"/>
+          <path pathLength="1" vector-effect="non-scaling-stroke" d="M96 62 C 84 70, 92 82, 99 86"/>
+        </svg>
+        <div class="stop s1"><span class="pill-note">Who's posting?</span><p>Someone sharing their story, a brand, or a qualified professional? Can you confirm their credentials outside the app?</p></div>
+        <div class="stop s2"><span class="pill-note">What's missing?</span><p>Side effects, who it's prescribed for, who's supervising. If a post skips all of it, it isn't the full story.</p></div>
+        <div class="stop s3"><span class="pill-note">Who profits?</span><p>Codes, "link in bio," #ad, fast-access telehealth. "Not sponsored" can still mean affiliate money.</p></div>
+        <div class="stop s4"><span class="pill-note">Where's the source?</span><p>Real evidence points somewhere you can check: a study, a health authority, a licensed pharmacist.</p></div>
+      </div>
+      <div class="reveal" style="text-align:center"><a class="btn primary" href="scroll-smarter.html#check">Check a post you saw</a></div>
+    </div>
+  </section>
+
+  <!-- Expert facts -->
+  <section class="band soft">
+    <div class="wrap">
+      <p class="eyebrow reveal">03 · From the clinic, not the comments</p>
+      <h2 class="section-title reveal">What <em>professionals</em> say</h2>
+      <div class="facts3">
+        <div class="fact reveal"><b>2/3</b><p>In a clinical trial follow-up, people who stopped semaglutide had regained about two-thirds of the weight they'd lost within a year.<sup><a href="#ref-2" id="cite-2">2</a></sup></p><span class="src">STEP 1 trial extension, 2022</span></div>
+        <div class="fact reveal"><b>Add-on</b><p>Canada's obesity guideline for doctors names nutrition and physical activity as core treatment. Medication is an added option, not a shortcut.<sup><a href="#ref-3" id="cite-3">3</a></sup></p><span class="src">CMAJ clinical practice guideline, 2020</span></div>
+        <div class="fact reveal"><b>2 months</b><p>Doctors tell patients to stop semaglutide 2 months before a planned pregnancy. It also carries a thyroid tumour warning.<sup><a href="#ref-4" id="cite-4">4</a></sup></p><span class="src">MedlinePlus drug information</span></div>
+      </div>
+      <div class="reveal"><a class="btn" href="facts.html#side-effects">See all side effects</a></div>
+    </div>
+  </section>
+
+  <!-- Finale: hands reaching for a checked phone -->
+  <section class="finale">
+    <div class="wrap reveal">
+      <h2 class="section-title">Your feed <em>isn't your doctor</em></h2>
+      <p class="lead">Bring what you saw to a doctor, pharmacist or your campus clinic. They can tell you what actually fits your body.</p>
+      <div class="share-row" style="justify-content:center">
+        <a class="btn white" href="facts.html">Get the facts</a>
+        <a class="btn ghost" href="scroll-smarter.html">Scroll smarter</a>
+      </div>
+    </div>
+    <svg class="hands" viewBox="0 0 1200 430" aria-hidden="true" data-scroll="in">
+      <g class="hand-l" stroke="#fff" stroke-linecap="round" fill="#fff">
+        <path d="M-60 470 L 370 300" stroke-width="130"/>
+        <circle cx="405" cy="285" r="76" stroke="none"/>
+        <path d="M440 238 L 525 196" stroke-width="40"/>
+        <path d="M458 270 L 550 246" stroke-width="40"/>
+        <path d="M458 306 L 545 304" stroke-width="40"/>
+        <path d="M438 338 L 515 352" stroke-width="38"/>
+        <path d="M385 222 L 425 160" stroke-width="42"/>
+      </g>
+      <g class="hand-r" stroke="#fff" stroke-linecap="round" fill="#fff">
+        <path d="M1260 470 L 830 300" stroke-width="130"/>
+        <circle cx="795" cy="285" r="76" stroke="none"/>
+        <path d="M760 238 L 675 196" stroke-width="40"/>
+        <path d="M742 270 L 650 246" stroke-width="40"/>
+        <path d="M742 306 L 655 304" stroke-width="40"/>
+        <path d="M762 338 L 685 352" stroke-width="38"/>
+        <path d="M815 222 L 775 160" stroke-width="42"/>
+      </g>
+      <g class="phone">
+        <rect x="548" y="140" width="104" height="190" rx="24" fill="#1458b0" stroke="#fff" stroke-width="8"/>
+        <circle cx="600" cy="235" r="30" fill="#fff"/>
+        <path d="M586 235 l10 10 l19 -21" fill="none" stroke="#1872d0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- About -->
+  <section class="band">
+    <div class="wrap about-grid">
+      <div class="prose reveal">
+        <p class="eyebrow">04 · About the campaign</p>
+        <h2 class="section-title">No judgement. <em>Just the facts.</em></h2>
+        <p>Fact Over Feed is a student-led, non-profit campaign for young women in Canada aged 18 to 25. Every claim links to its source, and we take no money from drug makers, telehealth apps or weight-loss brands.</p>
+        <p>Using a GLP-1 with your doctor's guidance is a medical decision, not something to be judged for. This is about the posts, never the people.</p>
+        <div class="share-row"><button class="btn primary" type="button" data-share>Share with a friend</button></div>
         <span class="status" data-share-status role="status"></span>
       </div>
-      <img class="lp-logo" data-scroll src="logo.png" alt="Fact Over Feed logo" width="389" height="503">
+      <img src="logo.png" alt="Fact Over Feed logo" width="389" height="503" data-scroll>
     </div>
   </section>
 
@@ -172,19 +228,22 @@
     <h2 id="refs-title">References</h2>
     <ol>
       <li id="ref-1">Propfe, L. E., &amp; Seifert, R. (2026). Misrepresentation of semaglutide in social media. <i>Naunyn-Schmiedeberg's Archives of Pharmacology, 399</i>(1), 815–832. <a href="https://pubmed.ncbi.nlm.nih.gov/40682686/" target="_blank" rel="noopener">PubMed</a> <a href="#cite-1" aria-label="Back to text">↩</a></li>
+      <li id="ref-2">Wilding, J. P. H., Batterham, R. L., Davies, M., et al. (2022). Weight regain and cardiometabolic effects after withdrawal of semaglutide: The STEP 1 trial extension. <i>Diabetes, Obesity and Metabolism, 24</i>(8), 1553–1564. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9542252/" target="_blank" rel="noopener">Read study</a> <a href="#cite-2" aria-label="Back to text">↩</a></li>
+      <li id="ref-3">Wharton, S., Lau, D. C. W., Vallis, M., et al. (2020). Obesity in adults: a clinical practice guideline. <i>CMAJ, 192</i>(31), E875–E891. <a href="https://www.cmaj.ca/content/192/31/E875" target="_blank" rel="noopener">Read guideline</a> <a href="#cite-3" aria-label="Back to text">↩</a></li>
+      <li id="ref-4">MedlinePlus. Semaglutide injection. U.S. National Library of Medicine. <a href="https://medlineplus.gov/druginfo/meds/a618008.html" target="_blank" rel="noopener">Read drug information</a> <a href="#cite-4" aria-label="Back to text">↩</a></li>
     </ol>
   </div>
 </section>
 
 <footer class="footer">
   <div class="wrap">
-    <a class="logo" href="./"><img src="badge.png" alt="" width="30" height="30"><span>Fact<em>Over</em>Feed</span></a>
+    <a class="logo" href="./"><img src="badge.png" alt="" width="28" height="28"><span>Fact Over Feed</span></a>
     <p><strong>This site does not give medical advice.</strong> It's an educational student project. Talk to a doctor or pharmacist about your health.</p>
     <p>No accounts, no tracking: quiz answers never leave your device.</p>
   </div>
 </footer>
 
-<a class="fab" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Take the quiz</a>
+<a class="fab" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Quiz</a>
 
 <script src="script.js"></script>
 </body>
