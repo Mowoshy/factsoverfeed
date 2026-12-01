@@ -28,7 +28,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 500 16px/1.55 var(--sans); overflow-x: clip; }
 h1, h2, h3, p { margin: 0; }
 a { color: var(--blue-700); }
-img { max-width: 100%; }
+img { max-width: 100%; height: auto; } /* keep proportions when CSS sets the width */
 button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
