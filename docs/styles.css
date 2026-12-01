@@ -141,7 +141,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .cloud { position: absolute; z-index: 1; pointer-events: none; fill: #fff; opacity: .96; filter: drop-shadow(0 8px 14px rgba(20,88,176,.12)); animation: float 9s ease-in-out infinite; }
 /* Clouds are tappable: they pop into a heart or a cat face */
 .cloud { pointer-events: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: fill .3s; }
-.cloud:hover { scale: 1.05; }
+@media (hover: hover) { .cloud:hover { scale: 1.05; } } /* mouse only: on iPhones a hover effect would swallow the first tap */
 /* Squash-and-stretch "jelly" pop: squish, shrink with a twirl, spring out, wobble, settle */
 .cloud.morphing { animation: morph .9s cubic-bezier(.3, .7, .4, 1) both; }
 @keyframes morph {

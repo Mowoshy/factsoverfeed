@@ -258,7 +258,8 @@ const deco = (cls, viewBox, d, style) => {
   return svg;
 };
 const CLOUD = 'M12 56C-2 56-3 36 12 35 10 19 31 12 41 24 45 7 73 5 78 23 86 13 106 17 104 34 119 34 121 56 106 56Z';
-const CLOUD_SPOTS = [[-6, 62, 150, 30], [74, 14, 120, -30], [80, 74, 170, 40], [8, 22, 100, -20], [44, 88, 130, 25], [60, 40, 90, -35]];
+// Spots hug the edges and corners so clouds never hide behind the card, posts or buttons
+const CLOUD_SPOTS = [[-6, 62, 150, 30], [88, 4, 120, -30], [86, 86, 160, 40], [2, 6, 100, -20], [30, 94, 130, 25], [-5, 30, 90, -35]];
 const SPARK = 'M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z';
 const TWINKLE_SPOTS = [[8, 12, 22], [90, 8, 14], [22, 34, 10], [70, 28, 26], [94, 46, 12], [4, 54, 16], [32, 70, 12],
   [60, 62, 18], [84, 84, 22], [14, 88, 14], [50, 16, 10], [40, 46, 8], [76, 52, 10], [26, 6, 12], [64, 92, 12], [96, 70, 18]];
@@ -290,24 +291,35 @@ document.querySelectorAll('[data-clouds]').forEach((host, h) => {
   for (let i = 0; i < n; i++) {
     const [x, y, w, drift] = CLOUD_SPOTS[(i + h * 2) % CLOUD_SPOTS.length];
     const cloud = deco('cloud', '0 0 120 60', CLOUD, `left:${x}%;top:${y}%;width:${w}px;--drift:${drift}px;animation-delay:${-i * 2.3}s`);
-    cloud.addEventListener('click', () => {
-      if (cloud.classList.contains('morphing')) return;
-      const path = cloud.querySelector('path');
-      const next = cloud.dataset.shape ? '' : (Math.random() < 0.5 ? 'heart' : 'cat');
-      cloud.classList.add('morphing');
-      setTimeout(() => { // swap the shape while it's squished small
-        cloud.querySelector('.face')?.remove();
-        path.setAttribute('d', next === 'heart' ? HEART : next === 'cat' ? CAT : CLOUD);
-        if (next === 'cat') cloud.insertAdjacentHTML('beforeend', CAT_FACE);
-        cloud.dataset.shape = next;
-        cloud.setAttribute('class', `cloud morphing${next ? ' is-' + next : ''}`);
-        burst(host, cloud, next);
-      }, 260);
-      setTimeout(() => cloud.classList.remove('morphing'), 900);
-    });
+    cloud.addEventListener('click', () => morphCloud(cloud, host));
     host.prepend(cloud);
   }
+  // A cloud can be visible through a transparent but tappable layer (the swipeable post row, a carousel,
+  // the 3D card's box). Catch taps on empty space anywhere in the section and hand them to the cloud underneath.
+  host.addEventListener('click', (e) => {
+    if (e.target.closest('.cloud, a, button, input, label, select, textarea, .ig-post, .spin-card, .slide, .chip-card, .result, .check-q')) return;
+    const hit = [...host.querySelectorAll(':scope > .cloud')].reverse().find((c) => {
+      const r = c.getBoundingClientRect();
+      return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top + r.height * 0.15 && e.clientY <= r.bottom;
+    });
+    if (hit) morphCloud(hit, host);
+  });
 });
+function morphCloud(cloud, host) {
+  if (cloud.classList.contains('morphing')) return;
+  const path = cloud.querySelector('path');
+  const next = cloud.dataset.shape ? '' : (Math.random() < 0.5 ? 'heart' : 'cat');
+  cloud.classList.add('morphing');
+  setTimeout(() => { // swap the shape while it's squished small
+    cloud.querySelector('.face')?.remove();
+    path.setAttribute('d', next === 'heart' ? HEART : next === 'cat' ? CAT : CLOUD);
+    if (next === 'cat') cloud.insertAdjacentHTML('beforeend', CAT_FACE);
+    cloud.dataset.shape = next;
+    cloud.setAttribute('class', `cloud morphing${next ? ' is-' + next : ''}`);
+    burst(host, cloud, next);
+  }, 260);
+  setTimeout(() => cloud.classList.remove('morphing'), 900);
+}
 document.querySelectorAll('[data-twinkles]').forEach((host, h) => {
   const n = Number(host.dataset.twinkles) || 0;
   for (let i = 0; i < n; i++) {
