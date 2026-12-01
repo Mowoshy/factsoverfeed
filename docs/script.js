@@ -244,6 +244,90 @@ if (scrollers.length) {
   kick();
 }
 
+// Clouds and twinkles: decorative, injected into [data-clouds] / [data-twinkles] at fixed, varied spots
+const SVGNS = 'http://www.w3.org/2000/svg';
+const deco = (cls, viewBox, d, style) => {
+  const svg = document.createElementNS(SVGNS, 'svg');
+  svg.setAttribute('class', cls);
+  svg.setAttribute('viewBox', viewBox);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.cssText = style;
+  const path = document.createElementNS(SVGNS, 'path');
+  path.setAttribute('d', d);
+  svg.append(path);
+  return svg;
+};
+const CLOUD = 'M12 56C-2 56-3 36 12 35 10 19 31 12 41 24 45 7 73 5 78 23 86 13 106 17 104 34 119 34 121 56 106 56Z';
+const CLOUD_SPOTS = [[-6, 62, 150, 30], [74, 14, 120, -30], [80, 74, 170, 40], [8, 22, 100, -20], [44, 88, 130, 25], [60, 40, 90, -35]];
+const SPARK = 'M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z';
+const TWINKLE_SPOTS = [[8, 12, 22], [90, 8, 14], [22, 34, 10], [70, 28, 26], [94, 46, 12], [4, 54, 16], [32, 70, 12],
+  [60, 62, 18], [84, 84, 22], [14, 88, 14], [50, 16, 10], [40, 46, 8], [76, 52, 10], [26, 6, 12], [64, 92, 12], [96, 70, 18]];
+document.querySelectorAll('[data-clouds]').forEach((host, h) => {
+  const n = Number(host.dataset.clouds) || 0;
+  for (let i = 0; i < n; i++) {
+    const [x, y, w, drift] = CLOUD_SPOTS[(i + h * 2) % CLOUD_SPOTS.length];
+    host.prepend(deco('cloud', '0 0 120 60', CLOUD, `left:${x}%;top:${y}%;width:${w}px;--drift:${drift}px;animation-delay:${-i * 2.3}s`));
+  }
+});
+document.querySelectorAll('[data-twinkles]').forEach((host, h) => {
+  const n = Number(host.dataset.twinkles) || 0;
+  for (let i = 0; i < n; i++) {
+    const [x, y, s] = TWINKLE_SPOTS[(i + h * 5) % TWINKLE_SPOTS.length];
+    const tone = (i + h) % 4 === 1 ? ' lav' : (i + h) % 7 === 3 ? ' blue' : '';
+    host.prepend(deco('twinkle' + tone, '0 0 100 100', SPARK, `left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:${-(i * 0.7) % 3.6}s;animation-duration:${3 + (i % 4) * 0.6}s`));
+  }
+});
+
+// 3D logo card: drag (with momentum), arrow keys, slow idle spin, and a nudge from scrolling
+const spinner = document.getElementById('spinner');
+if (spinner) {
+  const card = spinner.querySelector('.spin-card');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let ry = -18, rx = 4, vy = 0, vx = 0, dragging = false, lastX = 0, lastY = 0, lastMove = 0, lastScroll = scrollY, idleAt = 0;
+  const draw = () => {
+    card.style.setProperty('--ry', `${ry}deg`);
+    card.style.setProperty('--rx', `${rx}deg`);
+    const a = ((ry % 360) + 360) % 360;
+    card.style.setProperty('--sheen', `${(a / 360) * 200 - 50}%`);
+    spinner.style.setProperty('--shadow', (0.55 + 0.45 * Math.abs(Math.cos(a * Math.PI / 180))).toFixed(3));
+  };
+  const loop = (t) => {
+    if (!dragging) {
+      ry += vy; rx += vx;
+      vy *= 0.95; vx *= 0.9;
+      rx += (4 - rx) * 0.04; // ease the tilt back to level
+      if (!still.matches && t - idleAt > 1200 && Math.abs(vy) < 0.4) ry += 0.25; // gentle idle spin
+    }
+    rx = Math.max(-28, Math.min(28, rx));
+    draw();
+    requestAnimationFrame(loop);
+  };
+  spinner.addEventListener('pointerdown', (e) => {
+    dragging = true; lastX = e.clientX; lastY = e.clientY; lastMove = performance.now();
+    spinner.setPointerCapture(e.pointerId);
+  });
+  spinner.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    ry += dx * 0.6; rx -= dy * 0.3;
+    vy = dx * 0.6; vx = -dy * 0.15;
+    lastX = e.clientX; lastY = e.clientY; lastMove = performance.now();
+  });
+  const release = () => { if (!dragging) return; dragging = false; idleAt = performance.now(); if (performance.now() - lastMove > 80) vy = 0; };
+  spinner.addEventListener('pointerup', release);
+  spinner.addEventListener('pointercancel', release);
+  spinner.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: [-0, -6], ArrowRight: [0, 6], ArrowUp: [3, 0], ArrowDown: [-3, 0] }[e.key];
+    if (!step) return;
+    e.preventDefault(); vx += step[0] * 0.4; vy += step[1]; idleAt = performance.now();
+  });
+  addEventListener('scroll', () => {
+    if (still.matches) return;
+    vy += (scrollY - lastScroll) * 0.04; lastScroll = scrollY; idleAt = performance.now();
+  }, { passive: true });
+  requestAnimationFrame(loop);
+}
+
 // Fade sections in as they scroll into view
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
