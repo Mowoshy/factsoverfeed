@@ -24,7 +24,7 @@
   --radius: 26px;
   --wrap: 1100px;
   --sans: "Nunito", system-ui, sans-serif;
-  --script: "Sacramento", cursive;
+  --display: "Fredoka", "Nunito", system-ui, sans-serif; /* rounded and soft, but easy to read */
   --soft: cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -46,7 +46,8 @@ button { font: inherit; cursor: pointer; }
 .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--blue-700); }
 .eyebrow::before { content: "✦ "; color: var(--lav-700); }
 .section-title { margin-top: 10px; font: 900 clamp(30px, 8.4vw, 54px)/1.05 var(--sans); letter-spacing: -.015em; }
-.section-title em { font: 400 1.35em/0.8 var(--script); color: var(--blue-700); -webkit-text-stroke: .5px currentColor; padding-left: .08em; }
+.section-title { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; }
+.section-title em { font-style: normal; color: var(--blue-700); }
 .big { font-size: 19px; line-height: 1.5; font-weight: 700; }
 .prose p { margin-top: 14px; }
 .prose p:first-child { margin-top: 0; }
@@ -74,7 +75,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
   transform: translateY(-110%); visibility: hidden; transition: transform .55s var(--soft), visibility .55s;
 }
 .menu.open { transform: none; visibility: visible; }
-.menu a { display: block; padding: 12px 0; border-bottom: 1.5px dotted var(--blue-200); color: var(--ink); font: 400 40px/1.1 var(--script); text-decoration: none; }
+.menu a { display: block; padding: 12px 0; border-bottom: 1.5px dotted var(--blue-200); color: var(--ink); font: 600 28px/1.2 var(--display); text-decoration: none; }
 .menu a[aria-current="page"] { color: var(--blue-700); }
 
 /* ---------- Buttons ---------- */
@@ -121,7 +122,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
   font-size: 10.5px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
 }
 .speech::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 10px; border-right: 1.5px solid #fff; border-bottom: 1.5px solid #fff; background: var(--sky); transform: translateX(-50%) rotate(45deg); }
-.script-title { font: 400 clamp(76px, 22vw, 170px)/.85 var(--script); color: #fff; -webkit-text-stroke: 1px #fff; text-shadow: 0 6px 30px rgba(20,88,176,.35); }
+.script-title { margin-top: 14px; font: 700 clamp(50px, 14vw, 108px)/.98 var(--display); letter-spacing: -.02em; color: var(--ink); text-transform: lowercase; }
 .sky-hero .sub { max-width: 460px; margin: 14px auto 0; font-size: 17px; font-weight: 800; color: var(--ink); }
 .sky-hero .crumb { margin-top: 18px; color: #fff; }
 .sky-hero .crumb a { color: #fff; }
@@ -145,21 +146,19 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .chip-card .ico svg { width: 18px; height: 18px; }
 .chip-card p { font-size: 9.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--blue-700); line-height: 1.4; }
 .who-card { flex-direction: column; align-items: stretch; gap: 6px; padding: 14px; width: 168px; animation-delay: -2s; }
-.who-card .who { font: 400 40px/.8 var(--script); color: var(--lav-700); -webkit-text-stroke: .6px var(--lav-700); }
+.who-card .who { font: 700 30px/1 var(--display); color: var(--lav-700); }
 .who-card a { margin-top: 4px; padding: 8px 10px; border-radius: 99px; background: var(--lav-100); color: var(--lav-700); font-size: 9.5px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; text-align: center; text-decoration: none; }
 
 /* ---------- Home hero ---------- */
 .home-hero { min-height: min(100svh, 860px); padding: 64px 0 40px; }
 .home-hero .speech { margin-bottom: 8px; }
 .stage { position: relative; display: grid; place-items: center; margin: 18px auto 0; width: 100%; max-width: 560px; min-height: 420px; }
-.home-hero h1 { position: relative; z-index: 4; margin-top: -78px; pointer-events: none; }
-.hero-script {
-  display: block; font: 400 clamp(62px, 17.5vw, 128px)/.78 var(--script); color: #fff;
-  -webkit-text-stroke: 1.8px #fff; /* thickens the script into a monoline */
-  text-shadow: 0 0 2px var(--blue-800), 0 0 2px var(--blue-800), 0 0 3px var(--blue-800), 0 4px 16px rgba(20,88,176,.45); /* blue halo keeps it readable over card and sky */
-}
-.hero-script.two { color: var(--lav-100); -webkit-text-stroke-color: var(--lav-100); text-shadow: 0 0 2px var(--lav-700), 0 0 2px var(--lav-700), 0 0 3px var(--lav-700), 0 4px 16px rgba(109,79,194,.4); }
-.home-hero .lede { max-width: 440px; margin: 22px auto 0; font-size: 17px; font-weight: 800; }
+/* Copy on the left, 3D logo card on the right (stacked on phones) */
+.hero-grid { display: grid; gap: 26px; }
+.hero-copy .share-row { justify-content: center; }
+.hero-title { margin-top: 18px; font: 700 clamp(44px, 12.5vw, 84px)/1.04 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.hero-title .hl { display: inline; padding: 0 .16em; border-radius: .22em; background: #fff; color: var(--blue-800); -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 0 8px 20px rgba(20,88,176,.18); }
+.home-hero .lede { max-width: 440px; margin: 20px auto 0; font-size: 17px; font-weight: 800; }
 .home-hero .note { color: #fff; opacity: .9; }
 /* Phones: stickers sit in a row under the buttons; wider screens float them in the sky */
 .sticker-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
@@ -182,7 +181,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
   background: radial-gradient(120% 80% at 30% 20%, #8fd0ff, var(--blue) 55%, var(--blue-700)); border: 4px solid #fff;
 }
 .spin-card .back img { width: 96px; filter: drop-shadow(0 6px 12px rgba(0,30,90,.3)); }
-.spin-card .back p { font: 400 44px/.9 var(--script); color: #fff; -webkit-text-stroke: .8px #fff; }
+.spin-card .back p { font: 700 26px/1.1 var(--display); color: #fff; text-align: center; }
 .spin-card .back .micro { color: #fff; }
 .spin-card .edge { background: linear-gradient(180deg, #5db4ff, var(--blue-700)); transform: translateZ(var(--z)); }
 .spin-shadow { position: absolute; left: 50%; bottom: -34px; width: 200px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(20,70,140,.35), transparent); transform: translateX(-50%) scaleX(var(--shadow, 1)); }
@@ -224,7 +223,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .tickets .ticket { scroll-snap-align: start; text-align: center; }
 .tickets .q { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 18px; background: var(--blue-100); color: var(--blue-700); font: 900 34px/1 var(--sans); }
 .tickets .ticket:nth-child(2) .q { background: var(--lav-100); color: var(--lav-700); }
-.tickets h3 { font: 400 40px/.9 var(--script); color: var(--blue-700); -webkit-text-stroke: .5px currentColor; }
+.tickets h3 { font: 700 26px/1.1 var(--display); color: var(--blue-700); }
 .tickets p { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .tickets .handle { display: block; margin-top: 12px; padding-top: 10px; border-top: 1.5px dotted var(--blue-200); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
 
@@ -310,12 +309,13 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .post-card .options button.correct { background: linear-gradient(145deg, #5db4ff, var(--blue-700)); border-color: transparent; color: #fff; }
 .post-card .options button.wrong { color: var(--muted); text-decoration: line-through; }
 .post-card .feedback { padding: 0 18px 18px; }
-.post-card .feedback strong { display: block; font: 400 38px/1 var(--script); color: var(--lav-700); -webkit-text-stroke: .5px currentColor; }
+.post-card .feedback strong { display: block; font: 700 22px/1.2 var(--display); color: var(--lav-700); }
 .post-card .feedback p { margin-top: 4px; }
 .next-btn { margin-top: 14px; }
 .result { position: relative; padding: 26px 22px; border-radius: var(--radius); background: linear-gradient(160deg, var(--sky), #b9e0ff); overflow: hidden; }
 .result h3 { font-size: 30px; font-weight: 900; }
-.result h3 em { font: 400 1.5em/.8 var(--script); color: #fff; -webkit-text-stroke: .6px #fff; }
+.result h3 { font-family: var(--display); font-weight: 700; }
+.result h3 em { font-style: normal; color: var(--blue-800); }
 .result p { margin-top: 8px; }
 .scale { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 16px; }
 .scale div { padding: 12px 6px 10px; border-radius: 18px; background: var(--paper); text-align: center; font-size: 12px; line-height: 1.25; opacity: .5; box-shadow: 0 6px 14px rgba(24,114,208,.08); transition: opacity .4s, box-shadow .4s; }
@@ -373,7 +373,7 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
 .sky-hero .wrap > *:nth-child(5) { animation-delay: .46s; }
 /* Hero parallax as the page scrolls (script.js writes --p) */
 .home-hero .stage { translate: 0 calc(var(--p, 0) * 40px); }
-.home-hero h1 { translate: 0 calc(var(--p, 0) * -30px); }
+.home-hero .hero-copy { translate: 0 calc(var(--p, 0) * -24px); }
 .home-hero .cloud { translate: calc(var(--p, 0) * var(--drift, 40px)) 0; }
 
 /* ---------- Wider screens ---------- */
@@ -383,13 +383,16 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
   .menu-btn, .menu { display: none; }
   .side-text { display: block; }
   .corner-text { display: block; }
-  .curl { width: min(34vw, 320px); }
+  .curl { width: min(20vw, 220px); }
   .sticker-row { display: contents; }
   .sticker-row .chip-card { position: absolute; }
-  .home-hero .chip-card.notif { left: 8%; top: 34%; }
-  .home-hero .chip-card.who-card { right: 7%; top: 50%; }
   .spin-stage { width: 270px; height: 350px; }
-  .home-hero h1 { margin-top: -96px; }
+  .hero-grid { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px; text-align: left; }
+  .hero-copy .share-row { justify-content: flex-start; }
+  .home-hero .lede { margin-left: 0; }
+  .hero-copy .speech::after { left: 34px; }
+  .home-hero .chip-card.notif { left: 47%; top: 2%; }
+  .home-hero .chip-card.who-card { right: 0; top: auto; bottom: 0; }
   .intro-grid, .about-grid { grid-template-columns: 1.2fr 1fr; }
   .tickets { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; margin: 28px 0 0; padding: 0; }
   .facts3, .stats, .types { grid-template-columns: repeat(3, 1fr); }
