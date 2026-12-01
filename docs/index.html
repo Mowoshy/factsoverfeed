@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Facts Over Feed | Check before you trust a GLP-1 post</title>
-<meta name="description" content="Personal stories, promotions and medical evidence can look the same in your feed. Learn how to tell them apart before you trust a GLP-1 post.">
-<meta property="og:title" content="You've seen the before and after. But what happened in between?">
+<title>Fact Over Feed | Your feed isn't your doctor</title>
+<meta name="description" content="GLP-1 posts are everywhere. Fact Over Feed helps you tell personal stories, promotions and medical evidence apart before you trust what you see. Every claim cited.">
+<meta property="og:title" content="Fact Over Feed: your feed isn't your doctor">
 <meta property="og:description" content="Check before you trust a GLP-1 post. Every claim cited.">
 <meta property="og:image" content="https://mowoshy.github.io/factsoverfeed/logo.png">
 <meta name="theme-color" content="#1e2530">
@@ -18,181 +18,118 @@
 <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
-
-<!-- Stick figure used by the stats; the clip paths fill it from the feet up -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="person" viewBox="0 0 24 60">
-      <circle cx="12" cy="6" r="5.5"/>
-      <path d="M6 13H18A4 4 0 0 1 22 17V32.5A2 2 0 0 1 18 32.5V19.5H17V57A2.25 2.25 0 0 1 12.5 57V36H11.5V57A2.25 2.25 0 0 1 7 57V19.5H6V32.5A2 2 0 0 1 2 32.5V17A4 4 0 0 1 6 13Z"/>
-    </symbol>
-    <clipPath id="fill-50"><rect y="30" width="24" height="30"/></clipPath>
-    <clipPath id="fill-62"><rect y="22.8" width="24" height="37.2"/></clipPath>
-  </defs>
-</svg>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
-  <a class="logo" href="#top"><img src="badge.png" alt="" width="28" height="28"><span>Facts<em>Over</em>Feed</span></a>
-  <a class="topbar-link" href="#sources">Sources</a>
+  <a class="logo" href="./"><img src="badge.png" alt="" width="30" height="30"><span>Fact<em>Over</em>Feed</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
 </header>
+<nav class="menu" id="menu" aria-label="Main">
+  <a href="./" aria-current="page">Home</a>
+  <a href="facts.html">Get the facts</a>
+  <a href="quiz.html">Take the quiz</a>
+  <a href="scroll-smarter.html">Scroll smarter</a>
+</nav>
 
-<main id="top" class="feed">
+<main id="main">
 
-  <!-- Hero: mirrors the first slide of the carousel -->
-  <section class="hero photo reveal" style="--img:url('https://images.unsplash.com/photo-1653762379954-8943c787e78b?w=1080&q=75&auto=format&fit=crop')">
-    <div class="photo-text">
-      <span class="pill">GLP-1 Facts</span>
-      <h1>You've seen the before and after. <em>But what happened in between?</em></h1>
-      <p>Personal stories, promotions and medical evidence can all look the same in your feed. Here's how to tell them apart.</p>
-      <a class="btn" href="#check">Check before you trust</a>
-    </div>
-  </section>
-
-  <!-- Story-style section links -->
-  <nav class="stories" aria-label="Page sections">
-    <a href="#check"><span>✓</span>Checklist</a>
-    <a href="#between"><span>…</span>The gap</a>
-    <a href="#numbers"><span>%</span>Numbers</a>
-    <a href="#spot"><span>?</span>Spot it</a>
-    <a href="#sources"><span>§</span>Sources</a>
-  </nav>
-
-  <!-- Checklist carousel -->
-  <article class="post" id="check">
-    <header class="post-head">
-      <div class="avatar">F</div>
-      <div><strong>factsoverfeed</strong><small>Swipe the checklist</small></div>
-      <span class="counter" id="slide-count" aria-live="polite">1/4</span>
-    </header>
-
-    <div class="carousel" id="carousel" tabindex="0" aria-label="Checklist of four questions. Scroll sideways to read each one.">
-      <div class="slide photo" style="--img:url('https://images.pexels.com/photos/19957215/pexels-photo-19957215.jpeg?auto=compress&cs=tinysrgb&w=900')">
-        <div class="photo-text"><h2>1. Is the creator <em>medically qualified</em>?</h2></div>
+  <section class="hero">
+    <svg class="doodle blob" viewBox="0 0 200 200" aria-hidden="true"><path d="M44 31c27-24 79-28 110 0s38 77 16 109-69 54-106 40S2 133 4 95s13-40 40-64Z"/></svg>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">GLP-1s &amp; social media</p>
+        <h1>Your feed <em>isn't your doctor.</em></h1>
+        <p class="lede">You've seen the before and after. But what happened in between?</p>
+        <a class="btn" href="facts.html">Get the facts</a>
       </div>
-      <div class="slide photo" style="--img:url('https://images.unsplash.com/photo-1758691461957-474a7686e388?w=900&q=75&auto=format&fit=crop')">
-        <div class="photo-text"><h2>2. Are <em>risks and side effects</em> discussed?</h2></div>
-      </div>
-      <div class="slide photo" style="--img:url('https://images.pexels.com/photos/17947753/pexels-photo-17947753.jpeg?auto=compress&cs=tinysrgb&w=900')">
-        <div class="photo-text"><h2>3. Is this a personal testimonial or <em>evidence-based information</em>?</h2></div>
-      </div>
-      <div class="slide photo" style="--img:url('https://images.pexels.com/photos/6255898/pexels-photo-6255898.jpeg?auto=compress&cs=tinysrgb&w=900')">
-        <div class="photo-text"><h2>4. Is the post <em>sponsored</em> or promoting a product?</h2></div>
+      <div class="phone" aria-hidden="true">
+        <div class="feed-card"><b>@glowup_journey</b>Down two sizes and I finally feel like me ✨<br><span class="tag story">Personal story</span></div>
+        <div class="feed-card"><b>@results_daily</b>Use code SLIM20 at the link in my bio!<br><span class="tag promo">Promotion</span></div>
+        <div class="feed-card"><b>@your_pharmacist</b>Who this medication is for, the side effects, and why you need a prescriber.<br><span class="tag evidence">Medical evidence</span></div>
+        <img class="badge" src="badge.png" alt="">
       </div>
     </div>
-
-    <div class="carousel-controls">
-      <button type="button" id="prev" aria-label="Previous question">‹</button>
-      <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-      <button type="button" id="next" aria-label="Next question">›</button>
-    </div>
-    <p class="caption"><strong>factsoverfeed</strong> Before you believe the viral health advice, run the post through these four questions.</p>
-  </article>
-
-  <!-- What transformation posts leave out -->
-  <section class="post dark" id="between">
-    <header class="section-head">
-      <span class="pill">The gap</span>
-      <h2>What viral transformation posts <em>often leave out</em></h2>
-    </header>
-    <ol class="timeline">
-      <li><strong>Potential side effects</strong>What are the risks, and did the post mention them?</li>
-      <li><strong>Medical eligibility</strong>Who is this medication actually meant for?</li>
-      <li><strong>Prescriptions</strong>Who prescribed it, and why?</li>
-      <li><strong>Ongoing medical supervision</strong>Who is monitoring their health along the way?</li>
-    </ol>
-    <p class="callout">In one study of 50 Instagram posts tagged #ozempic, only <em>14%</em> mentioned side effects. <a href="#s-propfe">Source</a></p>
+    <svg class="doodle squiggle" viewBox="0 0 100 30" aria-hidden="true"><path d="M4 18c10-12 18-12 24 0s14 12 22 0 16-12 22 0 14 12 24 0"/></svg>
   </section>
 
-  <!-- Stats as posts -->
-  <section id="numbers">
-    <header class="section-head solo">
-      <span class="pill">The numbers</span>
-      <h2>Why this matters</h2>
-    </header>
-    <div class="stats">
-      <article class="stat">
-        <div class="stat-row">
-          <div class="polaroid-row" role="img" aria-label="Eight polaroids, one tinted green"><i class="tint"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <b>8 to 1</b>
-        </div>
-        <p>In a sample of 50 Instagram posts tagged #ozempic, users taking the drug made 8 posts for every 1 from a healthcare professional.</p>
-        <a href="#s-propfe">Propfe &amp; Seifert, 2026</a>
-      </article>
-      <article class="stat">
-        <div class="stat-row">
-          <b>659%</b>
-          <div class="figures" role="img" aria-label="Six and a half stick figures">
-            <svg viewBox="0 0 24 60"><use href="#person"/></svg>
-            <svg viewBox="0 0 24 60"><use href="#person"/></svg>
-            <svg viewBox="0 0 24 60"><use href="#person"/></svg>
-            <svg viewBox="0 0 24 60"><use href="#person"/></svg>
-            <svg viewBox="0 0 24 60"><use href="#person"/></svg>
-            <svg viewBox="0 0 24 60"><use href="#person"/></svg>
-            <svg viewBox="0 0 24 60"><use href="#person" class="ghost"/><use href="#person" clip-path="url(#fill-50)"/></svg>
-          </div>
-        </div>
-        <p>Growth in US women aged 18–25 using GLP-1s from 2020 to 2023. For men the same age, it was 481%.</p>
-        <a href="#s-roy">Roy, 2024</a>
-      </article>
-      <article class="stat">
-        <div class="stat-row">
-          <b>62%</b>
-          <div class="figures" role="img" aria-label="One stick figure filled 62 percent">
-            <svg viewBox="0 0 24 60"><use href="#person" class="ghost"/><use href="#person" clip-path="url(#fill-62)"/></svg>
-          </div>
-        </div>
-        <p>Canadians aged 15–24 who get news and information from social media, compared with 18% of older Canadians.</p>
-        <a href="#s-statcan">Statistics Canada, 2024</a>
-      </article>
-    </div>
-    <p class="note solo">These numbers show why clear information matters. They do not prove that social media causes GLP-1 use.</p>
-  </section>
-
-  <!-- Interactive quiz -->
-  <section class="post" id="spot">
-    <header class="section-head">
-      <span class="pill">Try it</span>
-      <h2>Spot the post</h2>
-      <p>What are you really looking at? Pick one for each example.</p>
-    </header>
-    <div id="quiz"></div>
-    <p class="note">Example posts written by Facts Over Feed. They are not real accounts.</p>
-  </section>
-
-  <!-- Promise + CTA -->
-  <section class="promise photo" style="--img:url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1080&q=75&auto=format&fit=crop')">
-    <div class="photo-text">
-      <h2>Your feed isn't <em>your doctor</em>.</h2>
-      <p>Before you make a decision about a GLP-1 medication, talk to a doctor or pharmacist.</p>
-      <button class="btn" type="button" id="share">Share this check</button>
-      <span class="share-status" id="share-status" role="status"></span>
+  <section class="band tilt-top">
+    <div class="wrap narrow prose reveal">
+      <p class="big">Weight-loss transformations, Ozempic check-ins, "link in bio" deals. GLP-1 content is all over TikTok and Instagram, and most of it isn't coming from people with medical training.<sup><a href="#ref-1" id="cite-1">1</a></sup></p>
+      <p>Personal stories, promotions and medical evidence can look exactly the same in your feed. That makes it hard to know what to trust, especially when the post is about your body and your health.</p>
+      <p>We're here to give you the facts, with a source for every claim, so you can make your own informed decisions. No judgement about anyone's choices. Just the tools to check what you're seeing.</p>
+      <a class="btn dark" href="facts.html">Get the facts</a>
     </div>
   </section>
 
-  <section class="about">
-    <img class="about-logo" src="logo.png" alt="Fact Over Feed logo" width="389" height="503">
-    <h2>Why trust us?</h2>
-    <ul>
-      <li>We're a non-profit awareness campaign.</li>
-      <li>Every claim is cited.</li>
-      <li>We don't take sponsorships from drug makers, telehealth companies or weight-loss brands.</li>
-    </ul>
+  <section class="band dark tilt-top">
+    <div class="wrap reveal">
+      <h2 class="section-title">Can you <em>spot the post?</em></h2>
+      <p class="big" style="margin-top:14px">Learning the warning signs first works: across studies with nearly 30,000 people, short videos about common manipulation tricks made viewers better at spotting them, even in a real YouTube ad test.<sup><a href="#ref-2" id="cite-2">2</a></sup></p>
+      <p style="margin-top:12px">Try it yourself. Our 7-post quiz takes about two minutes. It's private: your answers stay on your device and are never saved.</p>
+      <a class="btn" href="quiz.html">Take the quiz</a>
+    </div>
   </section>
 
-  <section class="sources" id="sources">
-    <h2>Sources</h2>
-    <ul>
-      <li id="s-propfe">Propfe, L. E., &amp; Seifert, R. (2026). Misrepresentation of semaglutide in social media. <i>Naunyn-Schmiedeberg's Archives of Pharmacology, 399</i>(1), 815–832. <a href="https://pubmed.ncbi.nlm.nih.gov/40682686/" target="_blank" rel="noopener">PubMed</a></li>
-      <li id="s-roy">Roy, T. (2024, May 22). Young people are increasingly using Wegovy and Ozempic. Michigan Medicine. <a href="https://www.michiganmedicine.org/health-lab/young-people-are-increasingly-using-wegovy-and-ozempic" target="_blank" rel="noopener">Read article</a></li>
-      <li id="s-statcan">Statistics Canada. (2024, June 25). Scrolling through the social media stats. <a href="https://www.statcan.gc.ca/o1/en/plus/6540-scrolling-through-social-media-stats" target="_blank" rel="noopener">Read article</a></li>
-    </ul>
+  <section class="band soft tilt-top">
+    <div class="wrap reveal">
+      <h2 class="section-title">Where to start</h2>
+      <div class="cards">
+        <a class="card" href="facts.html">
+          <h3>Get the facts</h3>
+          <p>What GLP-1s are, who they're actually for, and what viral posts leave out.</p>
+          <span class="go">Read the facts →</span>
+        </a>
+        <a class="card" href="quiz.html">
+          <h3>Take the quiz</h3>
+          <p>Seven example posts. Is it a personal story, a promotion, or medical evidence?</p>
+          <span class="go">Start the quiz →</span>
+        </a>
+        <a class="card" href="scroll-smarter.html">
+          <h3>Scroll smarter</h3>
+          <p>Check a post you just saw, plus six habits for a #FactOverFeed scroll.</p>
+          <span class="go">See the tips →</span>
+        </a>
+      </div>
+    </div>
   </section>
+
+  <section class="band tilt-top">
+    <div class="wrap narrow prose reveal">
+      <img src="logo.png" alt="Fact Over Feed logo" width="120" height="155" style="display:block;margin-bottom:16px">
+      <h2 class="section-title">About the campaign</h2>
+      <p>Fact Over Feed is a student-led, non-profit awareness campaign. We help young women in Canada aged 18 to 25 tell personal testimonials, promotional content and medical evidence apart before making health decisions.</p>
+      <p>Every claim on this site links to its source. We don't take sponsorships from drug makers, telehealth companies or weight-loss brands, so no one is paying us to say anything.</p>
+      <p>Follow along and share what you learn with <strong>#FactOverFeed</strong>.</p>
+      <div class="share-row" style="margin-top:22px">
+        <button class="btn" type="button" data-share>Share this site</button>
+      </div>
+      <span class="status" data-share-status role="status"></span>
+    </div>
+  </section>
+
 </main>
 
+<section class="refs" aria-labelledby="refs-title">
+  <div class="wrap">
+    <h2 id="refs-title">References</h2>
+    <ol>
+      <li id="ref-1">Propfe, L. E., &amp; Seifert, R. (2026). Misrepresentation of semaglutide in social media. <i>Naunyn-Schmiedeberg's Archives of Pharmacology, 399</i>(1), 815–832. <a href="https://pubmed.ncbi.nlm.nih.gov/40682686/" target="_blank" rel="noopener">PubMed</a> <a href="#cite-1" aria-label="Back to text">↩</a></li>
+      <li id="ref-2">Roozenbeek, J., van der Linden, S., Goldberg, B., Rathje, S., &amp; Lewandowsky, S. (2022). Psychological inoculation improves resilience against misinformation on social media. <i>Science Advances, 8</i>(34). <a href="https://doi.org/10.1126/sciadv.abo6254" target="_blank" rel="noopener">Read study</a> <a href="#cite-2" aria-label="Back to text">↩</a></li>
+    </ol>
+  </div>
+</section>
+
 <footer class="footer">
-  <p><strong>This site does not give medical advice.</strong> It is an educational student prototype.</p>
-  <p>Photos from Unsplash and Pexels.</p>
+  <div class="wrap">
+    <a class="logo" href="./"><img src="badge.png" alt="" width="30" height="30"><span>Fact<em>Over</em>Feed</span></a>
+    <p><strong>This site does not give medical advice.</strong> It's an educational student project. Talk to a doctor or pharmacist about your health.</p>
+    <p>No accounts, no tracking: quiz answers never leave your device.</p>
+  </div>
 </footer>
+
+<a class="fab" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Take the quiz</a>
 
 <script src="script.js"></script>
 </body>

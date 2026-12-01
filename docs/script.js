@@ -1,129 +1,205 @@
-// Checklist carousel
-const carousel = document.getElementById('carousel');
-const dots = [...document.querySelectorAll('#dots i')];
-const count = document.getElementById('slide-count');
-let current = 0;
+// Fact Over Feed: shared behaviour for every page. Nothing here stores or sends user answers.
 
-function goTo(index) {
-  const target = Math.max(0, Math.min(dots.length - 1, index));
-  carousel.scrollTo({ left: target * carousel.clientWidth, behavior: 'smooth' });
+// Menu
+const menuBtn = document.querySelector('.menu-btn');
+const menu = document.getElementById('menu');
+if (menuBtn && menu) {
+  const setMenu = (open) => {
+    menu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 }
 
-carousel.addEventListener('scroll', () => {
-  const index = Math.round(carousel.scrollLeft / carousel.clientWidth);
-  if (index === current) return;
-  current = index;
-  dots.forEach((dot, i) => dot.classList.toggle('on', i === index));
-  count.textContent = `${index + 1}/${dots.length}`;
-}, { passive: true });
-
-document.getElementById('prev').addEventListener('click', () => goTo(current - 1));
-document.getElementById('next').addEventListener('click', () => goTo(current + 1));
-carousel.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowLeft') goTo(current - 1);
-  if (event.key === 'ArrowRight') goTo(current + 1);
+// Numbered carousels: build a dot per slide and keep it in sync with the scroll position
+document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+  const track = carousel.querySelector('.track');
+  const slides = [...track.children];
+  const dots = carousel.querySelector('.dots');
+  const buttons = slides.map((slide, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = slide.querySelector('.num')?.textContent || i + 1;
+    b.setAttribute('aria-label', `Show item ${i + 1} of ${slides.length}`);
+    b.addEventListener('click', () => track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: 'smooth' }));
+    dots.append(b);
+    return b;
+  });
+  const update = () => {
+    let best = 0;
+    slides.forEach((slide, i) => {
+      if (Math.abs(slide.offsetLeft - track.offsetLeft - track.scrollLeft) <
+          Math.abs(slides[best].offsetLeft - track.offsetLeft - track.scrollLeft)) best = i;
+    });
+    buttons.forEach((b, i) => b.classList.toggle('on', i === best));
+  };
+  track.addEventListener('scroll', update, { passive: true });
+  update();
 });
 
-// Spot the post
-const OPTIONS = ['Personal story', 'Promotion', 'Medical evidence'];
-const POSTS = [
-  {
-    handle: 'example_creator',
-    text: 'Down two sizes and I finally feel like me. Best decision I ever made. #ozempic #transformation',
-    answer: 'Personal story',
-    why: 'This is one person\'s experience. It doesn\'t mention risks, eligibility or medical supervision.',
-  },
-  {
-    handle: 'example_glowup',
-    text: 'My results came so fast! Use code GLOW20 at the link in my bio to get started today.',
-    answer: 'Promotion',
-    why: 'A discount code and a link suggest the creator may earn money if you buy.',
-  },
-  {
-    handle: 'example_pharmacist',
-    text: 'I\'m a licensed pharmacist. Here\'s who this medication is prescribed for, its side effects, and why you need medical supervision. Sources in the caption.',
-    answer: 'Medical evidence',
-    why: 'The creator states a qualification, covers the risks and shares sources. It\'s still worth checking those sources.',
-  },
-];
+// Spot-the-post quiz
+const stage = document.getElementById('quiz-stage');
+if (stage) {
+  const OPTIONS = ['Personal story', 'Promotion', 'Medical evidence'];
+  const POSTS = [
+    { handle: 'glowup_journey', text: 'Down two sizes and I finally feel like me. Best decision I ever made. #ozempic #transformation',
+      answer: 'Personal story', why: "It's one person's experience. It doesn't mention risks, who the medication is for, or medical supervision." },
+    { handle: 'results_daily', text: 'My results came SO fast 😍 Use code GLOW20 at the link in my bio to start today!',
+      answer: 'Promotion', why: 'A discount code and a link in bio mean the creator likely earns money if you buy.' },
+    { handle: 'ask_your_pharmacist', text: "I'm a licensed pharmacist. Here's who semaglutide is actually prescribed for, the common side effects, and why you need a prescriber. Sources in the caption.",
+      answer: 'Medical evidence', why: "A stated qualification, the risks, and sources you can check. Still worth confirming their credentials and reading those sources." },
+    { handle: 'week12_checkin', text: 'Month 3 update: the nausea was rough the first few weeks but it eased up. Down 9 lbs so far! Everyone is different though.',
+      answer: 'Personal story', why: "Mentioning side effects doesn't make it medical evidence. It's still one person's experience, not advice for you." },
+    { handle: 'fastslim_life', text: 'Not sponsored!! This app got me a GLP-1 prescription in 10 minutes, no doctor visit needed. Link in bio 🔗',
+      answer: 'Promotion', why: '"Not sponsored" posts can still earn from affiliate links. Skipping a real doctor visit is a red flag, not a perk.' },
+    { handle: 'dr.natural.wellness', text: "As a doctor I recommend my Natural GLP-1 Drops. Same results as Ozempic, no needles, no prescription. Shop now!",
+      answer: 'Promotion', why: "A title in the username doesn't make it evidence. It's selling a product, makes a big claim with no source, and skips the prescription." },
+    { handle: 'public_health_agency', text: "Advisory: unauthorized GLP-1 products are being sold online. Only buy from a licensed pharmacy, and check for an 8-digit DIN. Details at the link.",
+      answer: 'Medical evidence', why: 'An official health authority sharing a safety warning with a source you can verify.' },
+  ];
+  const count = document.getElementById('quiz-count');
+  const bar = document.getElementById('quiz-bar');
+  const quizBox = document.getElementById('quiz');
+  const resultBox = document.getElementById('quiz-result');
+  let index = 0;
+  let score = 0;
 
-const quiz = document.getElementById('quiz');
-const score = document.createElement('p');
-score.className = 'quiz-score';
-score.hidden = true;
-let answered = 0;
-let correct = 0;
+  const render = () => {
+    const post = POSTS[index];
+    count.textContent = `Post ${index + 1} of ${POSTS.length}`;
+    bar.style.width = `${(index / POSTS.length) * 100}%`;
 
-POSTS.forEach((post) => {
-  const card = document.createElement('article');
-  card.className = 'quiz-card';
+    const card = document.createElement('article');
+    card.className = 'post-card';
+    const body = document.createElement('div');
+    body.className = 'post';
+    const head = document.createElement('header');
+    head.innerHTML = '<i></i>';
+    head.append(`@${post.handle}`);
+    const text = document.createElement('p');
+    text.textContent = post.text;
+    body.append(head, text);
 
-  const body = document.createElement('div');
-  body.className = 'quiz-post';
-  const head = document.createElement('header');
-  head.innerHTML = '<i></i>';
-  head.append(post.handle);
-  const text = document.createElement('p');
-  text.textContent = post.text;
-  body.append(head, text);
+    const options = document.createElement('div');
+    options.className = 'options';
+    options.setAttribute('role', 'group');
+    options.setAttribute('aria-label', 'What kind of post is this?');
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback';
 
-  const options = document.createElement('div');
-  options.className = 'quiz-options';
-  const result = document.createElement('p');
-  result.className = 'quiz-result';
-  result.setAttribute('role', 'status');
-
-  OPTIONS.forEach((option) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = option;
-    button.addEventListener('click', () => {
-      const right = option === post.answer;
-      [...options.children].forEach((other) => {
-        other.disabled = true;
-        if (other.textContent === post.answer) other.classList.add('correct');
+    OPTIONS.forEach((option) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = option;
+      b.addEventListener('click', () => {
+        const right = option === post.answer;
+        if (right) score += 1;
+        [...options.children].forEach((o) => {
+          o.disabled = true;
+          if (o.textContent === post.answer) o.classList.add('correct');
+        });
+        if (!right) b.classList.add('wrong');
+        const label = document.createElement('strong');
+        label.textContent = right ? 'You spotted it.' : `This one is: ${post.answer}.`;
+        const why = document.createElement('p');
+        why.textContent = post.why;
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'btn next-btn';
+        next.textContent = index + 1 < POSTS.length ? 'Next post' : 'See my result';
+        next.addEventListener('click', () => {
+          index += 1;
+          if (index < POSTS.length) render(); else finish();
+        });
+        feedback.replaceChildren(label, why, next);
+        next.focus();
       });
-      if (!right) button.classList.add('wrong');
-      const label = document.createElement('strong');
-      label.textContent = right ? 'You spotted it.' : `This one is: ${post.answer}.`;
-      result.replaceChildren(label, post.why);
-      answered += 1;
-      if (right) correct += 1;
-      if (answered === POSTS.length) {
-        score.hidden = false;
-        score.textContent = `You spotted ${correct} of ${POSTS.length}. Use the checklist on the next post you see.`;
-      }
+      options.append(b);
     });
-    options.append(button);
+
+    card.append(body, options, feedback);
+    stage.replaceChildren(card);
+  };
+
+  const finish = () => {
+    bar.style.width = '100%';
+    quizBox.hidden = true;
+    resultBox.hidden = false;
+    const band = score <= 3 ? 'low' : score <= 5 ? 'mid' : 'high';
+    const copy = {
+      low: ['Keep practising', "These are tricky on purpose, and that's exactly the point: in your feed, they all look alike. Read the facts, then try again."],
+      mid: ['Getting there', "You can spot most of them. Watch for promotions that say \"not sponsored\" and personal stories that mention side effects."],
+      high: ['Sharp eye', "You can tell a story from an ad from real evidence. Now use the checklist on the next GLP-1 post you see."],
+    }[band];
+    document.getElementById('result-title').innerHTML = `You spotted <em>${score} of ${POSTS.length}</em>`;
+    document.getElementById('result-text').textContent = `${copy[0]}. ${copy[1]}`;
+    resultBox.querySelectorAll('[data-band]').forEach((d) => d.classList.toggle('on', d.dataset.band === band));
+    resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  document.getElementById('quiz-restart').addEventListener('click', () => {
+    index = 0; score = 0;
+    resultBox.hidden = true;
+    quizBox.hidden = false;
+    render();
+    quizBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  card.append(body, options, result);
-  quiz.append(card);
-});
-quiz.append(score);
+  render();
+}
 
-// Fade sections in once they're well into view, and reset them on the way out so they fade again
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => entry.target.classList.toggle('seen', entry.isIntersecting));
-}, { rootMargin: '0px 0px -22% 0px' });
-
-document.querySelectorAll('.reveal, .stories, #check, #between, #spot .section-head, #numbers .section-head, .quiz-card, .stat, .promise, .about, .sources').forEach((element) => {
-  element.classList.add('reveal');
-  observer.observe(element);
-});
-
-// Share
-document.getElementById('share').addEventListener('click', async () => {
-  const status = document.getElementById('share-status');
-  const data = { title: 'Facts Over Feed', text: 'Check before you trust a GLP-1 post.', url: location.href };
-  try {
-    if (navigator.share) {
-      await navigator.share(data);
-    } else {
-      await navigator.clipboard.writeText(data.url);
-      status.textContent = 'Link copied.';
+// Post check: four checklist questions, scored in the browser
+const checkForm = document.getElementById('post-check');
+if (checkForm) {
+  checkForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(checkForm);
+    const answers = ['q1', 'q2', 'q3', 'q4'].map((q) => data.get(q));
+    const out = document.getElementById('check-result');
+    if (answers.includes(null)) {
+      out.hidden = false;
+      document.getElementById('check-title').textContent = 'Answer all four questions';
+      document.getElementById('check-text').textContent = '"Not sure" is a fine answer. It counts as something to check.';
+      out.querySelectorAll('[data-band]').forEach((d) => d.classList.remove('on'));
+      return;
     }
-  } catch (error) {
-    if (error.name !== 'AbortError') status.textContent = `Copy this link: ${data.url}`;
-  }
+    const concerns = answers.reduce((sum, a) => sum + (a === 'bad' ? 1 : a === 'unsure' ? 0.5 : 0), 0);
+    const band = concerns >= 2.5 ? 'low' : concerns > 0 ? 'mid' : 'high';
+    const copy = {
+      low: ['Red flags', "This post is missing most of what you'd need to trust it. Don't make a health decision based on it. Look for the original source, or ask a doctor or pharmacist."],
+      mid: ['Check further', "Some of this post holds up, some doesn't. Before you act on it, find the original source and see what's missing."],
+      high: ['Good signs', "This post ticks the right boxes. Even so, it can't tell you what's right for your body. Bring it to a doctor or pharmacist."],
+    }[band];
+    out.hidden = false;
+    out.querySelectorAll('[data-band]').forEach((d) => d.classList.toggle('on', d.dataset.band === band));
+    document.getElementById('check-title').textContent = copy[0];
+    document.getElementById('check-text').textContent = copy[1];
+    out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+}
+
+// Share buttons: native share sheet on phones, copy link elsewhere
+document.querySelectorAll('[data-share]').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const status = document.querySelector('[data-share-status]');
+    const url = location.href.split('#')[0];
+    const data = { title: 'Fact Over Feed', text: button.dataset.shareText || 'Check before you trust a GLP-1 post. #FactOverFeed', url };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(url); status.textContent = 'Link copied.'; }
+    } catch (err) {
+      if (err.name !== 'AbortError') status.textContent = `Copy this link: ${url}`;
+    }
+  });
 });
+
+// Fade sections in as they scroll into view
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) { entry.target.classList.add('seen'); observer.unobserve(entry.target); }
+  });
+}, { rootMargin: '0px 0px -12% 0px' });
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));

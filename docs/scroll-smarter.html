@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll smarter | Fact Over Feed</title>
+<meta name="description" content="Check a GLP-1 post you just saw with four questions, plus six habits for a smarter scroll and where to get real answers in Canada.">
+<meta property="og:title" content="Scroll smarter: check before you trust a GLP-1 post">
+<meta property="og:image" content="https://mowoshy.github.io/factsoverfeed/logo.png">
+<meta name="theme-color" content="#1e2530">
+<link rel="icon" type="image/png" href="badge.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="logo" href="./"><img src="badge.png" alt="" width="30" height="30"><span>Fact<em>Over</em>Feed</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+</header>
+<nav class="menu" id="menu" aria-label="Main">
+  <a href="./">Home</a>
+  <a href="facts.html">Get the facts</a>
+  <a href="quiz.html">Take the quiz</a>
+  <a href="scroll-smarter.html" aria-current="page">Scroll smarter</a>
+</nav>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Scroll smarter</h1>
+      <p>tips for a #FactOverFeed scroll</p>
+    </div>
+  </section>
+
+  <section class="band" id="check">
+    <div class="wrap narrow prose">
+      <h2 class="section-title">Check a post you just saw</h2>
+      <p style="margin-top:14px">Got a GLP-1 post in mind? Answer four quick questions about it. Your answers stay on this page.</p>
+      <form id="post-check">
+        <fieldset class="check-q">
+          <legend>1. Is the creator medically qualified?</legend>
+          <div class="seg">
+            <input type="radio" name="q1" id="q1y" value="good"><label for="q1y">Yes</label>
+            <input type="radio" name="q1" id="q1n" value="bad"><label for="q1n">No</label>
+            <input type="radio" name="q1" id="q1u" value="unsure"><label for="q1u">Not sure</label>
+          </div>
+        </fieldset>
+        <fieldset class="check-q">
+          <legend>2. Are risks and side effects discussed?</legend>
+          <div class="seg">
+            <input type="radio" name="q2" id="q2y" value="good"><label for="q2y">Yes</label>
+            <input type="radio" name="q2" id="q2n" value="bad"><label for="q2n">No</label>
+            <input type="radio" name="q2" id="q2u" value="unsure"><label for="q2u">Not sure</label>
+          </div>
+        </fieldset>
+        <fieldset class="check-q">
+          <legend>3. Does it point to real sources, not just one person's results?</legend>
+          <div class="seg">
+            <input type="radio" name="q3" id="q3y" value="good"><label for="q3y">Yes</label>
+            <input type="radio" name="q3" id="q3n" value="bad"><label for="q3n">No</label>
+            <input type="radio" name="q3" id="q3u" value="unsure"><label for="q3u">Not sure</label>
+          </div>
+        </fieldset>
+        <fieldset class="check-q">
+          <legend>4. Is it sponsored, or selling something?</legend>
+          <div class="seg">
+            <input type="radio" name="q4" id="q4y" value="bad"><label for="q4y">Yes</label>
+            <input type="radio" name="q4" id="q4n" value="good"><label for="q4n">No</label>
+            <input type="radio" name="q4" id="q4u" value="unsure"><label for="q4u">Not sure</label>
+          </div>
+        </fieldset>
+        <button class="btn" type="submit">Check this post</button>
+      </form>
+      <div id="check-result" hidden aria-live="polite">
+        <div class="scale" aria-hidden="true">
+          <div class="low" data-band="low"><b>Red flags</b>Don't act on it</div>
+          <div class="mid" data-band="mid"><b>Check further</b>Find the source</div>
+          <div class="high" data-band="high"><b>Good signs</b>Still ask a pro</div>
+        </div>
+        <div class="result">
+          <h3 id="check-title"></h3>
+          <p id="check-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark tilt-top">
+    <div class="wrap reveal">
+      <h2 class="section-title">6 habits for a <em>smarter scroll</em></h2>
+      <p style="margin-top:12px">You don't have to quit social media. Just bring a few questions with you.</p>
+      <div class="carousel" data-carousel>
+        <div class="track" tabindex="0" aria-label="Six habits. Scroll sideways to read each one.">
+          <article class="slide"><span class="num">1</span><h3>Pause before you save</h3><p>Transformation posts are built to make you feel something fast. Give it a beat before you save, share or search "how to get it."</p></article>
+          <article class="slide"><span class="num">2</span><h3>Follow the money</h3><p>Look for #ad, #partner, discount codes, "link in bio" and fast-access telehealth. "Not sponsored" posts can still earn from affiliate links.</p></article>
+          <article class="slide"><span class="num">3</span><h3>Check who's talking</h3><p>A white coat or "Dr." in a username isn't proof. Can you confirm their credentials outside the app?</p></article>
+          <article class="slide"><span class="num">4</span><h3>Notice what's missing</h3><p>Side effects, who it's prescribed for, who's supervising. If a post skips all of it, that's a sign it's not the full story.<sup><a href="#ref-1" id="cite-1">1</a></sup></p></article>
+          <article class="slide"><span class="num">5</span><h3>Go to the source</h3><p>Real GLP-1 medications in Canada have an eight-digit DIN you can look up in Health Canada's Drug Product Database.<sup><a href="#ref-2" id="cite-2">2</a></sup></p></article>
+          <article class="slide"><span class="num">6</span><h3>Ask a real person</h3><p>A doctor, pharmacist or your campus health clinic can tell you what applies to you. Comment sections can't.</p></article>
+          <article class="slide"><span class="num">+</span><h3>Bonus: tune your feed</h3><p>Tap "Not interested" on content that makes you feel worse about your body, and follow accounts that cite their sources. Share what you learn with #FactOverFeed.</p></article>
+        </div>
+        <div class="dots" role="group" aria-label="Choose a habit"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft tilt-top">
+    <div class="wrap reveal">
+      <h2 class="section-title">Where to get real answers</h2>
+      <div class="resources">
+        <div class="resource"><strong>Your doctor or pharmacist</strong>They can tell you whether a medication fits your health, and what the risks are for you specifically.</div>
+        <div class="resource"><strong>Campus health services</strong>Most Ontario universities have a health clinic for students. Check your school's website to book.</div>
+        <a class="resource" href="https://health-products.canada.ca/dpd-bdpp/" target="_blank" rel="noopener"><strong>Health Canada Drug Product Database ↗</strong>Look up a DIN to see whether a product is authorized for sale in Canada.</a>
+        <a class="resource" href="https://recalls-rappels.canada.ca/en/alert-recall/thinking-about-buying-glp-1-drugs-ozempic-or-mounjaro-beware-fake-or-unauthorized" target="_blank" rel="noopener"><strong>Fake or unauthorized products ↗</strong>Health Canada's advisory, including how to report a suspicious product.</a>
+        <a class="resource" href="https://nedic.ca/" target="_blank" rel="noopener"><strong>Struggling with body image? ↗</strong>The National Eating Disorder Information Centre (NEDIC) offers free, confidential support in Canada.</a>
+      </div>
+      <p class="note">Using a GLP-1 with your doctor's guidance is a medical decision, not something to be judged for. This campaign is about the posts, never the people.</p>
+    </div>
+  </section>
+
+</main>
+
+<section class="refs" aria-labelledby="refs-title">
+  <div class="wrap">
+    <h2 id="refs-title">References</h2>
+    <ol>
+      <li id="ref-1">Propfe, L. E., &amp; Seifert, R. (2026). Misrepresentation of semaglutide in social media. <i>Naunyn-Schmiedeberg's Archives of Pharmacology, 399</i>(1), 815–832. <a href="https://pubmed.ncbi.nlm.nih.gov/40682686/" target="_blank" rel="noopener">PubMed</a> <a href="#cite-1" aria-label="Back to text">↩</a></li>
+      <li id="ref-2">Health Canada. (2026, January 21). Thinking about buying GLP-1 drugs like Ozempic or Mounjaro? Beware of fake or unauthorized products. <a href="https://recalls-rappels.canada.ca/en/alert-recall/thinking-about-buying-glp-1-drugs-ozempic-or-mounjaro-beware-fake-or-unauthorized" target="_blank" rel="noopener">Read advisory</a> <a href="#cite-2" aria-label="Back to text">↩</a></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="badge.png" alt="" width="30" height="30"><span>Fact<em>Over</em>Feed</span></a>
+    <p><strong>This site does not give medical advice.</strong> It's an educational student project. Talk to a doctor or pharmacist about your health.</p>
+    <p>No accounts, no tracking: quiz answers never leave your device.</p>
+  </div>
+</footer>
+
+<a class="fab" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Take the quiz</a>
+
+<script src="script.js"></script>
+</body>
+</html>
