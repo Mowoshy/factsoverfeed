@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fact Over Feed: social posts</title>
+<!-- Design file for the social posts. Open with #id (e.g. posts.html#c1) to show one post at full size;
+     export.ps1 screenshots each one to social/png/. Content and citations match the website. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #86c8fb; --sky-deep: #5fb3f6; --pale: #eef6ff; --ink: #1b2a45; --muted: #5d6b85;
+    --blue-800: #1458b0; --blue-700: #1872d0; --blue: #2b9bff; --blue-200: #cfe6ff; --blue-100: #e7f3ff;
+    --lav: #c8b5f3; --lav-100: #f1ebff; --lav-700: #6d4fc2; --pink: #ffc9de; --red: #d64545;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #dbe9f7; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); }
+  /* Gallery view (no hash): every post scaled down in a grid */
+  .gallery { display: flex; flex-wrap: wrap; gap: 30px; padding: 30px; }
+  .gallery .post { zoom: .32; }
+  /* Single view (#id): just that post at full size */
+  body.single { overflow: hidden; }
+  body.single .gallery { display: block; padding: 0; }
+  body.single .post { display: none; zoom: 1; }
+  body.single .post.on { display: block; }
+
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; isolation: isolate;
+    background: radial-gradient(120% 75% at 72% 8%, #b4ddff 0%, var(--sky) 46%, var(--sky-deep) 100%); }
+  .post.story { height: 1920px; }
+  .post.pale { background: radial-gradient(120% 75% at 30% 0%, #ffffff 0%, var(--pale) 55%, #dcecff 100%); }
+  .post::after { /* film grain */
+    content: ""; position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: .13;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='2.6' intercept='-0.8'/><feFuncG type='linear' slope='2.6' intercept='-0.8'/><feFuncB type='linear' slope='2.6' intercept='-0.8'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  }
+  .curl { position: absolute; left: 0; top: 0; z-index: 2; width: 250px; height: 250px; }
+  .curl::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #fff 0%, #f6faff 47%, transparent 47.5%); }
+  .curl::after { content: ""; position: absolute; inset: 0; clip-path: polygon(100% 0, 0 100%, 62% 62%); background: linear-gradient(315deg, #d6ebff 0%, #fff 55%, #eef6ff 100%); filter: drop-shadow(8px 8px 14px rgba(20,80,160,.25)); }
+  .cloud { position: absolute; z-index: 1; fill: #fff; filter: drop-shadow(0 12px 18px rgba(20,88,176,.14)); }
+  .cloud.heart { fill: var(--pink); }
+  .twinkle { position: absolute; z-index: 3; filter: drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 18px rgba(255,255,255,.7)); }
+  .twinkle path { fill: #fff; }
+  .twinkle.lav { filter: drop-shadow(0 0 6px rgba(200,181,243,.95)) drop-shadow(0 0 18px rgba(200,181,243,.7)); }
+  .twinkle.lav path { fill: #e4d8ff; }
+  .twinkle .glint { opacity: .75; }
+
+  .inner { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; padding: 96px 88px 80px; }
+  .story .inner { padding: 200px 90px 220px; }
+  .top { display: flex; align-items: center; gap: 16px; }
+  .handle { display: flex; align-items: center; gap: 14px; padding: 12px 24px 12px 14px; border-radius: 99px; background: rgba(255,255,255,.88); font-weight: 800; font-size: 28px; box-shadow: 0 10px 24px rgba(20,88,176,.15); }
+  .handle img { width: 44px; height: 44px; }
+  .count { margin-left: auto; padding: 12px 22px; border-radius: 99px; background: rgba(27,42,69,.82); color: #fff; font-weight: 800; font-size: 24px; letter-spacing: .08em; }
+  .pill { display: inline-block; padding: 14px 28px; border: 2.5px solid #fff; border-radius: 99px; color: #fff; font-weight: 800; font-size: 24px; letter-spacing: .2em; text-transform: uppercase; }
+  .pill.dark { border-color: var(--blue-700); color: var(--blue-700); }
+  h1, h2 { font-weight: 800; letter-spacing: -.045em; line-height: 1.02; }
+  h1 { font-size: 112px; }
+  h2 { font-size: 84px; }
+  .blue { color: var(--blue-800); }
+  .lav-t { color: var(--lav-700); }
+  .lede { font-size: 38px; line-height: 1.4; font-weight: 600; }
+  .muted { color: var(--muted); }
+  .cite { font-size: 26px; font-weight: 600; color: var(--muted); }
+  .on-sky .cite { color: rgba(27,42,69,.75); }
+  .swipe { display: inline-flex; align-items: center; gap: 12px; padding: 18px 32px; border-radius: 99px; background: linear-gradient(145deg, #5db4ff, var(--blue-700)); color: #fff; font-weight: 800; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 16px 30px rgba(24,114,208,.3); }
+  .swipe.white { background: #fff; color: var(--blue-700); box-shadow: 0 16px 30px rgba(20,88,176,.18); }
+  .bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .dots { display: flex; gap: 12px; }
+  .dots i { width: 16px; height: 16px; border-radius: 50%; background: rgba(255,255,255,.6); }
+  .dots i.on { background: #fff; width: 44px; border-radius: 99px; }
+  .pale .dots i { background: var(--blue-200); }
+  .pale .dots i.on { background: var(--blue-700); }
+
+  .card { position: relative; padding: 56px 56px; border-radius: 48px; background: #fff; box-shadow: 0 30px 60px rgba(20,88,176,.16); }
+  .ticket { -webkit-mask: radial-gradient(circle 30px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 30px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; }
+  .tile { display: grid; place-items: center; width: 128px; height: 128px; border-radius: 36px; color: #fff; font-weight: 800; font-size: 54px; letter-spacing: -.03em; background: linear-gradient(145deg, #6cbcff, var(--blue-700)); box-shadow: inset 0 4px 0 rgba(255,255,255,.5), 0 20px 40px rgba(24,114,208,.3); }
+  .tile.lav { background: linear-gradient(145deg, #e2d6ff, #9c82e6); }
+  .tile svg { width: 60px; height: 60px; }
+  .logo-card { width: 360px; border-radius: 34px; box-shadow: 0 40px 70px rgba(20,70,140,.35); rotate: 8deg; }
+  .chip { position: absolute; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 30px; background: rgba(255,255,255,.93); box-shadow: 0 20px 40px rgba(20,88,176,.18); }
+  .chip .ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--lav-100); color: var(--lav-700); }
+  .chip p { font-size: 20px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-700); line-height: 1.35; }
+  .list { list-style: none; padding: 0; margin-top: 18px; font-size: 34px; font-weight: 600; line-height: 1.35; }
+  .list li { position: relative; padding-left: 46px; margin-top: 14px; }
+  .list li::before { content: "✦"; position: absolute; left: 0; top: 2px; color: var(--blue); font-size: 28px; }
+  .list.red li::before { color: var(--red); }
+  .tag { display: inline-block; padding: 10px 22px; border-radius: 99px; font-size: 24px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .tag.blue-t { background: var(--blue-100); color: var(--blue-800); }
+  .tag.red-t { background: #fde2e2; color: #9b1c1c; }
+
+  /* Mock Instagram post used in the "spot the post" designs */
+  .ig { width: 100%; border-radius: 40px; background: #fff; overflow: hidden; box-shadow: 0 30px 60px rgba(20,88,176,.2); }
+  .ig-head { display: flex; align-items: center; gap: 18px; padding: 24px 28px; font-size: 28px; }
+  .ig-head b { display: block; font-weight: 700; }
+  .ig-head small { font-size: 22px; color: var(--muted); }
+  .av { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; color: #fff; font-weight: 800; background: linear-gradient(145deg, #dccdfb, #9c82e6); box-shadow: 0 0 0 4px #fff, 0 0 0 8px #b9a2f1; }
+  .ig-media { display: grid; place-items: center; align-content: center; gap: 18px; height: 520px; text-align: center; color: #5b1838; background: linear-gradient(150deg, #ffd6e7, #ffc2d9 45%, #e9d5ff); }
+  .ig-media .off { font-size: 170px; font-weight: 800; letter-spacing: -.06em; line-height: .85; }
+  .ig-media .off small { display: block; font-size: 44px; letter-spacing: .2em; }
+  .ig-media .code { padding: 14px 30px; border: 4px dashed #5b1838; border-radius: 22px; background: rgba(255,255,255,.6); font-weight: 700; font-size: 34px; }
+  .ig-cap { padding: 22px 28px 30px; font-size: 27px; line-height: 1.4; }
+  .ig-cap b { font-weight: 700; }
+  .ig-cap .h { color: #2f5fa7; }
+  .ig-acts { display: flex; gap: 22px; padding: 22px 28px 0; }
+  .ig-acts svg { width: 46px; height: 46px; fill: none; stroke: #111827; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
+  .ig-acts .save { margin-left: auto; }
+  .poll { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border-radius: 30px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px rgba(20,88,176,.2); }
+  .poll span { padding: 34px 10px; text-align: center; font-weight: 800; font-size: 36px; letter-spacing: -.01em; }
+  .poll span + span { border-left: 3px solid var(--blue-100); }
+  .poll .q { grid-column: 1 / -1; padding: 30px; border-bottom: 3px solid var(--blue-100); background: linear-gradient(90deg, var(--lav-100), var(--blue-100)); font-size: 34px; }
+</style>
+</head>
+<body>
+<div class="gallery">
+
+<!-- ===== CAROUSEL: Before you trust a GLP-1 post (6 slides, 1080x1350) ===== -->
+<section class="post" id="c1" data-clouds="5" data-twinkles="12">
+  <div class="curl"></div>
+  <div class="inner">
+    <div class="top"><span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span><span class="count">1/6</span></div>
+    <div style="margin-top:110px"><span class="pill">✦ GLP-1 edition</span></div>
+    <h1 style="margin-top:36px">Before you trust a GLP-1 post, <span class="blue">ask yourself…</span></h1>
+    <img class="logo-card" src="../docs/logo-3d.png" alt="" style="position:absolute;right:80px;bottom:190px;width:300px">
+    <div class="bottom"><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><span class="swipe">Swipe →</span></div>
+  </div>
+</section>
+
+<section class="post pale" id="c2" data-clouds="3" data-twinkles="8">
+  <div class="inner">
+    <div class="top"><span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span><span class="count">2/6</span></div>
+    <div class="card ticket" style="margin:auto 0">
+      <span class="tile">01</span>
+      <h2 style="margin-top:44px">Is the creator <span class="blue">medically qualified?</span></h2>
+      <p class="lede muted" style="margin-top:30px">A white coat or "Dr." in a username isn't proof. Can you check their credentials outside the app?</p>
+    </div>
+    <div class="bottom"><div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span class="swipe">Swipe →</span></div>
+  </div>
+</section>
+
+<section class="post pale" id="c3" data-clouds="3" data-twinkles="8">
+  <div class="inner">
+    <div class="top"><span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span><span class="count">3/6</span></div>
+    <div class="card ticket" style="margin:auto 0">
+      <span class="tile lav">02</span>
+      <h2 style="margin-top:44px">Are risks and side effects <span class="lav-t">mentioned?</span></h2>
+      <p class="lede muted" style="margin-top:30px">In one study of 50 #ozempic posts, only <b class="blue">14%</b> mentioned side effects at all.</p>
+      <p class="cite" style="margin-top:18px">(Propfe &amp; Seifert, 2026)</p>
+    </div>
+    <div class="bottom"><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div><span class="swipe">Swipe →</span></div>
+  </div>
+</section>
+
+<section class="post pale" id="c4" data-clouds="3" data-twinkles="8">
+  <div class="inner">
+    <div class="top"><span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span><span class="count">4/6</span></div>
+    <div class="card ticket" style="margin:auto 0">
+      <span class="tile">03</span>
+      <h2 style="margin-top:44px">Is it a personal story or <span class="blue">real evidence?</span></h2>
+      <p class="lede muted" style="margin-top:30px">One person's results aren't medical advice. Real evidence points to sources you can actually check.</p>
+    </div>
+    <div class="bottom"><div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div><span class="swipe">Swipe →</span></div>
+  </div>
+</section>
+
+<section class="post pale" id="c5" data-clouds="3" data-twinkles="8">
+  <div class="inner">
+    <div class="top"><span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span><span class="count">5/6</span></div>
+    <div class="card ticket" style="margin:auto 0">
+      <span class="tile lav">04</span>
+      <h2 style="margin-top:44px">Is it sponsored or <span class="lav-t">selling something?</span></h2>
+      <p class="lede muted" style="margin-top:30px">Discount codes, "link in bio" and fast-access telehealth usually mean someone earns money if you buy.</p>
+    </div>
+    <div class="bottom"><div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div><span class="swipe">Swipe →</span></div>
+  </div>
+</section>
+
+<section class="post on-sky" id="c6" data-clouds="5" data-twinkles="14">
+  <div class="curl"></div>
+  <div class="inner">
+    <div class="top"><span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span><span class="count">6/6</span></div>
+    <h1 style="margin-top:150px">Your feed isn't <span class="blue">your doctor.</span></h1>
+    <p class="lede" style="margin-top:36px;max-width:820px">Bring what you saw to a doctor, pharmacist or your campus clinic. Then test yourself: can you spot the post?</p>
+    <div style="margin-top:50px"><span class="swipe white">✦ Take the quiz · link in bio</span></div>
+    <div class="bottom"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div><p class="cite" style="margin-right:auto;margin-left:30px">Source: Propfe &amp; Seifert (2026)</p></div>
+  </div>
+</section>
+
+<!-- ===== SINGLE POSTS (1080x1350) ===== -->
+<section class="post on-sky" id="p1" data-clouds="5" data-twinkles="14">
+  <div class="curl"></div>
+  <div class="inner">
+    <div class="top"><span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span></div>
+    <div class="card ticket" style="margin:auto 0;text-align:center">
+      <p class="pill dark">✦ on your feed</p>
+      <p style="margin-top:30px;font-size:250px;font-weight:800;letter-spacing:-.07em;line-height:.9" class="blue">8 : 1</p>
+      <p class="lede" style="margin-top:30px">For every #ozempic post from a healthcare professional, people taking it made <b>8</b>.</p>
+      <p class="cite" style="margin-top:20px">(Propfe &amp; Seifert, 2026)</p>
+    </div>
+    <div class="bottom"><p class="lede" style="font-size:32px;font-weight:800">Check before you trust ✦</p><span class="swipe white">factoverfeed</span></div>
+  </div>
+</section>
+
+<section class="post pale" id="p2" data-clouds="3" data-twinkles="10">
+  <div class="inner">
+    <div class="top"><span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span></div>
+    <h2 style="margin-top:70px">Side effects, <span class="blue">unfiltered</span></h2>
+    <p class="lede muted" style="margin-top:16px;font-size:32px">What the before &amp; after doesn't show you.</p>
+    <div class="card" style="margin-top:44px;padding:44px 50px">
+      <span class="tag blue-t">Common</span>
+      <ul class="list"><li>Nausea, vomiting or diarrhea</li><li>Stomach pain and constipation</li><li>Heartburn, burping, headache</li></ul>
+      <span class="tag red-t" style="margin-top:34px">Get help right away</span>
+      <ul class="list red"><li>Ongoing upper-stomach pain that may spread to the back</li><li>Peeing less, or swelling in legs or feet</li><li>A rapid or pounding heartbeat</li></ul>
+    </div>
+    <div class="bottom"><p class="cite">(MedlinePlus, n.d.) · Not a complete list. Ask a pharmacist.</p></div>
+  </div>
+</section>
+
+<section class="post on-sky" id="p3" data-clouds="4" data-twinkles="12">
+  <div class="inner">
+    <div class="top"><span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span></div>
+    <h2 style="margin-top:46px">Story, ad, or <span class="blue">evidence?</span></h2>
+    <div class="ig" style="margin-top:40px">
+      <div class="ig-head"><span class="av">R</span><div><b>results_daily</b><small>link in bio 🔗</small></div></div>
+      <div class="ig-media"><p class="off">20%<small>off</small></p><p class="code">code <b>GLOW20</b></p></div>
+      <div class="ig-acts"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9C1.4 8 3.3 4.5 6.8 4.5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.5 0 5.4 3.5 4 6.5C19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg class="save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></div>
+      <p class="ig-cap"><b>results_daily</b> My results came SO fast 😍 use code GLOW20 at the link in my bio!! not sponsored just obsessed <span class="h">#ozempic</span></p>
+    </div>
+    <div class="bottom"><p class="lede" style="font-size:34px;font-weight:800">Comment your guess 👇</p><span class="swipe white">Answer in caption</span></div>
+  </div>
+</section>
+
+<!-- ===== STORIES (1080x1920) ===== -->
+<section class="post story on-sky" id="s1" data-clouds="6" data-twinkles="16">
+  <div class="curl"></div>
+  <div class="inner">
+    <div class="top"><span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span></div>
+    <div style="margin-top:120px"><span class="pill">✦ 2-minute quiz</span></div>
+    <h1 style="margin-top:40px;font-size:128px">Can you <span class="blue">spot the post?</span></h1>
+    <div class="poll" style="margin-top:80px">
+      <span class="q">"Use code GLOW20 at the link in my bio!" is a…</span>
+      <span>Story</span><span class="lav-t">Ad</span><span class="blue">Evidence</span>
+    </div>
+    <div class="chip" style="right:70px;top:1180px"><span class="ico">♥</span><p>✦ only you see<br>your answers</p></div>
+    <div class="bottom" style="justify-content:center"><span class="swipe" style="font-size:34px;padding:26px 44px">✦ Take the quiz · link in bio</span></div>
+  </div>
+</section>
+
+<section class="post story pale" id="s2" data-clouds="5" data-twinkles="12">
+  <div class="inner">
+    <div class="top"><span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span></div>
+    <div style="margin-top:110px"><span class="pill dark">✦ From the clinic, not the comments</span></div>
+    <div class="card ticket" style="margin-top:60px">
+      <p style="font-size:220px;font-weight:800;letter-spacing:-.07em;line-height:.9" class="blue">2/3</p>
+      <p class="lede" style="margin-top:26px">In a clinical trial follow-up, people who stopped semaglutide had regained about two-thirds of the weight they'd lost within a year.</p>
+      <p class="cite" style="margin-top:18px">(Wilding et al., 2022)</p>
+    </div>
+    <div class="card" style="margin-top:40px;background:linear-gradient(160deg,#fff,var(--lav-100))">
+      <p class="lede"><b>Medication is an add-on, not a shortcut.</b> Canada's obesity guideline names nutrition and physical activity as core treatment.</p>
+      <p class="cite" style="margin-top:18px">(Wharton et al., 2020)</p>
+    </div>
+    <div class="bottom" style="justify-content:center"><span class="swipe">✦ More facts · link in bio</span></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+  // Decorations: clouds (a few become hearts) and glowing twinkles at fixed, varied spots per post
+  const CLOUD = 'M12 56C-2 56-3 36 12 35 10 19 31 12 41 24 45 7 73 5 78 23 86 13 106 17 104 34 119 34 121 56 106 56Z';
+  const HEART = 'M60 56C22 33 25 7 45 8c8 .5 12 6 15 11 3-5 7-10.5 15-11 20-1 23 25-15 48Z';
+  const SPARK = 'M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z';
+  const CLOUDS = [[-5, 74, 300], [74, 4, 240], [70, 90, 320], [-4, 22, 200], [40, 95, 260], [80, 52, 200]];
+  // Edge-only spots so twinkles never land inside text
+  const TWINK = [[6, 14, 48], [91, 9, 34], [3, 36, 26], [93, 30, 52], [95, 47, 30], [4, 58, 38], [2, 77, 28], [94, 64, 44], [90, 92, 52], [10, 94, 34], [52, 3, 26], [96, 82, 22], [30, 2, 30], [64, 96, 30], [72, 4, 36], [36, 97, 24]];
+  document.querySelectorAll('.post').forEach((post, p) => {
+    const svg = (cls, d, css, extra = '') => post.insertAdjacentHTML('afterbegin', `<svg class="${cls}" viewBox="0 0 ${cls.startsWith('cloud') ? '120 60' : '100 100'}" style="${css}" aria-hidden="true"><path d="${d}"/>${extra}</svg>`);
+    for (let i = 0; i < (+post.dataset.clouds || 0); i++) {
+      const [x, y, w] = CLOUDS[(i + p) % CLOUDS.length];
+      const heart = (i + p) % 5 === 2 && y < 20; // hearts only up top, never behind buttons
+      svg(heart ? 'cloud heart' : 'cloud', heart ? HEART : CLOUD, `left:${x}%;top:${y}%;width:${heart ? w * .55 : w}px`);
+    }
+    for (let i = 0; i < (+post.dataset.twinkles || 0); i++) {
+      const [x, y, s] = TWINK[(i + p * 3) % TWINK.length];
+      const glint = i % 3 === 0 ? `<path class="glint" d="${SPARK}" transform="rotate(45 50 50) scale(.6) translate(33 33)"/>` : '';
+      svg('twinkle' + ((i + p) % 4 === 1 ? ' lav' : ''), SPARK, `left:${x}%;top:${y}%;width:${s}px;height:${s}px`, glint);
+    }
+  });
+  // Single-post view for export: posts.html#c1 shows only that post
+  const id = location.hash.slice(1);
+  if (id && document.getElementById(id)) { document.body.classList.add('single'); document.getElementById(id).classList.add('on'); }
+</script>
+</body>
+</html>

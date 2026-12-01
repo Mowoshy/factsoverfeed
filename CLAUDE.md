@@ -19,6 +19,10 @@ Mobile-first awareness site about GLP-1 posts on social media.
 - GitHub Pages lets browsers cache files for 10 minutes. Every page loads `styles.css?v=…` and `script.js?v=…`: bump that version on all four pages whenever CSS or JS changes, or phones keep showing the old look.
 - Tooling: Git and GitHub CLI (`gh`) in PowerShell. The user works entirely in Claude Code / PowerShell, not VS Code.
 
+## Social posts
+- `social/posts.html` is the design file for Instagram/TikTok graphics in the site's style (open it in a browser to see them all). `social/export.ps1` saves each post to `social/png/` with headless Edge. `social/captions.md` has captions, hashtags, alt text and sources.
+- `social/` is outside `/docs`, so it is not published on the website.
+
 ## Remotes
 - `origin`: Mowoshy/factsoverfeed (this fork; push here).
 - `upstream`: ashuthegoat6/factsoverfeed (the original design). Pull from it only when asked.
