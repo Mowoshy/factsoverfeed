@@ -262,11 +262,30 @@ const CLOUD_SPOTS = [[-6, 62, 150, 30], [74, 14, 120, -30], [80, 74, 170, 40], [
 const SPARK = 'M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z';
 const TWINKLE_SPOTS = [[8, 12, 22], [90, 8, 14], [22, 34, 10], [70, 28, 26], [94, 46, 12], [4, 54, 16], [32, 70, 12],
   [60, 62, 18], [84, 84, 22], [14, 88, 14], [50, 16, 10], [40, 46, 8], [76, 52, 10], [26, 6, 12], [64, 92, 12], [96, 70, 18]];
+// Tap a cloud and it pops into a heart or a cat face; tap again to turn it back into a cloud
+const HEART = 'M60 56C22 33 25 7 45 8c8 .5 12 6 15 11 3-5 7-10.5 15-11 20-1 23 25-15 48Z';
+const CAT = 'M38 57c-7 0-11-5-11-13V19l8-14 11 12c9-3 19-3 28 0L85 5l8 14v25c0 8-4 13-11 13Z';
+const CAT_FACE = '<g class="face"><circle cx="49" cy="34" r="3.4"/><circle cx="71" cy="34" r="3.4"/><path d="M57 42h6l-3 3.5z"/><path class="w" d="M45 44h-12M45 47l-11 3M75 44h12M75 47l11 3M60 45.5c-1.5 3-5 3-6 1M60 45.5c1.5 3 5 3 6 1"/></g>';
 document.querySelectorAll('[data-clouds]').forEach((host, h) => {
   const n = Number(host.dataset.clouds) || 0;
   for (let i = 0; i < n; i++) {
     const [x, y, w, drift] = CLOUD_SPOTS[(i + h * 2) % CLOUD_SPOTS.length];
-    host.prepend(deco('cloud', '0 0 120 60', CLOUD, `left:${x}%;top:${y}%;width:${w}px;--drift:${drift}px;animation-delay:${-i * 2.3}s`));
+    const cloud = deco('cloud', '0 0 120 60', CLOUD, `left:${x}%;top:${y}%;width:${w}px;--drift:${drift}px;animation-delay:${-i * 2.3}s`);
+    cloud.addEventListener('click', () => {
+      if (cloud.classList.contains('morphing')) return;
+      const path = cloud.querySelector('path');
+      const next = cloud.dataset.shape ? '' : (Math.random() < 0.5 ? 'heart' : 'cat');
+      cloud.classList.add('morphing');
+      setTimeout(() => { // swap the shape while it's squished small
+        cloud.querySelector('.face')?.remove();
+        path.setAttribute('d', next === 'heart' ? HEART : next === 'cat' ? CAT : CLOUD);
+        if (next === 'cat') cloud.insertAdjacentHTML('beforeend', CAT_FACE);
+        cloud.dataset.shape = next;
+        cloud.setAttribute('class', `cloud morphing${next ? ' is-' + next : ''}`);
+      }, 200);
+      setTimeout(() => cloud.classList.remove('morphing'), 650);
+    });
+    host.prepend(cloud);
   }
 });
 document.querySelectorAll('[data-twinkles]').forEach((host, h) => {

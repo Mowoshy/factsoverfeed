@@ -139,6 +139,20 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 
 /* Clouds + twinkles (injected by script.js into [data-clouds] / [data-twinkles]) */
 .cloud { position: absolute; z-index: 1; pointer-events: none; fill: #fff; opacity: .96; filter: drop-shadow(0 8px 14px rgba(20,88,176,.12)); animation: float 9s ease-in-out infinite; }
+/* Clouds are tappable: they pop into a heart or a cat face */
+.cloud { pointer-events: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: fill .3s; }
+.cloud:hover { scale: 1.05; }
+.cloud.morphing { animation: morph .65s var(--soft); }
+@keyframes morph { 0% { scale: 1; } 30% { scale: .25; rotate: -12deg; } 65% { scale: 1.18; rotate: 6deg; } 100% { scale: 1; rotate: 0deg; } }
+.cloud.is-heart { fill: #ffd0e2; filter: drop-shadow(0 8px 14px rgba(214,51,108,.22)); }
+.cloud.is-cat { fill: #fff; }
+.cloud .face circle, .cloud .face path { fill: var(--blue-700); }
+.cloud .face .w { fill: none; stroke: var(--blue-700); stroke-width: 1.6; stroke-linecap: round; }
+/* Let taps fall through empty parts of the content layer to the clouds behind it,
+   while everything interactive keeps working */
+[data-clouds] .wrap, [data-clouds] .wrap * { pointer-events: none; }
+[data-clouds] .wrap :is(a, button, input, label, select, textarea, [tabindex], .spin-stage, .spin-stage *, .ig-post, .ig-post *, .feed, .track, .track *, .carousel, .dots, .chip-card, .chip-card *, .result, .result *) { pointer-events: auto; }
+
 .twinkle {
   position: absolute; z-index: 1; pointer-events: none; overflow: visible; animation: twinkle 3.6s ease-in-out infinite;
   filter: drop-shadow(0 0 4px rgba(255,255,255,.95)) drop-shadow(0 0 12px rgba(255,255,255,.7));
