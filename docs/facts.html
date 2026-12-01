@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="badge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Unbounded:wght@700;900&family=VT323&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
@@ -31,6 +31,7 @@
       <use href="#bump" transform="rotate(292.5 50 50)"/><use href="#bump" transform="rotate(315 50 50)"/><use href="#bump" transform="rotate(337.5 50 50)"/>
     </symbol>
     <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z"/></symbol>
+    <symbol id="star" viewBox="0 0 100 100"><path d="M50 4l13.5 29.5 32 3.6-23.8 21.7 6.7 31.6L50 74.3 21.6 90.4l6.7-31.6L4.5 37.1l32-3.6z"/></symbol>
     <linearGradient id="sticker-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd0ff"/></linearGradient>
   </defs>
 </svg>
@@ -61,13 +62,15 @@
 
 <main id="main">
 
-  <section class="lp-page-hero grain">
+  <section class="lp-page-hero grain" data-stars="6">
+    <div class="ht-panel hp1" aria-hidden="true"></div><div class="ht-panel hp2" aria-hidden="true"></div>
     <span class="lp-ghost" aria-hidden="true">GLP-1</span>
-    <svg class="sparkle s1" aria-hidden="true"><use href="#sparkle"/></svg>
-    <svg class="sparkle s2" aria-hidden="true"><use href="#sparkle"/></svg>
+    <svg class="sparkle s1" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="sparkle s2" aria-hidden="true"><use href="#star"/></svg>
     <div class="wrap">
       <p class="lp-brand">FACT OVER FEED · GET THE FACTS</p>
       <h1><span class="lp-display sm">THE<br>FACTS</span><span class="lp-sub">about GLP-1s and what your feed leaves out</span></h1>
+      <p class="px-cap dark" aria-hidden="true">stop, check, then trust —</p>
     </div>
   </section>
 
@@ -84,7 +87,7 @@
     </div>
   </section>
 
-  <section class="band soft tilt-top">
+  <section data-stars="3" class="band soft tilt-top">
     <div class="wrap narrow prose reveal">
       <div class="sticker num on-light" aria-hidden="true"><svg><use href="#scallop" fill="#2b9bff"/></svg><span>2</span></div>
       <h2 class="section-title">Who are they actually for?</h2>
@@ -97,7 +100,7 @@
     </div>
   </section>
 
-  <section class="band dark tilt-top">
+  <section data-stars="4" class="band dark tilt-top">
     <div class="wrap reveal">
       <div class="sticker num" aria-hidden="true"><svg><use href="#scallop" fill="url(#sticker-fill)"/></svg><span>3</span></div>
       <h2 class="section-title">What viral posts <em>often leave out</em></h2>
@@ -130,9 +133,89 @@
     </div>
   </section>
 
-  <section class="band soft tilt-top" id="numbers">
+  <section class="band tilt-top" id="side-effects" data-stars="3">
     <div class="wrap reveal">
       <div class="sticker num on-light" aria-hidden="true"><svg><use href="#scallop" fill="#2b9bff"/></svg><span>4</span></div>
+      <h2 class="section-title">Side effects, <em>unfiltered</em></h2>
+      <p class="px-cap dark" aria-hidden="true">what the before &amp; after skips —</p>
+      <p style="margin-top:12px;max-width:60ch">This is what the official drug information for semaglutide (the medicine in Ozempic and Wegovy) lists. It isn't a complete list. A pharmacist can walk you through all of it.<sup><a href="#ref-7" id="cite-7">7</a></sup></p>
+      <div class="types">
+        <article class="type se-common">
+          <h3>Common</h3>
+          <ul class="se-list">
+            <li>Nausea, vomiting or diarrhea</li>
+            <li>Stomach pain</li>
+            <li>Constipation</li>
+            <li>Heartburn and burping</li>
+            <li>Headache</li>
+            <li>Runny nose or sore throat</li>
+          </ul>
+          <p class="se-note">Stomach side effects are more likely at higher doses and often ease as the body adjusts.<sup><a href="#ref-1">1</a></sup></p>
+        </article>
+        <article class="type se-urgent">
+          <h3>Get help right away</h3>
+          <p class="se-note" style="margin-top:6px">Call a doctor or get emergency care for:<sup><a href="#ref-7">7</a></sup></p>
+          <ul class="se-list">
+            <li>Ongoing pain in the upper-left or middle of the stomach that may spread to the back, with or without vomiting</li>
+            <li>Peeing less than usual, or swelling in the legs, ankles or feet</li>
+            <li>A rapid or pounding heartbeat</li>
+            <li>Not being able to keep liquids down, which can lead to dehydration</li>
+          </ul>
+        </article>
+        <article class="type se-label">
+          <h3>Also on the label</h3>
+          <ul class="se-list">
+            <li>Semaglutide may raise the risk of thyroid tumours, including a type of thyroid cancer.<sup><a href="#ref-7">7</a></sup></li>
+            <li>Doctors tell patients to stop it 2 months before a planned pregnancy, and to call right away if they become pregnant while taking it.<sup><a href="#ref-7">7</a></sup></li>
+            <li>Health Canada found a possible link to inhaling stomach contents during general anesthesia, so tell your care team before any surgery or sedation.<sup><a href="#ref-10" id="cite-10">10</a></sup></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section data-stars="4" class="band dark tilt-top" id="experts">
+    <div class="wrap reveal">
+      <div class="sticker num" aria-hidden="true"><svg><use href="#scallop" fill="url(#sticker-fill)"/></svg><span>5</span></div>
+      <h2 class="section-title">What healthcare <em>professionals say</em></h2>
+      <p class="px-cap" aria-hidden="true">from the clinic, not the comments —</p>
+      <p style="margin-top:12px">Five points from Canada's clinical guideline for doctors and from medical research. Swipe through.</p>
+      <div class="carousel" data-carousel>
+        <div class="track" tabindex="0" aria-label="Five points from healthcare professionals. Scroll sideways to read each one.">
+          <article class="slide">
+            <span class="num">1</span>
+            <h3>It's a chronic disease, not a trend</h3>
+            <p>Canada's obesity guideline, written by doctors and specialists with Obesity Canada, describes obesity as a complex, chronic, relapsing disease.<sup><a href="#ref-9" id="cite-9">9</a></sup></p>
+          </article>
+          <article class="slide">
+            <span class="num">2</span>
+            <h3>Medication is an add-on, not a shortcut</h3>
+            <p>The guideline names nutrition therapy and physical activity as the core treatments. Medication, like psychological support and surgery, is an added option on top of those.<sup><a href="#ref-9">9</a></sup></p>
+          </article>
+          <article class="slide">
+            <span class="num">3</span>
+            <h3>Stopping usually means regaining</h3>
+            <p>In a clinical trial follow-up, people who stopped semaglutide had regained about two-thirds of the weight they'd lost within a year. The researchers concluded ongoing treatment is needed to keep the benefits.<sup><a href="#ref-8" id="cite-8">8</a></sup></p>
+          </article>
+          <article class="slide">
+            <span class="num">4</span>
+            <h3>Goals should be about health</h3>
+            <p>Doctors are told to agree on goals with each person, focusing on the health value they get from treatment, not just a number on a scale.<sup><a href="#ref-9">9</a></sup></p>
+          </article>
+          <article class="slide">
+            <span class="num">5</span>
+            <h3>Stigma hurts health too</h3>
+            <p>People living with obesity face bias and stigma that harm their health regardless of their weight or BMI. Judging bodies, including in comment sections, isn't harmless.<sup><a href="#ref-9">9</a></sup></p>
+          </article>
+        </div>
+        <div class="dots" role="group" aria-label="Choose a point"></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-stars="3" class="band soft tilt-top" id="numbers">
+    <div class="wrap reveal">
+      <div class="sticker num on-light" aria-hidden="true"><svg><use href="#scallop" fill="#2b9bff"/></svg><span>6</span></div>
       <h2 class="section-title">Why this matters</h2>
       <div class="stats">
         <article class="stat">
@@ -171,7 +254,7 @@
 
   <section class="band tilt-top">
     <div class="wrap reveal">
-      <div class="sticker num on-light" aria-hidden="true"><svg><use href="#scallop" fill="#2b9bff"/></svg><span>5</span></div>
+      <div class="sticker num on-light" aria-hidden="true"><svg><use href="#scallop" fill="#2b9bff"/></svg><span>7</span></div>
       <h2 class="section-title">What this means for you</h2>
       <p style="margin-top:12px;max-width:60ch">Most GLP-1 posts fall into one of three types. Each can be useful, but only one is built to give you medical facts.</p>
       <div class="types">
@@ -219,6 +302,10 @@
       <li id="ref-4">Propfe, L. E., &amp; Seifert, R. (2026). Misrepresentation of semaglutide in social media. <i>Naunyn-Schmiedeberg's Archives of Pharmacology, 399</i>(1), 815–832. <a href="https://pubmed.ncbi.nlm.nih.gov/40682686/" target="_blank" rel="noopener">PubMed</a> <a href="#cite-4" aria-label="Back to text">↩</a></li>
       <li id="ref-5">Roy, T. (2024, May 22). Young people are increasingly using Wegovy and Ozempic. Michigan Medicine. <a href="https://www.michiganmedicine.org/health-lab/young-people-are-increasingly-using-wegovy-and-ozempic" target="_blank" rel="noopener">Read article</a> <a href="#cite-5" aria-label="Back to text">↩</a></li>
       <li id="ref-6">Statistics Canada. (2024, June 25). Scrolling through the social media stats. <a href="https://www.statcan.gc.ca/o1/en/plus/6540-scrolling-through-social-media-stats" target="_blank" rel="noopener">Read article</a> <a href="#cite-6" aria-label="Back to text">↩</a></li>
+      <li id="ref-7">MedlinePlus. Semaglutide injection. U.S. National Library of Medicine. <a href="https://medlineplus.gov/druginfo/meds/a618008.html" target="_blank" rel="noopener">Read drug information</a> <a href="#cite-7" aria-label="Back to text">↩</a></li>
+      <li id="ref-8">Wilding, J. P. H., Batterham, R. L., Davies, M., et al. (2022). Weight regain and cardiometabolic effects after withdrawal of semaglutide: The STEP 1 trial extension. <i>Diabetes, Obesity and Metabolism, 24</i>(8), 1553–1564. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9542252/" target="_blank" rel="noopener">Read study</a> <a href="#cite-8" aria-label="Back to text">↩</a></li>
+      <li id="ref-9">Wharton, S., Lau, D. C. W., Vallis, M., et al. (2020). Obesity in adults: a clinical practice guideline. <i>CMAJ, 192</i>(31), E875–E891. <a href="https://www.cmaj.ca/content/192/31/E875" target="_blank" rel="noopener">Read guideline</a> <a href="#cite-9" aria-label="Back to text">↩</a></li>
+      <li id="ref-10">Health Canada. (2026). Health Product InfoWatch: April 2026 (safety review of GLP-1 receptor agonists and pulmonary aspiration). <a href="https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/health-product-infowatch/april-2026.html" target="_blank" rel="noopener">Read recap</a> <a href="#cite-10" aria-label="Back to text">↩</a></li>
     </ol>
   </div>
 </section>

@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="badge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Unbounded:wght@700;900&family=VT323&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
@@ -33,6 +33,7 @@
       <use href="#bump" transform="rotate(292.5 50 50)"/><use href="#bump" transform="rotate(315 50 50)"/><use href="#bump" transform="rotate(337.5 50 50)"/>
     </symbol>
     <symbol id="sparkle" viewBox="0 0 100 100"><path d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z"/></symbol>
+    <symbol id="star" viewBox="0 0 100 100"><path d="M50 4l13.5 29.5 32 3.6-23.8 21.7 6.7 31.6L50 74.3 21.6 90.4l6.7-31.6L4.5 37.1l32-3.6z"/></symbol>
     <linearGradient id="sticker-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd0ff"/></linearGradient>
   </defs>
 </svg>
@@ -53,11 +54,13 @@
 <main id="main">
 
   <!-- Hero -->
-  <section class="lp-hero grain" data-scroll="hero">
+  <section class="lp-hero grain" data-scroll="hero" data-stars="6">
     <span class="lp-ghost" aria-hidden="true">FEED</span>
-    <svg class="sparkle s1" aria-hidden="true"><use href="#sparkle"/></svg>
-    <svg class="sparkle s2" aria-hidden="true"><use href="#sparkle"/></svg>
-    <svg class="sparkle s3" aria-hidden="true"><use href="#sparkle"/></svg>
+    <div class="ht-panel hp1" aria-hidden="true"></div>
+    <div class="ht-panel hp2" aria-hidden="true"></div>
+    <svg class="sparkle s1" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="sparkle s2" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="sparkle s3" aria-hidden="true"><use href="#star"/></svg>
 
     <div class="wrap lp-hero-inner">
       <p class="lp-brand">FACT OVER FEED · GLP-1 EDITION</p>
@@ -71,6 +74,7 @@
       </h1>
       <p class="lp-lede">You've seen the before &amp; after.<br><b>But what happened in between?</b></p>
       <p class="lp-meta">For women 18–25 · 2-minute quiz · 100% private</p>
+      <p class="px-cap dark" aria-hidden="true">scroll, scroll, stop &amp; check —</p>
 
       <div class="lp-tiles">
         <a class="lp-tile" href="facts.html"><span>Get the<br>facts</span><small>What GLP-1s really are</small></a>
@@ -80,8 +84,30 @@
     </div>
   </section>
 
+  <!-- Poster: Fact / Over / Feed in script over halftone panels -->
+  <section class="lp-poster" data-stars="9" aria-label="Fact over feed">
+    <div class="wrap">
+      <p class="px-cap" aria-hidden="true">is it a story, is it an ad,<br>is it the facts —</p>
+      <div class="poster-row r1" data-scroll>
+        <div class="ht-box hb-fade" aria-hidden="true"></div>
+        <span class="script" aria-hidden="true">Fact</span>
+      </div>
+      <div class="poster-row r2" data-scroll>
+        <span class="script" aria-hidden="true">Over</span>
+        <div class="ht-box hb-badge" aria-hidden="true"></div>
+      </div>
+      <p class="px-cap small" aria-hidden="true">a campaign by students, for you</p>
+      <div class="poster-row r3" data-scroll>
+        <div class="ht-box hb-ring" aria-hidden="true"></div>
+        <span class="script" aria-hidden="true">Feed</span>
+      </div>
+      <p class="px-cap" aria-hidden="true">(your feed isn't your doctor) fact over feed</p>
+    </div>
+  </section>
+
   <!-- 1: spot the post -->
-  <section class="lp-blue grain" data-scroll="raw">
+  <section class="lp-blue grain" data-scroll="raw" data-stars="5">
+    <div class="ht-panel hp3" aria-hidden="true"></div>
     <span class="lp-ghost lp-ghost-bottom" aria-hidden="true">SCROLL</span>
     <div class="wrap lp-split">
       <div class="lp-copy reveal">
@@ -109,8 +135,8 @@
   </section>
 
   <!-- 2: check a post -->
-  <section class="lp-light">
-    <svg class="sparkle s4" aria-hidden="true"><use href="#sparkle"/></svg>
+  <section class="lp-light" data-stars="4">
+    <svg class="sparkle s4" aria-hidden="true"><use href="#star"/></svg>
     <div class="wrap lp-split two">
       <div class="lp-copy reveal">
         <div class="sticker num" aria-hidden="true"><svg><use href="#scallop" fill="#2b9bff"/></svg><span>2</span></div>
@@ -125,7 +151,7 @@
   </section>
 
   <!-- 3: about -->
-  <section class="lp-about grain">
+  <section class="lp-about grain" data-stars="5">
     <div class="wrap lp-split two">
       <div class="lp-copy reveal">
         <div class="sticker num" aria-hidden="true"><svg><use href="#scallop" fill="url(#sticker-fill)"/></svg><span>3</span></div>

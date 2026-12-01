@@ -204,9 +204,10 @@ const scrollers = [...document.querySelectorAll('[data-scroll]')];
 if (scrollers.length) {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (n) => Math.min(1, Math.max(0, n));
-  let queued = false;
-  const tick = () => {
-    queued = false;
+  const target = new Map();
+  const current = new Map();
+  const ease = (t) => t * t * (3 - 2 * t); // smoothstep: soft start and soft landing
+  const measure = () => {
     const vh = innerHeight;
     scrollers.forEach((el) => {
       const r = el.getBoundingClientRect();
@@ -215,16 +216,51 @@ if (scrollers.length) {
       if (still.matches) p = mode === 'hero' ? 0 : mode === 'raw' ? 0.5 : 1;
       else if (mode === 'hero') p = clamp(-r.top / r.height);
       else if (mode === 'raw') p = clamp((vh - r.top) / (vh + r.height));
-      else p = clamp((vh - r.top) / (vh * 0.6));
-      el.style.setProperty('--p', p.toFixed(3));
+      else p = ease(clamp((vh - r.top) / (vh * 0.7)));
+      target.set(el, p);
+      if (!current.has(el)) current.set(el, p);
     });
   };
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
-  addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue);
-  still.addEventListener('change', queue);
-  tick();
+  // Each frame, move the drawn value a fraction of the way to the target so motion glides and settles
+  let running = false;
+  const frame = () => {
+    let moving = false;
+    scrollers.forEach((el) => {
+      const goal = target.get(el);
+      let now = current.get(el);
+      now += (goal - now) * (still.matches ? 1 : 0.09);
+      if (Math.abs(goal - now) < 0.0005) now = goal; else moving = true;
+      current.set(el, now);
+      el.style.setProperty('--p', now.toFixed(4));
+    });
+    running = moving;
+    if (moving) requestAnimationFrame(frame);
+  };
+  const kick = () => { measure(); if (!running) { running = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
+  still.addEventListener('change', kick);
+  kick();
 }
+
+// Scatter decorative stars (filled and outlined) into [data-stars] sections at fixed, varied spots
+const STAR_SPOTS = [
+  [6, 8, 34], [88, 12, 22], [78, 46, 44], [4, 62, 26], [92, 78, 30],
+  [20, 90, 18], [50, 4, 16], [64, 70, 20], [36, 30, 14], [12, 38, 20],
+];
+document.querySelectorAll('[data-stars]').forEach((section, s) => {
+  const n = Number(section.dataset.stars) || 0;
+  for (let i = 0; i < n; i++) {
+    const [x, y, size] = STAR_SPOTS[(i + s * 3) % STAR_SPOTS.length];
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', (i + s) % 3 === 1 ? 'star o' : 'star');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.style.cssText = `left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${-i * 1.3}s`;
+    svg.innerHTML = '<use href="#star"/>';
+    section.prepend(svg);
+  }
+});
 
 // Fade sections in as they scroll into view
 const observer = new IntersectionObserver((entries) => {
