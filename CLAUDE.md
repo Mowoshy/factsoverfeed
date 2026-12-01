@@ -16,6 +16,7 @@ Mobile-first awareness site about GLP-1 posts on social media.
 - GitHub Pages serves from branch `main`, folder `/docs`.
 - Live site: https://mowoshy.github.io/factsoverfeed/
 - Pushing to `main` deploys; the site updates about a minute later.
+- GitHub Pages lets browsers cache files for 10 minutes. Every page loads `styles.css?v=…` and `script.js?v=…`: bump that version on all four pages whenever CSS or JS changes, or phones keep showing the old look.
 - Tooling: Git and GitHub CLI (`gh`) in PowerShell. The user works entirely in Claude Code / PowerShell, not VS Code.
 
 ## Remotes
