@@ -244,6 +244,75 @@ if (scrollers.length) {
   kick();
 }
 
+// Fofo, the Fact Over Feed mascot: an original glossy cat-ghost drawn in SVG.
+// <button class="fofo-btn" data-pose="wave|phone|magnifier|heart|star|sleep" data-greet="…"> gets filled in here.
+const FOFO_TIPS = [
+  'check who\'s posting ✦', 'look for #ad or a code 👀', 'no side effects mentioned? red flag', 'ask a pharmacist, not the comments',
+  'one story isn\'t evidence ✦', '"not sponsored" can still mean $$', 'no judgement, just facts 💙', 'pause before you save ✦',
+];
+const BLOB = 'M58 176C40 176 32 158 33 134 34 108 37 86 44 68L41 34C41 28 46 26 50 29L72 47C86 42 114 42 128 47L150 29C154 26 159 28 159 34L156 68C163 86 166 108 167 134 168 158 160 176 142 176 132 176 126 170 118 173 108 178 92 178 82 173 74 170 68 176 58 176Z';
+let fofoCount = 0;
+function fofoSVG(pose) {
+  const u = 'f' + (++fofoCount);
+  const body = `url(#${u}b)`;
+  const arm = (cx, cy, rot, cls = '') => `<ellipse class="${cls}" cx="${cx}" cy="${cy}" rx="15" ry="10.5" transform="rotate(${rot} ${cx} ${cy})" fill="url(#${u}a)" stroke="rgba(255,255,255,.7)" stroke-width="1.6"/>`;
+  const eyes = pose === 'sleep'
+    ? '<path d="M77 108q7 5 14 0M109 108q7 5 14 0" fill="none" stroke="#26305e" stroke-width="3.4" stroke-linecap="round"/>'
+    : pose === 'star' || pose === 'heart'
+      ? '<path d="M77 110q7-8 14 0M109 110q7-8 14 0" fill="none" stroke="#26305e" stroke-width="3.6" stroke-linecap="round"/>'
+      : '<g class="f-eyes"><ellipse cx="84" cy="107" rx="5.6" ry="6.8" fill="#26305e"/><ellipse cx="116" cy="107" rx="5.6" ry="6.8" fill="#26305e"/><circle cx="86" cy="104.5" r="1.9" fill="#fff"/><circle cx="118" cy="104.5" r="1.9" fill="#fff"/></g>';
+  let back = '', front = '', arms = arm(40, 138, -30) + arm(160, 138, 30);
+  if (pose === 'wave') arms = arm(40, 138, -30) + `<g class="f-wave">${arm(166, 100, -65)}</g>`;
+  if (pose === 'phone') {
+    arms = '';
+    front = `<rect x="76" y="120" width="48" height="58" rx="10" fill="url(#${u}p)" stroke="#fff" stroke-width="3"/><path d="M90 149l7 7 13-15" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>${arm(72, 156, -60)}${arm(128, 156, 60)}`;
+  }
+  if (pose === 'magnifier') {
+    arms = arm(40, 138, -30);
+    front = `<path d="M146 128l-14 18" stroke="#8b6cff" stroke-width="8" stroke-linecap="round"/><circle cx="158" cy="112" r="17" fill="rgba(255,255,255,.4)" stroke="#fff" stroke-width="6"/>${arm(150, 136, 40)}`;
+  }
+  if (pose === 'heart') {
+    arms = '';
+    front = `<path d="M100 178c-26-15-30-33-19-41 7-5 15-2 19 5 4-7 12-10 19-5 11 8 7 26-19 41z" fill="#ff9cc6" stroke="#fff" stroke-width="3"/>${arm(76, 152, -55)}${arm(124, 152, 55)}`;
+  }
+  if (pose === 'star') back = '<path class="f-star" transform="translate(-14 -16) scale(1.5)" d="M52 6l14 30 33 4-24 22 6 33-29-16-29 16 6-33L5 40l33-4z" fill="#ffd54a" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>';
+  const zz = pose === 'sleep' ? '<text class="f-zz" x="150" y="40" font-size="26" font-weight="800" fill="#8b6cff">z</text><text class="f-zz two" x="168" y="20" font-size="18" font-weight="800" fill="#b9a2f1">z</text>' : '';
+  return `<svg viewBox="0 0 200 210" aria-hidden="true" focusable="false"><defs>
+    <radialGradient id="${u}b" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#f4f6ff"/><stop offset=".2" stop-color="#cbd6ff"/><stop offset=".48" stop-color="#90a6ff"/><stop offset=".76" stop-color="#6c83f5"/><stop offset="1" stop-color="#5568df"/></radialGradient>
+    <radialGradient id="${u}a" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#e4e9ff"/><stop offset=".55" stop-color="#9caeff"/><stop offset="1" stop-color="#6a7ff0"/></radialGradient>
+    <radialGradient id="${u}r" cx=".82" cy=".86" r=".6"><stop offset="0" stop-color="#d9c9ff" stop-opacity=".95"/><stop offset="1" stop-color="#d9c9ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${u}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6cbcff"/><stop offset="1" stop-color="#1458b0"/></linearGradient>
+    <filter id="${u}s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="${u}g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
+    <ellipse class="f-shadow" cx="100" cy="198" rx="50" ry="8" fill="#5b7cff" opacity=".35" filter="url(#${u}s)"/>
+    <g class="f-body">${back}
+      <path d="${BLOB}" fill="${body}"/><path d="${BLOB}" fill="url(#${u}r)"/>
+      <path d="M50 38l15 13M150 38l-15 13" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55" filter="url(#${u}g)"/>
+      <ellipse cx="78" cy="72" rx="22" ry="11" transform="rotate(-22 78 72)" fill="#fff" opacity=".8" filter="url(#${u}g)"/>
+      ${arms}${eyes}<ellipse cx="72" cy="121" rx="8" ry="4.5" fill="#ff9cc6" opacity=".45"/><ellipse cx="128" cy="121" rx="8" ry="4.5" fill="#ff9cc6" opacity=".45"/>
+      ${front}${zz}</g></svg>`;
+}
+document.querySelectorAll('.fofo-btn').forEach((btn) => {
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Fofo, the Fact Over Feed mascot. Tap for a tip.');
+  btn.insertAdjacentHTML('afterbegin', fofoSVG(btn.dataset.pose || 'wave'));
+  const say = document.createElement('span');
+  say.className = 'fofo-say';
+  say.setAttribute('role', 'status');
+  btn.append(say);
+  let hideTimer;
+  if (btn.dataset.greet) { say.textContent = btn.dataset.greet; say.classList.add('show'); }
+  let tipIndex = Math.floor(Math.random() * FOFO_TIPS.length);
+  btn.addEventListener('click', () => {
+    tipIndex = (tipIndex + 1) % FOFO_TIPS.length;
+    say.textContent = FOFO_TIPS[tipIndex];
+    say.classList.add('show');
+    btn.classList.remove('hop'); void btn.offsetWidth; btn.classList.add('hop');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => say.classList.remove('show'), 3200);
+  });
+});
+
 // Clouds and twinkles: decorative, injected into [data-clouds] / [data-twinkles] at fixed, varied spots
 const SVGNS = 'http://www.w3.org/2000/svg';
 const deco = (cls, viewBox, d, style) => {

@@ -378,6 +378,47 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .ig-verdict:not(:empty) { margin-top: 10px; animation: pop-in .6s var(--soft); }
 .ig-verdict b { color: var(--blue-800); }
 
+/* ---------- Fofo, the mascot ---------- */
+.fofo-btn {
+  position: relative; display: inline-grid; place-items: center; width: 120px; aspect-ratio: 200 / 210; padding: 0; border: 0; background: none;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; vertical-align: bottom;
+}
+.fofo-btn svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 18px rgba(91,124,255,.32)); }
+.fofo-btn.sm { width: 92px; }
+.fofo-btn.big { width: 210px; }
+.fofo-btn:focus-visible { outline: 3px dashed var(--lav-700); outline-offset: 4px; border-radius: 30px; }
+.fofo-btn .f-body { transform-box: view-box; transform-origin: 100px 190px; animation: fofo-bob 3.6s ease-in-out infinite; }
+.fofo-btn .f-shadow { transform-box: view-box; transform-origin: 100px 198px; animation: fofo-shadow 3.6s ease-in-out infinite; }
+@keyframes fofo-bob { 0%, 100% { translate: 0 0; scale: 1 1; } 50% { translate: 0 -7px; scale: .985 1.015; } }
+@keyframes fofo-shadow { 0%, 100% { scale: 1; opacity: .35; } 50% { scale: .82; opacity: .22; } }
+.fofo-btn .f-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.2s infinite; }
+.fofo-btn .f-wave { transform-box: view-box; transform-origin: 150px 120px; animation: fofo-wave 1.4s ease-in-out infinite; }
+@keyframes fofo-wave { 0%, 100% { rotate: 0deg; } 50% { rotate: -22deg; } }
+.fofo-btn .f-zz { animation: fofo-z 2.6s ease-in-out infinite; }
+.fofo-btn .f-zz.two { animation-delay: -1.3s; }
+@keyframes fofo-z { 0% { opacity: 0; translate: 0 6px; } 40% { opacity: 1; } 100% { opacity: 0; translate: 6px -14px; } }
+.fofo-btn .f-star { transform-box: fill-box; transform-origin: center; animation: twinkle 3s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(255,213,74,.8)); }
+/* Tap: squash, hop, land */
+.fofo-btn.hop svg { animation: fofo-hop .75s cubic-bezier(.3, .7, .4, 1); }
+@keyframes fofo-hop { 0% { translate: 0 0; scale: 1 1; } 18% { translate: 0 4px; scale: 1.12 .86; } 48% { translate: 0 -34px; scale: .92 1.1; } 74% { translate: 0 0; scale: 1.08 .9; } 100% { translate: 0 0; scale: 1 1; } }
+/* Speech bubble */
+.fofo-say {
+  position: absolute; z-index: 5; left: 50%; bottom: calc(100% - 4px); translate: -50% 6px; padding: 9px 14px; border-radius: 16px;
+  background: #fff; color: var(--blue-800); font-size: 12.5px; font-weight: 800; white-space: nowrap; pointer-events: none;
+  box-shadow: 0 10px 24px rgba(24,114,208,.18); opacity: 0; scale: .85; transition: opacity .35s var(--soft), scale .35s var(--soft), translate .35s var(--soft);
+}
+.fofo-say::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: #fff; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+.fofo-say.show { opacity: 1; scale: 1; translate: -50% 0; }
+/* Placements */
+.stage .hero-fofo { position: absolute; z-index: 5; left: calc(50% - 160px); bottom: -40px; width: 98px; }
+.stage .hero-fofo .fofo-say { left: 0; translate: 0 6px; } /* phones: bubble grows to the right so it stays on screen */
+.stage .hero-fofo .fofo-say.show { translate: 0 0; }
+.stage .hero-fofo .fofo-say::after { left: 40px; }
+.footer .footer-fofo { display: grid; width: 80px; margin: -10px 0 6px auto; } /* phones: sits above the text */
+.result .result-fofo { float: right; width: 92px; margin: -8px -4px 0 10px; }
+.about-fofo { display: grid; place-items: center; padding-top: 30px; }
+.sky-hero .fofo-btn.sm { margin-top: 22px; }
+
 /* Expert facts */
 .facts3 { display: grid; gap: 14px; margin-top: 28px; }
 .fact { position: relative; padding: 24px; border-radius: var(--radius); background: var(--paper); box-shadow: 0 16px 34px rgba(24,114,208,.1); }
@@ -522,6 +563,11 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
   .top-cta { margin-left: 18px; }
   .menu-btn, .menu { display: none; }
   .side-text { display: block; }
+  .stage .hero-fofo { left: calc(50% - 250px); bottom: -30px; width: 140px; }
+  .footer .footer-fofo { position: absolute; right: 24px; top: 18px; width: 100px; margin: 0; }
+  .stage .hero-fofo .fofo-say { left: 50%; translate: -50% 6px; }
+  .stage .hero-fofo .fofo-say.show { translate: -50% 0; }
+  .stage .hero-fofo .fofo-say::after { left: 50%; }
   .corner-text { display: block; }
   .curl { width: min(20vw, 220px); }
   .sticker-row { display: contents; }
