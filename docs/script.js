@@ -244,7 +244,7 @@ if (scrollers.length) {
   kick();
 }
 
-// Fofo, the Fact Over Feed mascot: an original glossy cat-ghost drawn in SVG.
+// Factie, the Fact Over Feed mascot (CSS/JS names still say fofo): an original glossy cat-ghost drawn in SVG.
 // <button class="fofo-btn" data-pose="wave|phone|magnifier|heart|star|sleep" data-greet="…"> gets filled in here.
 const FOFO_TIPS = [
   'check who\'s posting ✦', 'look for #ad or a code 👀', 'no side effects mentioned? red flag', 'ask a pharmacist, not the comments',
@@ -294,7 +294,7 @@ function fofoSVG(pose) {
 }
 document.querySelectorAll('.fofo-btn').forEach((btn) => {
   btn.type = 'button';
-  btn.setAttribute('aria-label', 'Fofo, the Fact Over Feed mascot. Tap for a tip.');
+  btn.setAttribute('aria-label', 'Factie, the Fact Over Feed mascot. Tap for a tip.');
   btn.insertAdjacentHTML('afterbegin', fofoSVG(btn.dataset.pose || 'wave'));
   const say = document.createElement('span');
   say.className = 'fofo-say';
