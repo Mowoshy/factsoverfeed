@@ -410,10 +410,11 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .fofo-say::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: #fff; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
 .fofo-say.show { opacity: 1; scale: 1; translate: -50% 0; }
 /* Placements */
-.stage .hero-fofo { position: absolute; z-index: 5; left: calc(50% - 160px); bottom: -40px; width: 98px; }
-.stage .hero-fofo .fofo-say { left: 0; translate: 0 6px; } /* phones: bubble grows to the right so it stays on screen */
+/* Fofo perches on the logo card's top-right corner; the card is 230×300 and centred in a 420px-tall stage on phones */
+.stage .hero-fofo { position: absolute; z-index: 5; left: calc(50% + 40px); top: -28px; width: 100px; }
+.stage .hero-fofo .fofo-say { left: auto; right: 76%; bottom: 64%; translate: 0 6px; } /* bubble floats to Fofo's left */
 .stage .hero-fofo .fofo-say.show { translate: 0 0; }
-.stage .hero-fofo .fofo-say::after { left: 40px; }
+.stage .hero-fofo .fofo-say::after { left: auto; right: -5px; bottom: 12px; }
 .footer .footer-fofo { display: grid; width: 80px; margin: -10px 0 6px auto; } /* phones: sits above the text */
 .result .result-fofo { float: right; width: 92px; margin: -8px -4px 0 10px; }
 .about-fofo { display: grid; place-items: center; padding-top: 30px; }
@@ -616,11 +617,8 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
   .top-cta { margin-left: 18px; }
   .menu-btn, .menu { display: none; }
   .side-text { display: block; }
-  .stage .hero-fofo { left: calc(50% - 250px); bottom: -30px; width: 140px; }
+  .stage .hero-fofo { left: calc(50% + 44px); top: -74px; width: 126px; } /* card is 270×350 here */
   .footer .footer-fofo { position: absolute; right: 24px; top: 18px; width: 100px; margin: 0; }
-  .stage .hero-fofo .fofo-say { left: 50%; translate: -50% 6px; }
-  .stage .hero-fofo .fofo-say.show { translate: -50% 0; }
-  .stage .hero-fofo .fofo-say::after { left: 50%; }
   .corner-text { display: block; }
   .curl { width: min(20vw, 220px); }
   .sticker-row { display: contents; }
