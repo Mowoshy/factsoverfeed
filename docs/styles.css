@@ -557,6 +557,59 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
 .home-hero .hero-copy { translate: 0 calc(var(--p, 0) * -24px); }
 .home-hero .cloud { translate: calc(var(--p, 0) * var(--drift, 40px)) 0; }
 
+/* ---------- Glassmorphism ----------
+   Frosted panels: milky see-through fill, strong backdrop blur, bright hairline edge, inner highlight.
+   Soft colour orbs sit behind plain sections so there is something to see through the glass. */
+:root {
+  --glass: rgba(255,255,255,.42);
+  --glass-strong: rgba(255,255,255,.62);
+  --glass-edge: rgba(255,255,255,.75);
+  --glass-blur: blur(18px) saturate(170%);
+  --glass-shadow: 0 10px 34px rgba(31,80,160,.13), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.25);
+}
+.band:not(.dark):not(.lav), .refs {
+  background:
+    radial-gradient(38% 46% at 8% 18%, rgba(43,155,255,.2), transparent 70%),
+    radial-gradient(34% 40% at 92% 30%, rgba(200,181,243,.32), transparent 70%),
+    radial-gradient(30% 36% at 70% 92%, rgba(255,201,222,.28), transparent 70%),
+    var(--pale);
+}
+.band.dark { background: radial-gradient(40% 50% at 85% 15%, rgba(200,181,243,.55), transparent 70%), linear-gradient(180deg, var(--sky) 0%, #b9e0ff 100%); }
+.band.lav { background: radial-gradient(40% 50% at 10% 80%, rgba(43,155,255,.18), transparent 70%), linear-gradient(180deg, var(--lav-100), #ffffff); }
+
+/* Frosted surfaces */
+.ticket, .fact, .slide, .type, .stat, .resource, .check-q, .post-card, .scale div, .chip-card, .menu,
+.btn.ghost, .btn.white, .speech, .fofo-say, .ig-guess, .dots button:not(.on), .result {
+  background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow);
+}
+.ticket, .fact, .type, .stat { background: var(--glass-strong); }
+.check-q, .post-card { background: var(--glass-strong); }
+.result { background: linear-gradient(160deg, rgba(134,200,251,.55), rgba(255,255,255,.4)); }
+.scale div.on { background: var(--glass-strong); }
+.post-card .post { background: linear-gradient(160deg, rgba(231,243,255,.75), rgba(241,235,255,.75)); }
+.ig-guess { border-width: 1px 0 0; border-radius: 0; box-shadow: none; background: rgba(241,235,255,.55); }
+.speech { background: rgba(255,255,255,.22); }
+.fofo-say { background: rgba(255,255,255,.72); }
+.fofo-say::after { background: rgba(255,255,255,.72); }
+.menu { background: rgba(238,246,255,.7); }
+.topbar { background: rgba(238,246,255,.55); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-bottom: 1px solid rgba(255,255,255,.7); box-shadow: 0 6px 24px rgba(31,80,160,.08); }
+.btn.ghost, .btn.white { color: var(--blue-800); }
+/* Glass frames over the sky: hero copy and inner-page headers */
+.hero-copy, .sky-hero:not(.home-hero) .wrap {
+  background: rgba(255,255,255,.26); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.6); box-shadow: 0 18px 50px rgba(20,88,176,.16), inset 0 1px 0 rgba(255,255,255,.8);
+  border-radius: 34px; padding: 26px 22px 28px;
+}
+.sky-hero:not(.home-hero) .wrap { width: calc(100% - 32px); max-width: 640px; }
+/* Glass sheen: a soft diagonal light streak across bigger panels */
+.ticket::before, .fact::before, .result::before, .hero-copy::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(125deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 38%);
+}
+.fact, .hero-copy { position: relative; }
+.fact > *, .result > *, .hero-copy > * { position: relative; }
+
 /* ---------- Wider screens ---------- */
 @media (min-width: 760px) {
   .nav { display: flex; }
