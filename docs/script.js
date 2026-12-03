@@ -443,7 +443,7 @@ document.querySelectorAll('[data-clouds]').forEach((host, h) => {
   // A cloud can be visible through a transparent but tappable layer (the swipeable post row, a carousel,
   // the 3D card's box). Catch taps on empty space anywhere in the section and hand them to the cloud underneath.
   host.addEventListener('click', (e) => {
-    if (e.target.closest('.cloud, a, button, input, label, select, textarea, .ig-post, .spin-card, .slide, .chip-card, .result, .check-q')) return;
+    if (e.target.closest('.cloud, a, button, input, label, select, textarea, .ig-post, .spin-stage, .slide, .chip-card, .result, .check-q')) return;
     const hit = [...host.querySelectorAll(':scope > .cloud')].reverse().find((c) => {
       const r = c.getBoundingClientRect();
       return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top + r.height * 0.15 && e.clientY <= r.bottom;
@@ -523,6 +523,7 @@ if (spinner) {
   const loop = (t) => {
     if (!onScreen && !dragging) { looping = false; return; }
     if (!dragging) {
+      vy = Math.max(-24, Math.min(24, vy)); // a hard flick, held arrow key or fast scroll spins it, never into a strobing blur
       ry += vy; rx += vx;
       vy *= 0.95; vx *= 0.9;
       rx += (4 - rx) * 0.04; // ease the tilt back to level
@@ -532,28 +533,37 @@ if (spinner) {
     draw();
     requestAnimationFrame(loop);
   };
+  let pointer = null; // the one finger or mouse doing the spinning; a second finger is ignored instead of making the card jump
   spinner.addEventListener('pointerdown', (e) => {
-    dragging = true; lastX = e.clientX; lastY = e.clientY; lastMove = performance.now();
+    if (dragging || e.button !== 0) return; // left button or a touch only: a right-click opens the menu and its pointerup can get lost
+    dragging = true; pointer = e.pointerId; lastX = e.clientX; lastY = e.clientY; lastMove = performance.now();
     spinner.setPointerCapture(e.pointerId);
+    start();
   });
   spinner.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
+    if (!dragging || e.pointerId !== pointer) return;
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     ry += dx * 0.6; rx -= dy * 0.3;
     vy = dx * 0.6; vx = -dy * 0.15;
     lastX = e.clientX; lastY = e.clientY; lastMove = performance.now();
   });
-  const release = () => { if (!dragging) return; dragging = false; idleAt = performance.now(); if (performance.now() - lastMove > 80) vy = 0; };
+  const release = (e) => {
+    if (!dragging || e.pointerId !== pointer) return;
+    dragging = false; pointer = null; idleAt = performance.now();
+    if (performance.now() - lastMove > 80) vy = 0;
+  };
   spinner.addEventListener('pointerup', release);
   spinner.addEventListener('pointercancel', release);
+  spinner.addEventListener('lostpointercapture', release); // the drag ended somewhere we didn't hear about: never leave the card stuck to the pointer
   spinner.addEventListener('keydown', (e) => {
     const step = { ArrowLeft: [-0, -6], ArrowRight: [0, 6], ArrowUp: [3, 0], ArrowDown: [-3, 0] }[e.key];
     if (!step) return;
     e.preventDefault(); vx += step[0] * 0.4; vy += step[1]; idleAt = performance.now();
   });
   addEventListener('scroll', () => {
-    if (still.matches) return;
-    vy += (scrollY - lastScroll) * 0.04; lastScroll = scrollY; idleAt = performance.now();
+    const dy = scrollY - lastScroll; lastScroll = scrollY;
+    if (still.matches || !onScreen || dragging) return; // off screen the loop is paused, so nudges would pile up into a wild spin on the way back
+    vy += dy * 0.04; idleAt = performance.now();
   }, { passive: true });
   start();
 }

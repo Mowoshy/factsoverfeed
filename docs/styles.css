@@ -221,6 +221,9 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 /* 3D spinnable logo card */
 .spin-stage { position: relative; width: 230px; height: 300px; perspective: 900px; cursor: grab; touch-action: pan-y; outline: none; }
 .spin-stage:active { cursor: grabbing; }
+/* Dragging or tapping these never highlights text (or pops the long-press menu on phones). Reading text stays copyable. */
+.spin-stage, .spin-hint, button, .btn, .seg, .basket, .dots, .cloud, .gram-grid { -webkit-user-select: none; user-select: none; }
+.spin-stage { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .spin-stage:focus-visible { outline: 3px dashed #fff; outline-offset: 14px; border-radius: 30px; }
 .spin-card { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, -18deg)); }
 .spin-card .face, .spin-card .edge { position: absolute; inset: 0; border-radius: 22px; }
@@ -233,7 +236,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
   background: radial-gradient(120% 80% at 30% 20%, #8fd0ff, var(--blue) 55%, var(--blue-700)); border: 4px solid #fff;
 }
 .spin-card .back img { width: 96px; filter: drop-shadow(0 6px 12px rgba(0,30,90,.3)); }
-.spin-card .back p { font: 700 26px/1.1 var(--display); color: #fff; text-align: center; }
+.spin-card .back p { padding: 0 28px; font: 700 26px/1.1 var(--display); color: #fff; text-align: center; text-wrap: balance; } /* side margin: the text used to run right up to the card's edge */
 .spin-card .back .micro { color: #fff; }
 .spin-card .edge { background: linear-gradient(180deg, #5db4ff, var(--blue-700)); transform: translateZ(var(--z)); }
 .spin-shadow { position: absolute; left: 50%; bottom: -34px; width: 200px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(20,70,140,.35), transparent); transform: translateX(-50%) scaleX(var(--shadow, 1)); }
