@@ -233,7 +233,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .spin-card .back .micro { color: #fff; }
 .spin-card .edge { background: linear-gradient(180deg, #5db4ff, var(--blue-700)); transform: translateZ(var(--z)); }
 .spin-shadow { position: absolute; left: 50%; bottom: -34px; width: 200px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(20,70,140,.35), transparent); transform: translateX(-50%) scaleX(var(--shadow, 1)); }
-.spin-hint { margin-top: 46px; color: #fff; }
+.spin-hint { margin-top: 46px; color: #fff; text-align: center; } /* stays centred under the card, also in the left-aligned desktop hero */
 
 /* ---------- Sections ---------- */
 .band { position: relative; padding: 72px 0; overflow: hidden; }
