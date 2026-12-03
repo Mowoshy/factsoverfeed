@@ -211,8 +211,9 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 /* Copy on the left, 3D logo card on the right (stacked on phones) */
 .hero-grid { display: grid; gap: 26px; }
 .hero-copy .share-row { justify-content: center; }
-.hero-title { margin-top: 18px; font: 800 clamp(42px, 12vw, 80px)/1.05 var(--display); letter-spacing: -.045em; color: var(--ink); }
+.hero-title { margin-top: 18px; font: 800 clamp(40px, 12vw, 80px)/1.05 var(--display); letter-spacing: -.045em; color: var(--ink); }
 .hero-title .hl { display: block; color: var(--blue-800); } /* "your doctor." on its own line */
+.hero-title .nowrap { white-space: nowrap; } /* "Your Feed Isn't" stays on one line */
 .home-hero .lede { max-width: 440px; margin: 20px auto 0; font-size: 17px; font-weight: 800; }
 .home-hero .note { color: #fff; opacity: .9; }
 .curl { width: 26vw; }
@@ -678,6 +679,7 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
   .curl { width: min(20vw, 220px); }
   .spin-stage { width: 270px; height: 350px; }
   .hero-grid { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px; text-align: left; }
+  .hero-title { font-size: min(76px, 7.6vw - 8px); } /* sized to the copy column so "Your Feed Isn't" fits on one line */
   .hero-copy .share-row { justify-content: flex-start; }
   .home-hero .lede { margin-left: 0; }
   .intro-grid, .about-grid { grid-template-columns: 1.2fr 1fr; }
