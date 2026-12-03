@@ -22,6 +22,7 @@ Mobile-first awareness site about GLP-1 posts on social media.
 
 ## Social posts
 - `social/posts.html` is the design file for Instagram/TikTok graphics in the site's style (open it in a browser to see them all). `social/export.ps1` saves each post to `social/png/` with headless Edge. `social/captions.md` has captions, hashtags, alt text and sources.
+- `social/basket.html` is a single grocery-basket checklist post; `social/export-basket.ps1` saves it to `social/png/post-basket.png`.
 - `social/seamless.html` holds 3 seamless carousels (each one 4320×1350 panorama); `social/export-seamless.ps1` cuts them into 1080×1350 slides in `social/png/seamless/`.
 - `social/` is outside `/docs`, so it is not published on the website.
 

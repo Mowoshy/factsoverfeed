@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fact Over Feed: basket post</title>
+<!-- 1080x1350 Instagram post: "got everything in your basket?" Export with export-basket.ps1. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --sky: #86c8fb; --sky-deep: #5fb3f6; --ink: #1b2a45; --muted: #5d6b85; --blue-800: #1458b0; --blue-700: #1872d0; --blue: #2b9bff; --blue-100: #e7f3ff; --lav: #c8b5f3; --lav-100: #f1ebff; --lav-700: #6d4fc2; --pink: #ffc9de; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); background: #dbe9f7; }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; isolation: isolate;
+    background: radial-gradient(120% 75% at 72% 8%, #b4ddff 0%, var(--sky) 46%, var(--sky-deep) 100%); }
+  .post::after { content: ""; position: absolute; inset: 0; z-index: 40; pointer-events: none; opacity: .13;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='2.6' intercept='-0.8'/><feFuncG type='linear' slope='2.6' intercept='-0.8'/><feFuncB type='linear' slope='2.6' intercept='-0.8'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"); }
+  .curl { position: absolute; left: 0; top: 0; z-index: 2; width: 230px; height: 230px; }
+  .curl::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #fff 0%, #f6faff 47%, transparent 47.5%); }
+  .curl::after { content: ""; position: absolute; inset: 0; clip-path: polygon(100% 0, 0 100%, 62% 62%); background: linear-gradient(315deg, #d6ebff 0%, #fff 55%, #eef6ff 100%); filter: drop-shadow(8px 8px 14px rgba(20,80,160,.25)); }
+  .abs { position: absolute; }
+  .cloud { position: absolute; z-index: 1; fill: #fff; filter: drop-shadow(0 12px 18px rgba(20,88,176,.14)); }
+  .cloud.heart { fill: var(--pink); z-index: 3; }
+  .twinkle { position: absolute; z-index: 30; filter: drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 18px rgba(255,255,255,.7)); }
+  .twinkle path { fill: #fff; } .twinkle.lav path { fill: #e4d8ff; } .twinkle .glint { opacity: .75; }
+  .handle { display: flex; align-items: center; gap: 14px; padding: 12px 24px 12px 14px; border-radius: 99px; background: rgba(255,255,255,.88); font-weight: 800; font-size: 28px; box-shadow: 0 10px 24px rgba(20,88,176,.15); }
+  .handle img { width: 44px; height: 44px; }
+  .kicker { display: inline-block; padding: 12px 26px; border: 2.5px solid #fff; border-radius: 99px; color: #fff; font-weight: 800; font-size: 22px; letter-spacing: .18em; text-transform: uppercase; }
+  h1 { font-weight: 800; letter-spacing: -.05em; line-height: .96; }
+  .blue { color: var(--blue-800); }
+  /* Die-cut sticker look: thick white outline + soft shadow */
+  .sticker { filter: drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 16px 20px rgba(20,60,130,.3)); }
+  .item { position: absolute; z-index: 12; }
+  .item svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .label { position: absolute; z-index: 20; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px 12px 12px; border-radius: 99px; background: #fff; color: var(--ink); font-size: 25px; font-weight: 800; white-space: nowrap; box-shadow: 0 10px 22px rgba(20,60,130,.25); }
+  .label i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-style: normal; color: #fff; font-size: 22px; background: linear-gradient(145deg, #5db4ff, var(--blue-700)); }
+  .label.lav i { background: linear-gradient(145deg, #e2d6ff, #9c82e6); }
+  /* Receipt */
+  .receipt { position: absolute; z-index: 22; width: 296px; padding: 28px 24px 48px; background: #fff; color: var(--ink); rotate: 6deg; box-shadow: 0 24px 40px rgba(20,60,130,.3);
+    -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 16px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 32px 16px repeat-x;
+            mask: linear-gradient(#000 0 0) top / 100% calc(100% - 16px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 32px 16px repeat-x; }
+  .receipt .shop { font-size: 26px; font-weight: 800; letter-spacing: -.02em; text-align: center; }
+  .receipt .meta { margin-top: 4px; font-size: 16px; font-weight: 700; letter-spacing: .1em; text-align: center; color: var(--muted); text-transform: uppercase; }
+  .receipt hr { margin: 16px 0; border: 0; border-top: 2.5px dashed #c9d4e5; }
+  .receipt ul { list-style: none; padding: 0; font-size: 18px; font-weight: 700; line-height: 1.25; }
+  .receipt li { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .receipt li span:last-child { color: var(--blue-700); }
+  .receipt .total { display: flex; justify-content: space-between; font-size: 24px; font-weight: 800; }
+  .receipt .bars { height: 54px; margin-top: 16px; background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 6px, var(--ink) 6px 7px, transparent 7px 11px, var(--ink) 11px 15px, transparent 15px 17px); }
+  .receipt .thanks { margin-top: 10px; font-size: 14px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; text-align: center; color: var(--muted); text-transform: uppercase; }
+  .glass { padding: 26px 32px; border-radius: 36px; background: rgba(255,255,255,.7); backdrop-filter: blur(16px) saturate(170%); border: 2px solid rgba(255,255,255,.85); box-shadow: 0 20px 44px rgba(20,88,176,.18), inset 0 2px 0 rgba(255,255,255,.9); }
+  .swipe { display: inline-flex; align-items: center; gap: 12px; padding: 18px 30px; border-radius: 99px; background: linear-gradient(145deg, #5db4ff, var(--blue-700)); color: #fff; font-weight: 800; font-size: 24px; letter-spacing: .12em; text-transform: uppercase; box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 16px 30px rgba(24,114,208,.3); white-space: nowrap; }
+  .fofo-btn { position: absolute; z-index: 14; padding: 0; border: 0; background: none; }
+  .fofo-btn svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 26px rgba(30,60,160,.35)); }
+  .fofo-say { display: none; }
+</style>
+</head>
+<body>
+<section class="post" id="basket">
+  <div class="curl"></div>
+  <div class="abs" style="left:88px;top:90px;z-index:25"><span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span></div>
+  <div class="abs" style="left:92px;top:196px;z-index:25"><span class="kicker">✦ before you "check out" a GLP-1 post</span></div>
+  <h1 class="abs" style="left:86px;top:262px;z-index:25;font-size:98px;width:920px">got everything in <span class="blue">your basket?</span></h1>
+
+  <!-- Shopping basket, top-down -->
+  <svg class="abs" viewBox="0 0 900 640" style="left:56px;top:500px;width:860px;z-index:5;rotate:-4deg;overflow:visible;filter:drop-shadow(0 30px 40px rgba(14,60,140,.35))" aria-hidden="true">
+    <defs>
+      <linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#1765c9"/></linearGradient>
+      <linearGradient id="bkIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b86ea"/><stop offset="1" stop-color="#1458b0"/></linearGradient>
+      <pattern id="holes" width="34" height="30" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="22" height="18" rx="6" fill="#8ec8ff" opacity=".55"/></pattern>
+    </defs>
+    <rect x="150" y="-26" width="600" height="54" rx="27" fill="none" stroke="url(#bk)" stroke-width="22"/>
+    <rect x="150" y="612" width="600" height="54" rx="27" fill="none" stroke="url(#bk)" stroke-width="22"/>
+    <rect x="0" y="0" width="900" height="640" rx="64" fill="url(#bk)"/>
+    <rect x="34" y="34" width="832" height="572" rx="44" fill="url(#bkIn)"/>
+    <rect x="34" y="34" width="832" height="572" rx="44" fill="url(#holes)"/>
+    <rect x="34" y="34" width="832" height="572" rx="44" fill="none" stroke="#7cc0ff" stroke-width="6" opacity=".6"/>
+    <path d="M60 22 H 840" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+  </svg>
+
+  <!-- Groceries (die-cut stickers) -->
+  <div class="item sticker" style="left:140px;top:560px;width:190px;rotate:-10deg">
+    <svg viewBox="0 0 120 210"><path d="M18 60 L40 20 H80 L102 60 V200 H18 Z" fill="#f4f8ff"/><path d="M40 20 L60 52 L80 20 Z" fill="#dbe7fb"/><path d="M18 60 L60 52 L102 60" fill="none" stroke="#c8d6ee" stroke-width="3"/><rect x="34" y="6" width="52" height="16" rx="4" fill="#2b9bff"/><rect x="18" y="96" width="84" height="64" fill="#2b9bff"/><text x="60" y="137" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans">FACTS</text><circle cx="60" cy="182" r="9" fill="#c8b5f3"/></svg>
+  </div>
+  <div class="item sticker" style="left:150px;top:900px;width:300px;rotate:12deg">
+    <svg viewBox="0 0 300 150"><path d="M14 50 C 60 140, 220 150, 286 40 C 250 80, 110 100, 30 30 Z" fill="#ffd54a"/><path d="M30 30 C 110 96, 240 84, 282 44" fill="none" stroke="#f0b72a" stroke-width="6" stroke-linecap="round"/><path d="M14 50 L4 40 L18 30 L30 30" fill="#7a5a12"/><circle cx="286" cy="40" r="6" fill="#7a5a12"/></svg>
+  </div>
+  <div class="item sticker" style="left:580px;top:946px;width:196px;rotate:-8deg">
+    <svg viewBox="0 0 200 200"><circle cx="100" cy="112" r="84" fill="#ff6f6f"/><ellipse cx="68" cy="84" rx="20" ry="12" fill="#fff" opacity=".45" transform="rotate(-30 68 84)"/><path d="M100 36 l14 -22 l2 26 l26 -6 l-18 20 l22 12 l-28 2 l-18 22 l-18 -22 l-28 -2 l22 -12 l-18 -20 l26 6 l2 -26 z" fill="#3fb27f"/></svg>
+  </div>
+  <div class="item sticker" style="left:530px;top:566px;width:168px;rotate:9deg">
+    <svg viewBox="0 0 150 200"><rect x="8" y="10" width="134" height="182" rx="12" fill="#c8b5f3"/><rect x="8" y="10" width="134" height="40" rx="12" fill="#9c82e6"/><text x="75" y="40" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans">CEREAL</text><circle cx="75" cy="112" r="40" fill="#fff"/><text x="75" y="108" text-anchor="middle" font-size="22" font-weight="800" fill="#6d4fc2" font-family="Plus Jakarta Sans">NO</text><text x="75" y="132" text-anchor="middle" font-size="22" font-weight="800" fill="#6d4fc2" font-family="Plus Jakarta Sans">#AD</text><rect x="22" y="166" width="106" height="12" rx="6" fill="#fff" opacity=".6"/></svg>
+  </div>
+  <button class="fofo-btn" data-pose="phone" style="left:338px;top:600px;width:196px"></button>
+
+  <!-- Check labels -->
+  <span class="label" style="left:70px;top:820px;rotate:-6deg"><i>✓</i>qualified creator</span>
+  <span class="label lav" style="left:420px;top:812px;rotate:5deg"><i>✓</i>not selling anything</span>
+  <span class="label" style="left:110px;top:1080px;rotate:4deg"><i>✓</i>side effects mentioned</span>
+  <span class="label lav" style="left:600px;top:1130px;rotate:-5deg"><i>✓</i>real sources linked</span>
+
+  <!-- Receipt -->
+  <div class="receipt" style="left:752px;top:446px">
+    <p class="shop">fact over feed<br>market</p>
+    <p class="meta">checkout · glp-1 aisle</p>
+    <hr>
+    <ul>
+      <li><span>qualified creator</span><span>✓</span></li>
+      <li><span>risks &amp; side effects</span><span>✓</span></li>
+      <li><span>real sources</span><span>✓</span></li>
+      <li><span>no #ad, no code</span><span>✓</span></li>
+    </ul>
+    <hr>
+    <p class="total"><span>total</span><span class="blue">informed</span></p>
+    <div class="bars"></div>
+    <p class="thanks">✦ thanks for checking ✦</p>
+  </div>
+
+  <!-- Bottom -->
+  <div class="abs glass" style="left:88px;top:1210px;z-index:26;display:flex;align-items:center;gap:26px;width:904px">
+    <p style="flex:1;font-size:30px;font-weight:800;line-height:1.2">Missing an item? <span class="blue">Put the post back.</span></p>
+    <span class="swipe">✦ checklist · link in bio</span>
+  </div>
+</section>
+
+<script src="../docs/script.js"></script>
+<script>
+{ // own scope: the site script already declares CLOUD, HEART and SPARK
+  const C = 'M12 56C-2 56-3 36 12 35 10 19 31 12 41 24 45 7 73 5 78 23 86 13 106 17 104 34 119 34 121 56 106 56Z';
+  const H = 'M60 56C22 33 25 7 45 8c8 .5 12 6 15 11 3-5 7-10.5 15-11 20-1 23 25-15 48Z';
+  const S = 'M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z';
+  const post = document.getElementById('basket');
+  const add = (cls, vb, d, css, extra = '') => post.insertAdjacentHTML('beforeend', `<svg class="${cls}" viewBox="${vb}" style="${css}" aria-hidden="true"><path d="${d}"/>${extra}</svg>`);
+  [[790, 120, 250], [-50, 420, 220], [870, 1140, 260], [-40, 1100, 200]].forEach(([x, y, w]) => add('cloud', '0 0 120 60', C, `left:${x}px;top:${y}px;width:${w}px`));
+  [[930, 360, 90], [40, 600, 70]].forEach(([x, y, w]) => add('cloud heart', '0 0 120 60', H, `left:${x}px;top:${y}px;width:${w}px`));
+  [[60, 44, 40], [1000, 40, 46], [980, 300, 30], [30, 500, 34], [500, 470, 38], [1010, 1020, 44], [40, 1180, 32], [560, 1170, 30]].forEach(([x, y, s], i) =>
+    add('twinkle' + (i % 3 === 1 ? ' lav' : ''), '0 0 100 100', S, `left:${x}px;top:${y}px;width:${s}px;height:${s}px`, i % 3 === 0 ? `<path class="glint" d="${S}" transform="rotate(45 50 50) scale(.6) translate(33 33)"/>` : ''));
+}
+</script>
+</body>
+</html>

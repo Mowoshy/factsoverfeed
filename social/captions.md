@@ -197,3 +197,24 @@ Sources:
 2. Two glass callouts with dotted arrows pointing right toward a phone: "Side effects: nausea, vomiting, diarrhea, constipation and headache are common (MedlinePlus, n.d.)." and "Who it's for: approved for weight management only in some adults, with a prescriber (Health Canada, n.d.)." The left half of a phone showing a transformation post begins on the right.
 3. The right half of the phone, with two more callouts: "Where it came from: fake GLP-1s are sold online. Real ones come from a pharmacy with an 8-digit DIN (Health Canada, 2026)." and "After stopping: in a trial follow-up, people regained about two-thirds of the weight they'd lost within a year (Wilding et al., 2022)."
 4. "Your feed isn't your doctor. No judgement about anyone's choices. Just the full picture. More facts, link in bio." A list of sources, and Factie hugging a heart.
+
+## Single: Got everything in your basket?
+File: `post-basket.png` (design: `basket.html`, export: `export-basket.ps1`)
+
+**Caption**
+Before you "check out" a GLP-1 post, check your basket 🧺
+
+✦ Qualified creator
+✦ Not selling anything (no #ad, no code)
+✦ Side effects mentioned
+✦ Real sources linked
+
+Missing an item? Put the post back. And even a full basket isn't medical advice: bring it to a doctor, pharmacist or your campus clinic 💙
+Full checklist → link in bio
+
+#FactOverFeed #CheckBeforeYouTrust #GLP1 #Ozempic #HealthLiteracy
+
+(No factual claims, so no sources needed.)
+
+**Alt text**
+Sky-blue graphic with clouds and sparkles: "Before you 'check out' a GLP-1 post: got everything in your basket?" A blue shopping basket holds sticker-style groceries: a milk carton labelled "FACTS", a cereal box labelled "No #ad", a banana and a tomato, plus Factie holding a phone with a checkmark. Check labels read "qualified creator", "not selling anything", "side effects mentioned" and "real sources linked". A receipt from "fact over feed market, GLP-1 aisle" ticks off the same four items, with "total: informed". Bottom: "Missing an item? Put the post back. Checklist, link in bio."
