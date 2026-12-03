@@ -822,3 +822,24 @@ if (gramView) {
     storyOpener = b; lock(true); story.showModal(); show(Number(b.dataset.story));
   }));
 }
+
+// Why trust us (home): tap each stamp to check the site off against its own four questions
+const trustCheck = document.querySelector('.trust-check');
+if (trustCheck) {
+  const stamps = [...trustCheck.querySelectorAll('.st-btn')];
+  const count = trustCheck.querySelector('[data-trust-count]');
+  const word = trustCheck.querySelector('[data-trust-word]');
+  const seal = trustCheck.querySelector('.trust-stamp');
+  const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  stamps.forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    replay(b, 'pop');
+    const n = stamps.filter((s) => s.getAttribute('aria-pressed') === 'true').length;
+    count.textContent = `${n}/${stamps.length}`;
+    word.textContent = n === stamps.length ? 'passed' : 'checked';
+    trustCheck.classList.toggle('done', n === stamps.length);
+    if (on) burst(trustCheck, b, n === stamps.length ? 'heart' : 'spark');
+    if (on && n === stamps.length) replay(seal, 'slam');
+  }));
+}

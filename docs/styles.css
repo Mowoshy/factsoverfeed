@@ -860,7 +860,6 @@ html.gram-lock-scroll { overflow: hidden; }
 @keyframes try-nudge { 0%, 100% { translate: 0 0; } 50% { translate: -5px 0; } }
 @media (min-width: 760px) {
   .trust-line { justify-content: flex-start; }
-  .trust-grid { grid-template-columns: 1.05fr .95fr; gap: 56px; }
 }
 .quiz-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
 .quiz-tags .check-pill:nth-child(1) { rotate: -3deg; } .quiz-tags .check-pill:nth-child(3) { rotate: 2.5deg; }
@@ -875,26 +874,47 @@ html.gram-lock-scroll { overflow: hidden; }
   font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; line-height: 1.1;
 }
 .trust-stamp b { font: 800 30px/1 var(--display); letter-spacing: -.03em; }
-.trust-check.seen .trust-stamp { animation: stamp .55s .5s var(--soft) backwards; }
+.trust-stamp.slam { animation: stamp .55s var(--soft); }
 @keyframes stamp { 0% { opacity: 0; scale: 1.8; } 60% { opacity: 1; scale: .92; } 100% { scale: 1; } }
 @media (min-width: 760px) {
   .trust-stamp { right: -18px; top: -42px; width: 110px; height: 110px; }
 }
 /* The four answers as die-cut stamps in our shapes: logo seal, star, heart, cloud */
-.trust-stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin: 0; padding: 0; list-style: none; }
+.trust-stamps { display: grid; grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
+/* Phones: one big stamp per row, zigzagging like a winding path, so the text always has room */
+.trust-stamps li:nth-child(odd) { justify-self: start; } .trust-stamps li:nth-child(even) { justify-self: end; }
+.trust-stamps li { width: min(74%, 280px); }
+.trust-stamps li + li { margin-top: -6%; }
+@media (min-width: 600px) {
+  .trust-stamps { grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+  .trust-stamps li, .trust-stamps li:nth-child(n) { width: auto; justify-self: stretch; } .trust-stamps li + li { margin-top: 0; }
+}
+@media (min-width: 1000px) { .trust-grid { grid-template-columns: 1.05fr .95fr; gap: 56px; } }
 .trust-stamps li { position: relative; container-type: inline-size; aspect-ratio: 1; }
 .st-shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 14px rgba(24,90,170,.18)); }
 .st-text { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 66%; text-align: center; }
-.st-text i { display: inline-grid; place-items: center; width: 11cqw; height: 11cqw; min-width: 20px; min-height: 20px; border-radius: 50%; background: var(--st, var(--blue-700)); color: #fff; font-style: normal; font-weight: 800; font-size: clamp(11px, 6cqw, 15px); }
-.st-text h3 { margin-top: 2cqw; font-size: clamp(12px, 8.4cqw, 20px); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: var(--st, var(--blue-700)); }
-.st-text p { margin-top: 2cqw; font-size: clamp(10px, 6cqw, 14.5px); font-weight: 700; line-height: 1.25; color: var(--ink); }
+.st-tick { display: inline-grid; place-items: center; width: 11cqw; height: 11cqw; min-width: 20px; min-height: 20px; border-radius: 50%; background: var(--st, var(--blue-700)); color: #fff; font-style: normal; font-weight: 800; font-size: clamp(11px, 6cqw, 15px); }
+.st-q { display: block; margin-top: 2cqw; font-size: 8.4cqw; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: var(--st, var(--blue-700)); }
+.st-a { display: block; margin-top: 2cqw; font-size: 6cqw; font-weight: 700; line-height: 1.25; color: var(--ink); }
 .st-seal { --st: var(--blue-700); rotate: -4deg; }
 .st-star { --st: var(--lav-700); rotate: 5deg; }
 .st-star .st-text { top: 59%; width: 44%; }
-.st-star .st-text h3 { font-size: clamp(11px, 7.4cqw, 18px); }
-.st-star .st-text p { font-size: clamp(9.5px, 5.4cqw, 13px); }
+.st-star .st-q { font-size: 7.4cqw; }
+.st-star .st-a { font-size: 5.4cqw; }
 .st-heart { --st: #c2407e; rotate: 3deg; }
 .st-heart .st-text { top: 43%; width: 64%; }
 .st-cloud { --st: var(--blue-800); rotate: -3deg; }
 .st-cloud .st-text { top: 61%; width: 70%; }
 @media (hover: hover) { .trust-stamps li { transition: scale .4s var(--soft); } .trust-stamps li:hover { scale: 1.04; } }
+/* Tap a stamp to check it off: it squishes, the tick pops in, the paper takes on its colour */
+.st-btn { position: absolute; inset: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.st-btn:focus-visible { outline-offset: -6px; border-radius: 30%; }
+.st-shape path:first-child { transition: fill .35s; }
+.st-seal { --st-tint: #e4f1ff; } .st-star { --st-tint: #efe8ff; } .st-heart { --st-tint: #ffe6f1; } .st-cloud { --st-tint: #e3f3ff; }
+.st-btn[aria-pressed="true"] .st-shape path:first-child { fill: var(--st-tint); }
+.st-tick { background: #fff; color: transparent; box-shadow: inset 0 0 0 2px var(--st, var(--blue-700)); transition: background .25s, color .25s; }
+.st-btn[aria-pressed="true"] .st-tick { background: var(--st, var(--blue-700)); color: #fff; box-shadow: 0 4px 10px rgba(24,60,140,.25); animation: tick-pop .5s var(--soft); }
+.st-btn.pop { animation: stamp-press .6s var(--soft); }
+@keyframes stamp-press { 0% { scale: 1; } 25% { scale: .88 .92; rotate: -3deg; } 55% { scale: 1.08; rotate: 2deg; } 80% { scale: .98; rotate: 0deg; } 100% { scale: 1; } }
+@keyframes tick-pop { 0% { scale: 0; rotate: -60deg; } 60% { scale: 1.35; rotate: 10deg; } 100% { scale: 1; rotate: 0deg; } }
+.trust-check.done .trust-stamp { background: var(--lav-100); }
