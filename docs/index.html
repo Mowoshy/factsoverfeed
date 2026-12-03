@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261202s">
+<link rel="stylesheet" href="styles.css?v=20261202t">
 <noscript><style>.reveal { opacity: 1; translate: none; filter: none; }</style></noscript>
 </head>
 <body>
@@ -122,98 +122,15 @@
     </div>
   </section>
 
-  <!-- Take the quiz -->
-  <section class="band dark" data-clouds="5" data-twinkles="8">
+  <!-- Take the quiz: one short invite (the guessing itself lives on quiz.html) -->
+  <section class="band dark quiz-cta" data-clouds="5" data-twinkles="8">
     <span class="bg-word" aria-hidden="true">QUIZ</span>
-    <div class="wrap">
-      <div class="reveal" style="text-align:center">
-        <button class="fofo-btn sm" data-pose="phone"></button>
-        <h2 class="section-title">Can you <em>spot the post?</em></h2>
-        <p style="max-width:520px;margin:12px auto 0">On your FYP they all look the same. Guess each one below.</p>
-      </div>
-      <div class="feed">
-        <!-- Post 1: personal story -->
-        <article class="ig-post reveal" data-answer="story" data-why="It's one person's experience. No risks, no eligibility, no sources: great for her, not advice for you." aria-label="Example post by glowup_journey">
-          <header class="ig-head"><span class="ig-av" aria-hidden="true">G</span><div><b>glowup_journey</b><small>Toronto, Ontario</small></div><span class="ig-more" aria-hidden="true">•••</span></header>
-          <div class="ig-media m-story" role="img" aria-label="Post image: month 1 to month 3 progress graphic with sparkles. Double-tap to like.">
-            <div class="m-split"><span>month 1</span><span>month 3 ✨</span></div>
-            <p class="m-big">best decision<br>i ever made</p>
-            <span class="burst" aria-hidden="true">♥</span>
-          </div>
-          <div class="ig-actions">
-            <button class="ig-btn like" type="button" aria-pressed="false" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9C1.4 8 3.3 4.5 6.8 4.5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.5 0 5.4 3.5 4 6.5C19 15.6 12 20 12 20z"/></svg></button>
-            <button class="ig-btn comment" type="button" aria-expanded="false" aria-label="Show comments"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg></button>
-            <button class="ig-btn share" type="button" aria-label="Share" data-share data-share-text="Can you tell a story from an ad from real evidence? #FactOverFeed"><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
-            <button class="ig-btn save" type="button" aria-pressed="false" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
-          </div>
-          <p class="ig-likes"><span class="n" data-n="12408">12,408</span> likes</p>
-          <p class="ig-cap"><b>glowup_journey</b> Down two sizes and I finally feel like me 🥹✨ best decision I ever made, no regrets <span class="tag">#ozempic #transformation #glowup</span></p>
-          <div class="ig-comments" hidden><p><b>maya.k</b> omg how did you get it?? 😭</p><p><b>jess_w</b> did you have any side effects?</p></div>
-          <p class="ig-time">2 days ago</p>
-          <div class="ig-guess">
-            <p class="ig-q">✦ What is this post?</p>
-            <div class="ig-opts" role="group" aria-label="What is this post?"><button type="button" data-pick="story">Story</button><button type="button" data-pick="ad">Ad</button><button type="button" data-pick="evidence">Evidence</button></div>
-            <p class="ig-verdict" role="status"></p>
-          </div>
-        </article>
-
-        <!-- Post 2: promotion -->
-        <article class="ig-post reveal" data-answer="ad" data-why="A discount code and a link in bio mean she likely earns money if you buy. No risks mentioned either." aria-label="Example post by results_daily">
-          <header class="ig-head"><span class="ig-av lav" aria-hidden="true">R</span><div><b>results_daily</b><small>link in bio 🔗</small></div><span class="ig-more" aria-hidden="true">•••</span></header>
-          <div class="ig-media m-ad" role="img" aria-label="Post image: 20% off with code GLOW20, link in bio. Double-tap to like.">
-            <span class="m-sticker">limited time!!</span>
-            <p class="m-off">20%<small>off</small></p>
-            <p class="m-code">code <b>GLOW20</b></p>
-            <span class="m-link">🔗 link in bio</span>
-            <span class="burst" aria-hidden="true">♥</span>
-          </div>
-          <div class="ig-actions">
-            <button class="ig-btn like" type="button" aria-pressed="false" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9C1.4 8 3.3 4.5 6.8 4.5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.5 0 5.4 3.5 4 6.5C19 15.6 12 20 12 20z"/></svg></button>
-            <button class="ig-btn comment" type="button" aria-expanded="false" aria-label="Show comments"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg></button>
-            <button class="ig-btn share" type="button" aria-label="Share" data-share data-share-text="Can you tell a story from an ad from real evidence? #FactOverFeed"><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
-            <button class="ig-btn save" type="button" aria-pressed="false" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
-          </div>
-          <p class="ig-likes"><span class="n" data-n="3291">3,291</span> likes</p>
-          <p class="ig-cap"><b>results_daily</b> My results came SO fast 😍 use code GLOW20 at the link in my bio to start today!! not sponsored just obsessed <span class="tag">#ozempic #weightlossjourney</span></p>
-          <div class="ig-comments" hidden><p><b>tay.lor</b> is this legit?? 👀</p><p><b>results_daily</b> @tay.lor yes!! dm me 💕</p></div>
-          <p class="ig-time">5 hours ago</p>
-          <div class="ig-guess">
-            <p class="ig-q">✦ What is this post?</p>
-            <div class="ig-opts" role="group" aria-label="What is this post?"><button type="button" data-pick="story">Story</button><button type="button" data-pick="ad">Ad</button><button type="button" data-pick="evidence">Evidence</button></div>
-            <p class="ig-verdict" role="status"></p>
-          </div>
-        </article>
-
-        <!-- Post 3: medical evidence -->
-        <article class="ig-post reveal" data-answer="evidence" data-why="A stated qualification, the risks, and sources you can check. Still worth confirming her credentials and reading the sources." aria-label="Example post by ask_your_pharmacist">
-          <header class="ig-head"><span class="ig-av blue" aria-hidden="true">A</span><div><b>ask_your_pharmacist</b><small>Licensed pharmacist</small></div><span class="ig-more" aria-hidden="true">•••</span></header>
-          <div class="ig-media m-evidence" role="img" aria-label="Post image: slide 1 of 5, who is semaglutide actually for, with sources listed. Double-tap to like.">
-            <p class="m-kicker">GLP-1 101 · slide 1/5</p>
-            <p class="m-title">Who is semaglutide actually for?</p>
-            <ul><li>Type 2 diabetes</li><li>Chronic weight management, for some adults</li><li>Needs a prescriber</li></ul>
-            <span class="m-src">📎 sources in caption</span>
-            <span class="m-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span>
-            <span class="burst" aria-hidden="true">♥</span>
-          </div>
-          <div class="ig-actions">
-            <button class="ig-btn like" type="button" aria-pressed="false" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9C1.4 8 3.3 4.5 6.8 4.5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.5 0 5.4 3.5 4 6.5C19 15.6 12 20 12 20z"/></svg></button>
-            <button class="ig-btn comment" type="button" aria-expanded="false" aria-label="Show comments"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg></button>
-            <button class="ig-btn share" type="button" aria-label="Share" data-share data-share-text="Can you tell a story from an ad from real evidence? #FactOverFeed"><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
-            <button class="ig-btn save" type="button" aria-pressed="false" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
-          </div>
-          <p class="ig-likes"><span class="n" data-n="864">864</span> likes</p>
-          <p class="ig-cap"><b>ask_your_pharmacist</b> Here's who this medication is prescribed for, the common side effects, and why you need a prescriber. Sources: Health Canada, MedlinePlus. Swipe → <span class="tag">#pharmacist #healthliteracy</span></p>
-          <div class="ig-comments" hidden><p><b>nina.r</b> finally someone explains it properly 🙏</p><p><b>ask_your_pharmacist</b> @nina.r always ask your own doctor too!</p></div>
-          <p class="ig-time">1 week ago</p>
-          <div class="ig-guess">
-            <p class="ig-q">✦ What is this post?</p>
-            <div class="ig-opts" role="group" aria-label="What is this post?"><button type="button" data-pick="story">Story</button><button type="button" data-pick="ad">Ad</button><button type="button" data-pick="evidence">Evidence</button></div>
-            <p class="ig-verdict" role="status"></p>
-          </div>
-        </article>
-      </div>
-      <div class="reveal" style="text-align:center"><a class="btn" href="quiz.html">Take the quiz</a></div>
-      <p class="note" style="text-align:center">Example posts, not real accounts.</p>
+    <div class="wrap reveal" style="text-align:center">
+      <button class="fofo-btn sm" data-pose="phone"></button>
+      <h2 class="section-title">Can you <em>spot the post?</em></h2>
+      <p style="max-width:520px;margin:12px auto 0">On your FYP, a personal story, an ad and real medical evidence all look the same. Guess 7 example posts in 2 minutes. Only you see your answers.</p>
+      <div class="quiz-tags" aria-hidden="true"><span class="check-pill lav"><i>?</i>personal story</span><span class="check-pill lav"><i>?</i>ad / promo</span><span class="check-pill"><i>?</i>medical evidence</span></div>
+      <a class="btn" href="quiz.html">Take the quiz</a>
     </div>
   </section>
 
@@ -308,6 +225,6 @@
 
 <a class="fab" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Quiz</a>
 
-<script src="script.js?v=20261202s"></script>
+<script src="script.js?v=20261202t"></script>
 </body>
 </html>
