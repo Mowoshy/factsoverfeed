@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261202zf">
+<link rel="stylesheet" href="styles.css?v=20261203a">
 <noscript><style>.reveal { opacity: 1; translate: none; filter: none; }</style></noscript>
 </head>
 <body>
@@ -69,7 +69,7 @@
           <div class="gram-head">
             <button class="gram-avatar ring" type="button" data-story="0" aria-label="Watch our stories"><img src="badge.png" alt="" width="80" height="80"></button>
             <div class="gram-stats">
-              <p><b>9</b><span>posts</span></p>
+              <p><b>14</b><span>posts</span></p>
               <p><b>6,767</b><span>followers</span></p>
               <p><b>0</b><span>following</span></p>
             </div>
@@ -89,13 +89,18 @@
             <button type="button" data-story="1"><span><img src="posts/story-professionals.jpg" alt="" loading="lazy"></span>Clinic</button>
           </div>
 
-          <div class="gram-tabs" aria-hidden="true">
-            <span class="on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg></span>
-            <span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></span>
-            <span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="11" r="2.6"/><path d="M7.5 18c.8-2 2.5-3 4.5-3s3.7 1 4.5 3"/></svg></span>
+          <div class="gram-tabs">
+            <button class="on" type="button" data-tab="all" aria-pressed="true" aria-label="All posts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg></button>
+            <button type="button" data-tab="reels" aria-pressed="false" aria-label="Reels only"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></button>
+            <span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="11" r="2.6"/><path d="M7.5 18c.8-2 2.5-3 4.5-3s3.7 1 4.5 3"/></svg></span>
           </div>
 
           <ul class="gram-grid" aria-label="Posts">
+            <li><button type="button" data-post="transformation"><img src="posts/transformation-1.jpg" alt="What a transformation post doesn't show (carousel)" loading="lazy" width="810" height="1012"></button></li>
+            <li class="reel"><button type="button" data-post="reel-feed"><img src="posts/reels/reel-highfi.jpg" alt="POV: your entire feed is about weight loss (reel)" loading="lazy" width="540" height="960"></button></li>
+            <li class="reel"><button type="button" data-post="reel-where"><img src="posts/reels/reel-3.jpg" alt="We asked students: where would you go to learn about GLP-1s? (reel)" loading="lazy" width="540" height="960"></button></li>
+            <li class="reel"><button type="button" data-post="reel-true-false"><img src="posts/reels/reel-2.jpg" alt="True or false: GLP-1 edition (reel)" loading="lazy" width="540" height="960"></button></li>
+            <li class="reel"><button type="button" data-post="reel-first"><img src="posts/reels/reel-1.jpg" alt="What comes to mind when you hear Ozempic? (reel)" loading="lazy" width="540" height="960"></button></li>
             <li><button type="button" data-post="route"><img src="posts/post-route.jpg" alt="Scroll smarter: the route" loading="lazy" width="810" height="1013"></button></li>
             <li><button type="button" data-post="basket"><img src="posts/post-basket.jpg" alt="Got everything in your basket?" loading="lazy" width="810" height="1013"></button></li>
             <li><button type="button" data-post="before-after"><img src="posts/before-and-after-1.jpg" alt="What the before and after doesn't show you (carousel)" loading="lazy" width="810" height="1013"></button></li>
@@ -116,7 +121,58 @@
 
 <!-- Post content: script.js copies these into the post viewer. Images only load when a post is opened. -->
 <div class="gram-posts" hidden>
-  <article data-post="route" data-when="Just now">
+  <article data-post="transformation" data-when="Just now">
+    <img src="posts/transformation-1.jpg" loading="lazy" alt="Crumpled white paper background with the Fact Over Feed logo. Bold black text: What a transformation post doesn't show. Below, a phone plays a video of someone measuring their waist with a tape measure. Arrows point to the next slide.">
+    <img src="posts/transformation-2.jpg" loading="lazy" alt="The same phone in the middle, surrounded by six things the post leaves out: the experience, medical history, long-term results, the prescription, side effects, and the time it took.">
+    <div class="gram-cap">
+      <p>What a transformation post doesn't show 👀 swipe →</p>
+      <p>✦ The experience<br>✦ Medical history<br>✦ Long-term results<br>✦ The prescription<br>✦ Side effects<br>✦ The time it took</p>
+      <p>A before &amp; after is a few seconds of someone's story. It isn't the whole picture, and it isn't medical advice. Curious about any of it? Ask a doctor or pharmacist 💙 More facts → <a href="facts.html">link in bio</a></p>
+      <p>#FactOverFeed #GLP1 #Ozempic #BeforeAndAfter #HealthLiteracy #CheckBeforeYouTrust</p>
+    </div>
+  </article>
+
+  <article data-post="reel-feed" data-when="1 day ago">
+    <video src="posts/reels/reel-highfi.mp4" poster="posts/reels/reel-highfi.jpg" preload="none" playsinline loop controls aria-label="Reel: POV, your entire feed is about weight loss. Have you noticed how your algorithm can change the way you see your body? Clips and comments from a GLP-1 feed scroll past."></video>
+    <div class="gram-cap">
+      <p>POV: your entire feed is about weight loss 📱</p>
+      <p>Have you noticed how your algorithm can change the way you see your body?</p>
+      <p>You can take it back: tap "Not interested," mute words you're tired of seeing, and follow creators who show their sources ✦ More tips → <a href="scroll-smarter.html">link in bio</a></p>
+      <p>#FactOverFeed #ScrollSmarter #GLP1 #Ozempic #BodyImage #MediaLiteracy</p>
+    </div>
+  </article>
+
+  <article data-post="reel-where" data-when="1 day ago">
+    <video src="posts/reels/reel-3.mp4" poster="posts/reels/reel-3.jpg" preload="none" playsinline loop controls aria-label="Reel: two students answer interview questions about GLP-1s, including whether social media gives enough information about these medications and where they would go to learn more. It ends with a Fact Over Feed card."></video>
+    <div class="gram-cap">
+      <p>Does social media give us enough information about GLP-1s? We asked students 🎤</p>
+      <p>And if you wanted to learn more about medications like Ozempic, where would you go?</p>
+      <p>Our pick: a doctor, a pharmacist or your campus clinic, plus sources you can actually check 💙 Start here → <a href="facts.html">link in bio</a></p>
+      <p>#FactOverFeed #GLP1 #Ozempic #StreetInterview #HealthLiteracy #CampusHealth</p>
+    </div>
+  </article>
+
+  <article data-post="reel-true-false" data-when="2 days ago">
+    <video src="posts/reels/reel-2.mp4" poster="posts/reels/reel-2.jpg" preload="none" playsinline loop controls aria-label="Reel: a true-or-false quiz with students. Four statements appear as cards, including: all GLP-1 products advertised online are legitimate and authorized, and a health-related post can be both a genuine personal experience and an advertisement."></video>
+    <div class="gram-cap">
+      <p>True or false: GLP-1 edition ✅❌ We quizzed students on four statements. How many would you get right?</p>
+      <p>✦ Spoiler for #3: fake GLP-1s are sold online. Real ones come from a pharmacy with an 8-digit DIN <span class="cite">(<a href="#ref-4">Health Canada, 2026</a>)</span>.</p>
+      <p>Want more practice? Take the 2-minute quiz → <a href="quiz.html">link in bio</a></p>
+      <p>#FactOverFeed #TrueOrFalse #GLP1 #Ozempic #SpotThePost #HealthLiteracy</p>
+    </div>
+  </article>
+
+  <article data-post="reel-first" data-when="2 days ago">
+    <video src="posts/reels/reel-1.mp4" poster="posts/reels/reel-1.jpg" preload="none" playsinline loop controls aria-label="Reel: students on campus answer, what's the first thing that comes to mind when you hear Ozempic?"></video>
+    <div class="gram-cap">
+      <p>What's the first thing that comes to mind when you hear "Ozempic"? We asked students on campus 🎤</p>
+      <p>Here's what they said 👀 What would your answer be?</p>
+      <p>Get the facts behind the hype → <a href="facts.html">link in bio</a></p>
+      <p>#FactOverFeed #GLP1 #Ozempic #StreetInterview #HealthLiteracy</p>
+    </div>
+  </article>
+
+  <article data-post="route" data-when="3 days ago">
     <img src="posts/post-route.jpg" loading="lazy" alt="Sky-blue graphic: Before you trust a GLP-1 post: scroll smarter, the route. A white paper strip winds down the image with 10 numbered stops: pause before you save; who's posting; check the creds outside the app; spot the #ad; read the fine print; what's missing; find the source; ask a real person, a doctor or pharmacist; tune your feed; share the facts. It ends at a blue starburst: Checked! Fact over feed.">
     <div class="gram-cap">
       <p>Your route for the next GLP-1 post that stops your thumb 🗺️✦</p>
@@ -126,7 +182,7 @@
     </div>
   </article>
 
-  <article data-post="basket" data-when="2 days ago">
+  <article data-post="basket" data-when="4 days ago">
     <img src="posts/post-basket.jpg" loading="lazy" alt="Sky-blue graphic: Before you check out a GLP-1 post: got everything in your basket? A blue shopping basket holds sticker groceries and Factie holding a phone. Check labels read qualified creator, not selling anything, side effects mentioned and real sources linked. A receipt ticks off the same four items, with total: informed. Bottom: Missing an item? Put the post back.">
     <div class="gram-cap">
       <p>Before you "check out" a GLP-1 post, check your basket 🧺</p>
@@ -136,7 +192,7 @@
     </div>
   </article>
 
-  <article data-post="before-after" data-when="4 days ago">
+  <article data-post="before-after" data-when="5 days ago">
     <img src="posts/before-and-after-1.jpg" loading="lazy" alt="Sky-blue graphic: What the before and after doesn't show you. Swipe to see what the transformation post leaves out. Factie waves.">
     <img src="posts/before-and-after-2.jpg" loading="lazy" alt="Two glass callouts point toward a phone: Side effects: nausea, vomiting, diarrhea, constipation and headache are common (MedlinePlus, n.d.). Who it's for: approved for weight management only in some adults, with a prescriber (Health Canada, n.d.).">
     <img src="posts/before-and-after-3.jpg" loading="lazy" alt="The rest of the phone, with two more callouts: Where it came from: fake GLP-1s are sold online. Real ones come from a pharmacy with an 8-digit DIN (Health Canada, 2026). After stopping: in a trial follow-up, people regained about two-thirds of the weight they'd lost within a year (Wilding et al., 2022).">
@@ -304,6 +360,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=20261202zf"></script>
+<script src="script.js?v=20261203a"></script>
 </body>
 </html>

@@ -660,12 +660,21 @@ if (gramView) {
   const MULTI = '<svg viewBox="0 0 24 24"><rect x="7.5" y="7.5" width="12.5" height="12.5" rx="2.5"/><path d="M16.5 4h-10A2.5 2.5 0 0 0 4 6.5v10"/></svg>';
   const lock = (on) => document.documentElement.classList.toggle('gram-lock-scroll', on);
 
-  // Carousel icon on multi-slide tiles
+  const REEL = '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>';
+
+  // Carousel icon on multi-slide tiles, play icon on reels
   document.querySelectorAll('.gram-grid [data-post]').forEach((tile) => {
-    if (posts.querySelectorAll(`article[data-post="${tile.dataset.post}"] > img`).length > 1) {
-      tile.insertAdjacentHTML('beforeend', `<span class="multi" aria-hidden="true">${MULTI}</span>`);
-    }
+    const art = posts.querySelector(`article[data-post="${tile.dataset.post}"]`);
+    if (art?.querySelector(':scope > video')) tile.insertAdjacentHTML('beforeend', `<span class="multi" aria-hidden="true">${REEL}</span>`);
+    else if (art?.querySelectorAll(':scope > img').length > 1) tile.insertAdjacentHTML('beforeend', `<span class="multi" aria-hidden="true">${MULTI}</span>`);
   });
+
+  // Profile tabs: all posts, or reels only
+  const gram = document.querySelector('.gram');
+  document.querySelectorAll('.gram-tabs [data-tab]').forEach((tab, _, tabs) => tab.addEventListener('click', () => {
+    tabs.forEach((t) => { t.classList.toggle('on', t === tab); t.setAttribute('aria-pressed', String(t === tab)); });
+    gram.classList.toggle('show-reels', tab.dataset.tab === 'reels');
+  }));
 
   // Colour hashtags blue (text nodes only, so links stay intact)
   const tagify = (root) => {
@@ -735,9 +744,13 @@ if (gramView) {
     const data = posts.querySelector(`article[data-post="${id}"]`);
     if (!data) return;
     current = id; opener = from;
-    track.replaceChildren(...[...data.querySelectorAll(':scope > img')].map((img) => {
-      const c = img.cloneNode(); c.loading = 'eager'; c.draggable = false; return c;
+    track.replaceChildren(...[...data.querySelectorAll(':scope > img, :scope > video')].map((img) => {
+      const c = img.cloneNode(); c.draggable = false;
+      if (c.tagName === 'VIDEO') c.preload = 'auto'; else c.loading = 'eager';
+      return c;
     }));
+    const reel = track.querySelector('video');
+    gramView.classList.toggle('reel', !!reel);
     dots.replaceChildren(...(track.children.length > 1 ? [...track.children].map(() => document.createElement('i')) : []));
     caption.innerHTML = '';
     const body = data.querySelector('.gram-cap').cloneNode(true);
@@ -755,11 +768,14 @@ if (gramView) {
     gramView.showModal();
     track.scrollLeft = 0; gramView.querySelector('.gram-sheet').scrollTop = 0; text.scrollTop = 0;
     sync();
+    reel?.play().catch(() => {}); // opened by a tap, so it can play with sound; the controls are there if not
   };
   const closePost = () => { if (gramView.open) gramView.close(); };
   let jumpTo = null; // a citation tapped in a caption: scroll there once the post has closed (the browser moves focus back first)
   gramView.addEventListener('close', () => {
     lock(false);
+    track.querySelectorAll('video').forEach((v) => { v.pause(); v.removeAttribute('src'); v.load(); }); // stop playing and downloading
+    track.replaceChildren();
     if (jumpTo) { const t = jumpTo; jumpTo = null; t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); requestAnimationFrame(() => t.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' })); }
     else opener?.focus();
   });

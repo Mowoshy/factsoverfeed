@@ -244,3 +244,70 @@ Save this for your next scroll 💙 More tips → link in bio
 
 **Alt text**
 Sky-blue graphic with clouds and sparkles: "Before you trust a GLP-1 post: scroll smarter, the route." A white paper strip winds down the image in an S shape with numbered stops: 1 Pause, before you save. 2 Who's posting? Story, brand or pro. 3 Check the creds, outside the app. 4 Spot the #ad, codes and "link in bio". 5, on a pink star: Read the fine print. 6, on a lavender heart: What's missing? Risks, who it's for. 7, on a cloud: Find the source. 8, on a blue circle: Ask a real person, doctor or pharmacist. 9 Tune your feed, "not interested". 10 Share the facts, #FactOverFeed. The route ends at a blue starburst: "Checked! Fact over feed." Factie holds a phone in the corner. Footer: "Fact over feed, check before you trust."
+
+---
+
+# Team-made posts (from the team's own files, not drawn in this folder)
+
+## Carousel: What a transformation post doesn't show (2 slides, 4:5)
+Files: `png/transformation/transformation-1.png`, `-2.png` (site copies: `docs/posts/transformation-*.jpg`)
+
+**Caption**
+What a transformation post doesn't show 👀 swipe →
+
+✦ The experience
+✦ Medical history
+✦ Long-term results
+✦ The prescription
+✦ Side effects
+✦ The time it took
+
+A before & after is a few seconds of someone's story. It isn't the whole picture, and it isn't medical advice. Curious about any of it? Ask a doctor or pharmacist 💙 More facts → link in bio
+
+#FactOverFeed #GLP1 #Ozempic #BeforeAndAfter #HealthLiteracy #CheckBeforeYouTrust
+
+(No factual claims, so no sources needed.)
+
+**Alt text**
+1. Crumpled white paper background with the Fact Over Feed logo. Bold black text: What a transformation post doesn't show. Below, a phone plays a video of someone measuring their waist with a tape measure. Arrows point to the next slide.
+2. The same phone in the middle, surrounded by six things the post leaves out: the experience, medical history, long-term results, the prescription, side effects, and the time it took.
+
+# Reels (9:16 videos, in `docs/posts/reels/`, original quality)
+
+## Reel: POV, your entire feed is about weight loss (`reel-highfi.mp4`, 0:19)
+POV: your entire feed is about weight loss 📱
+
+Have you noticed how your algorithm can change the way you see your body?
+
+You can take it back: tap "Not interested," mute words you're tired of seeing, and follow creators who show their sources ✦ More tips → link in bio
+
+#FactOverFeed #ScrollSmarter #GLP1 #Ozempic #BodyImage #MediaLiteracy
+
+## Reel: What comes to mind when you hear Ozempic? (`reel-1.mp4`, 1:03)
+What's the first thing that comes to mind when you hear "Ozempic"? We asked students on campus 🎤
+
+Here's what they said 👀 What would your answer be?
+
+Get the facts behind the hype → link in bio
+
+#FactOverFeed #GLP1 #Ozempic #StreetInterview #HealthLiteracy
+
+## Reel: True or false, GLP-1 edition (`reel-2.mp4`, 1:26)
+True or false: GLP-1 edition ✅❌ We quizzed students on four statements. How many would you get right?
+
+✦ Spoiler for #3: fake GLP-1s are sold online. Real ones come from a pharmacy with an 8-digit DIN (Health Canada, 2026).
+
+Want more practice? Take the 2-minute quiz → link in bio
+
+#FactOverFeed #TrueOrFalse #GLP1 #Ozempic #SpotThePost #HealthLiteracy
+
+Source: Health Canada. (2026, January 21). Thinking about buying GLP-1 drugs like Ozempic or Mounjaro? Beware of fake or unauthorized products. https://recalls-rappels.canada.ca/en/alert-recall/thinking-about-buying-glp-1-drugs-ozempic-or-mounjaro-beware-fake-or-unauthorized
+
+## Reel: Where would you go to learn about GLP-1s? (`reel-3.mp4`, 1:31)
+Does social media give us enough information about GLP-1s? We asked students 🎤
+
+And if you wanted to learn more about medications like Ozempic, where would you go?
+
+Our pick: a doctor, a pharmacist or your campus clinic, plus sources you can actually check 💙 Start here → link in bio
+
+#FactOverFeed #GLP1 #Ozempic #StreetInterview #HealthLiteracy #CampusHealth

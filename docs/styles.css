@@ -738,8 +738,9 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
 .gram-highlights span { width: 66px; height: 66px; padding: 3px; border: 1px solid var(--g-line); border-radius: 50%; }
 .gram-highlights img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; }
 .gram-tabs { display: flex; margin-top: 10px; border-bottom: 1px solid var(--g-line); }
-.gram-tabs span { flex: 1; display: grid; place-items: center; padding: 10px 0; color: #9aa3b5; }
-.gram-tabs span.on { color: var(--g-ink); box-shadow: inset 0 -1.5px 0 var(--g-ink); }
+.gram-tabs span, .gram-tabs button { flex: 1; display: grid; place-items: center; padding: 10px 0; border: 0; background: none; color: #9aa3b5; cursor: pointer; }
+.gram-tabs span { cursor: default; }
+.gram-tabs .on { color: var(--g-ink); box-shadow: inset 0 -1.5px 0 var(--g-ink); }
 .gram-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 0; padding: 0; list-style: none; }
 .gram-grid button { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; background: var(--g-soft); overflow: hidden; }
 .gram-grid img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter .3s; }
@@ -833,6 +834,8 @@ html.gram-lock-scroll { overflow: hidden; }
   .gram-sheet { flex-direction: row; overflow: hidden; }
   .gram-media { flex: 0 1 auto; height: 100%; aspect-ratio: 4 / 5; max-width: 62%; display: flex; align-items: center; }
   .gram-track { width: 100%; }
+  .gram-view.reel .gram-media { aspect-ratio: 9 / 16; max-width: 56%; }
+  .gram-view.reel .gram-track video { height: 100%; max-height: none; }
   .gram-arrow { display: grid; }
   .gram-arrow[hidden] { display: none; }
   .gram-side { display: flex; flex-direction: column; flex: 1; min-width: 300px; }
@@ -924,3 +927,9 @@ html.gram-lock-scroll { overflow: hidden; }
   .gram-highlights { gap: 12px; padding-inline: 12px; }
   .gram-highlights span { width: 56px; height: 56px; }
 }
+
+/* Reels in the Instagram preview: play icon on the tile, a Reels-only tab, and a 9:16 video in the post viewer */
+.gram-grid .reel img { object-position: 50% 20%; }
+.gram.show-reels .gram-grid li:not(.reel) { display: none; }
+.gram.show-reels .gram-grid button { aspect-ratio: 9 / 16; }
+.gram-track video { flex: 0 0 100%; width: 100%; aspect-ratio: 9 / 16; max-height: 78svh; object-fit: contain; background: #000; scroll-snap-align: start; }

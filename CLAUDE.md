@@ -28,6 +28,7 @@ Mobile-first awareness site about GLP-1 posts on social media.
 - `social/seamless.html` holds 3 seamless carousels (each one 4320×1350 panorama); `social/export-seamless.ps1` cuts them into 1080×1350 slides in `social/png/seamless/`.
 - `social/mascot.html` draws Factie for print (same code as the site); `social/export-mascot.ps1` saves all 6 poses to `social/png/mascot/` as 2400×2520 transparent PNGs (8 in wide at 300 dpi), plain and with a white sticker outline. `social/pill.html` + `social/export-pill.ps1` save the "factoverfeed" handle pill there too (`factoverfeed-pill.png` for print, `-shadow` for digital).
 - `social/` is outside `/docs`, so it is not published on the website. `docs/our-posts.html` shows the posts as an Instagram mock-up (profile grid, post viewer, story viewer) using compressed copies in `docs/posts/*.jpg` (75% size, JPEG quality 82). After re-exporting a post, refresh its JPG there too; captions on that page are copied from `captions.md` with linked citations.
+- Team-made posts: the "transformation post" carousel (originals in `social/png/transformation/`) and four reels in `docs/posts/reels/` (`reel-*.mp4`, kept at original quality as the user chose, about 160 MB; `reel-*.jpg` are the grid covers). A reel's `<article>` holds a `<video>` instead of `<img>`s; the viewer plays it at 9:16, and the profile's Reels tab filters the grid to `li.reel`.
 
 ## Remotes
 - `origin`: Mowoshy/factsoverfeed (this fork; push here).
