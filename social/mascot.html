@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Factie: print export</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+  /* Factie for print. Open as mascot.html?pose=wave&style=plain|sticker to see one pose on a transparent page
+     (export-mascot.ps1 screenshots it); open without ?pose to see every pose on a grey checkerboard. */
+  html, body { margin: 0; background: transparent; font-family: "Plus Jakarta Sans", sans-serif; }
+  body.preview { padding: 20px; background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 24px 24px; }
+  .one { width: 100vw; height: 100vh; display: grid; place-items: center; }
+  .one svg { width: 92vw; height: 92vh; overflow: visible; }
+  .all { display: grid; grid-template-columns: repeat(6, 160px); gap: 16px; }
+  .all svg { width: 160px; height: 170px; overflow: visible; }
+  .f-shadow { display: none; } /* no floor shadow on paper */
+</style>
+</head>
+<body>
+<script src="../docs/script.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const POSES = ['wave', 'phone', 'magnifier', 'heart', 'star', 'sleep'];
+  // Sticker style: a thick white die-cut outline around the whole character, with a soft edge shadow
+  const sticker = (svg) => svg
+    .replace('</defs>', '<filter id="cut" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feGaussianBlur in="d" stdDeviation="3" result="b"/><feFlood flood-color="#3a4fb0" flood-opacity=".22"/><feComposite in2="b" operator="in" result="s"/><feOffset in="s" dy="2" result="so"/><feMerge><feMergeNode in="so"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>')
+    .replace('<g class="f-body">', '<g class="f-body" filter="url(#cut)">');
+  // Extra room around the character: the star pose and the sticker outline reach past the site's viewBox
+  const draw = (pose, style) => { const s = fofoSVG(pose).replace('viewBox="0 0 200 210"', 'viewBox="-26 -26 252 262"'); return style === 'sticker' ? sticker(s) : s; };
+  if (q.get('pose')) {
+    document.body.innerHTML = `<div class="one">${draw(q.get('pose'), q.get('style'))}</div>`;
+  } else {
+    document.body.className = 'preview';
+    document.body.innerHTML = `<div class="all">${POSES.map((p) => draw(p)).join('')}${POSES.map((p) => draw(p, 'sticker')).join('')}</div>`;
+  }
+</script>
+</body>
+</html>

@@ -25,6 +25,7 @@ Mobile-first awareness site about GLP-1 posts on social media.
 - `social/basket.html` is a single grocery-basket checklist post; `social/export-basket.ps1` saves it to `social/png/post-basket.png`.
 - `social/route.html` is a single "scroll smarter: the route" post (winding paper strip of 10 steps); `social/export-route.ps1` saves it to `social/png/post-route.png`.
 - `social/seamless.html` holds 3 seamless carousels (each one 4320×1350 panorama); `social/export-seamless.ps1` cuts them into 1080×1350 slides in `social/png/seamless/`.
+- `social/mascot.html` draws Factie for print (same code as the site); `social/export-mascot.ps1` saves all 6 poses to `social/png/mascot/` as 2400×2520 transparent PNGs (8 in wide at 300 dpi), plain and with a white sticker outline.
 - `social/` is outside `/docs`, so it is not published on the website. `docs/our-posts.html` shows the posts as an Instagram mock-up (profile grid, post viewer, story viewer) using compressed copies in `docs/posts/*.jpg` (75% size, JPEG quality 82). After re-exporting a post, refresh its JPG there too; captions on that page are copied from `captions.md` with linked citations.
 
 ## Remotes
