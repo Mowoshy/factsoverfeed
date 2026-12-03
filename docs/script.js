@@ -262,8 +262,8 @@ if (scrollers.length) {
 // Factie, the Fact Over Feed mascot (CSS/JS names still say fofo): an original glossy cat-ghost drawn in SVG.
 // <button class="fofo-btn" data-pose="wave|phone|magnifier|heart|star|sleep" data-greet="…"> gets filled in here.
 const FOFO_TIPS = [
-  'check who\'s posting ✦', 'look for #ad or a code 👀', 'no side effects mentioned? red flag', 'ask a pharmacist, not the comments',
-  'one story isn\'t evidence ✦', '"not sponsored" can still mean $$', 'no judgement, just facts 💙', 'pause before you save ✦',
+  'Check who\'s posting ✦', 'Look for #ad or a code 👀', 'No side effects mentioned? Red flag', 'Ask a pharmacist, not the comments',
+  'One story isn\'t evidence ✦', '"Not sponsored" can still mean $$', 'No judgement, just facts 💙', 'Pause before you save ✦',
 ];
 const BLOB = 'M58 176C40 176 32 158 33 134 34 108 37 86 44 68L41 34C41 28 46 26 50 29L72 47C86 42 114 42 128 47L150 29C154 26 159 28 159 34L156 68C163 86 166 108 167 134 168 158 160 176 142 176 132 176 126 170 118 173 108 178 92 178 82 173 74 170 68 176 58 176Z';
 let fofoCount = 0;
