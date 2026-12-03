@@ -128,7 +128,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .sky-hero .crumb a { color: #fff; }
 
 /* Clouds + twinkles (injected by script.js into [data-clouds] / [data-twinkles]) */
-.cloud { position: absolute; z-index: 1; pointer-events: none; fill: #fff; opacity: .96; filter: drop-shadow(0 8px 14px rgba(20,88,176,.12)); animation: float 9s ease-in-out infinite; }
+.cloud { position: absolute; z-index: 1; pointer-events: none; fill: #fff; opacity: .96; filter: drop-shadow(0 8px 14px rgba(20,88,176,.12)); animation: float var(--float, 9s) ease-in-out infinite; }
 /* Clouds are tappable: they pop into a heart or a cat face */
 .cloud { pointer-events: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: fill .3s; }
 @media (hover: hover) { .cloud:hover { scale: 1.05; } } /* mouse only: on iPhones a hover effect would swallow the first tap */
@@ -144,10 +144,10 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
   100% { scale: 1 1; rotate: 0deg; }
 }
 .cloud.is-heart { fill: #ffc9de; filter: drop-shadow(0 8px 14px rgba(214,51,108,.25)); }
-.cloud.is-heart:not(.morphing) { animation: float 9s ease-in-out infinite, heartbeat 1.6s ease-in-out infinite; }
+.cloud.is-heart:not(.morphing) { animation: float var(--float, 9s) ease-in-out infinite, heartbeat 1.6s ease-in-out infinite; }
 @keyframes heartbeat { 0%, 100% { scale: 1; } 14% { scale: 1.12; } 28% { scale: 1; } 42% { scale: 1.08; } 56% { scale: 1; } }
 .cloud.is-cat { fill: #fff; transform-origin: 50% 90%; }
-.cloud.is-cat:not(.morphing) { animation: float 9s ease-in-out infinite, tilt 3.2s ease-in-out infinite; }
+.cloud.is-cat:not(.morphing) { animation: float var(--float, 9s) ease-in-out infinite, tilt 3.2s ease-in-out infinite; }
 @keyframes tilt { 0%, 100% { rotate: 0deg; } 25% { rotate: -7deg; } 50% { rotate: 0deg; } 75% { rotate: 5deg; } }
 .cloud .face circle, .cloud .face path { fill: var(--blue-700); }
 .cloud .face circle { transform-box: fill-box; transform-origin: center; animation: blink 3.8s infinite; }
@@ -191,7 +191,14 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
   80% { opacity: 1; scale: 1.12; rotate: 90deg; }
 }
 /* (the old brightness "glimmer" re-rendered every glow filter each frame; the twinkle keyframes already fade the star) */
-@keyframes float { 50% { transform: translateY(-8px); } } /* transform, so scroll drift (translate) can stack on top */
+/* Clouds drift in a soft loop (sideways and up), each at its own speed (--float, set by script.js).
+   Uses transform, so the hero's scroll drift (translate) and the tap pop (scale/rotate) stack on top */
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(12px, -8px); }
+  50% { transform: translate(2px, -14px); }
+  75% { transform: translate(-10px, -6px); }
+}
 @keyframes bob { 50% { translate: 0 -6px; } }
 
 

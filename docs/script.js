@@ -373,13 +373,70 @@ const burst = (host, cloud, shape) => {
 const HEART = 'M60 56C22 33 25 7 45 8c8 .5 12 6 15 11 3-5 7-10.5 15-11 20-1 23 25-15 48Z';
 const CAT = 'M38 57c-7 0-11-5-11-13V19l8-14 11 12c9-3 19-3 28 0L85 5l8 14v25c0 8-4 13-11 13Z';
 const CAT_FACE = '<g class="face"><circle cx="49" cy="34" r="3.4"/><circle cx="71" cy="34" r="3.4"/><path d="M57 42h6l-3 3.5z"/><path class="w" d="M45 44h-12M45 47l-11 3M75 44h12M75 47l11 3M60 45.5c-1.5 3-5 3-6 1M60 45.5c1.5 3 5 3 6 1"/></g>';
+// Where cloud k of a host goes (left %, top %, width px, scroll drift px)
+const cloudSpot = (host, k) => {
+  let [x, y, w, drift] = CLOUD_SPOTS[k % CLOUD_SPOTS.length];
+  if (host.matches('.band.dark, .band.lav')) x = Math.min(84, Math.max(3, x)); // keep clouds inside rounded inset panels
+  if (host.querySelector('.feed, .carousel') && y > 12 && y < 86) y = y < 50 ? 2 : 93; // posts/carousels fill the middle: use top and bottom edges
+  return [x, y, w, drift];
+};
+const placeCloud = (cloud, host, k) => {
+  const [x, y, w, drift] = cloudSpot(host, k);
+  Object.assign(cloud.style, { left: `${x}%`, top: `${y}%`, width: `${w}px` });
+  cloud.style.setProperty('--drift', `${drift}px`);
+  cloud.dataset.spot = k;
+};
+// Things that take a tap themselves: a cloud underneath them could never be tapped
+const TAPPABLE = 'a, button, input, select, textarea, label, .ig-post, .spin-stage, .slide, .basket, .receipt, .result, .check-q';
+// The cloud's resting box from its left/top/width, not its live position: the drift animation moves it
+// up to ~14px, and measuring mid-drift made edge cases pass or fail at random
+const restingBox = (cloud, h) => {
+  const w = parseFloat(cloud.style.width), ht = w / 2; // viewBox is 120×60
+  const left = h.left + (parseFloat(cloud.style.left) / 100) * h.width, top = h.top + (parseFloat(cloud.style.top) / 100) * h.height;
+  return { left, top, right: left + w, bottom: top + ht, area: w * ht };
+};
+const overlap = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+const cloudIsStuck = (cloud, host, placed = []) => {
+  const h = host.getBoundingClientRect();
+  const r = restingBox(cloud, h), area = r.area;
+  if (placed.some((p) => overlap(r, p) / area > 0.2)) return true; // sitting on another cloud: only the top one could be tapped
+  const visW = Math.min(r.right, h.right, document.documentElement.clientWidth) - Math.max(r.left, h.left, 0);
+  const visH = Math.min(r.bottom, h.bottom - 16) - Math.max(r.top, h.top); // 16px margin: it must stay tappable while drifting down
+  if (visW <= 0 || visH <= 0 || (visW * visH) / area < 0.5) return true; // mostly off screen or clipped away
+  return [...host.querySelectorAll(TAPPABLE)].some((el) => {
+    if (el.closest('.cloud')) return false;
+    const e = el.getBoundingClientRect();
+    const ow = Math.min(r.right, e.right) - Math.max(r.left, e.left), oh = Math.min(r.bottom, e.bottom) - Math.max(r.top, e.top);
+    return ow > 0 && oh > 0 && (ow * oh) / area > 0.15; // a button or post covers part of the cloud
+  });
+};
+// Move any cloud that sits under a button/link/post, on another cloud, or off screen to the next free spot,
+// so every cloud you can see can be tapped. A cloud with no free spot (small sections on small phones) is hidden.
+const fitClouds = () => document.querySelectorAll('[data-clouds]').forEach((host) => {
+  const clouds = [...host.querySelectorAll(':scope > .cloud')];
+  const used = new Set(), placed = [];
+  clouds.forEach((cloud) => {
+    const home = Number(cloud.dataset.home);
+    for (let t = 0; t < CLOUD_SPOTS.length; t++) {
+      const k = (home + t) % CLOUD_SPOTS.length;
+      if (used.has(k)) continue;
+      placeCloud(cloud, host, k);
+      if (!cloudIsStuck(cloud, host, placed)) {
+        used.add(k); placed.push(restingBox(cloud, host.getBoundingClientRect()));
+        cloud.style.display = '';
+        return;
+      }
+    }
+    placeCloud(cloud, host, home);
+    cloud.style.display = 'none'; // nowhere it could be tapped: leave it out rather than show a "dead" cloud
+  });
+});
 document.querySelectorAll('[data-clouds]').forEach((host, h) => {
   const n = Number(host.dataset.clouds) || 0;
   for (let i = 0; i < n; i++) {
-    let [x, y, w, drift] = CLOUD_SPOTS[(i + h * 2) % CLOUD_SPOTS.length];
-    if (host.matches('.band.dark, .band.lav')) x = Math.min(84, Math.max(3, x)); // keep clouds inside rounded inset panels
-    if (host.querySelector('.feed, .carousel') && y > 12 && y < 86) y = y < 50 ? 2 : 93; // posts/carousels fill the middle: use top and bottom edges
-    const cloud = deco('cloud', '0 0 120 60', CLOUD, `left:${x}%;top:${y}%;width:${w}px;--drift:${drift}px;animation-delay:${-i * 2.3}s`);
+    const cloud = deco('cloud', '0 0 120 60', CLOUD, `--float:${(7 + ((i + h) % 5) * 1.3).toFixed(1)}s;animation-delay:${-i * 2.3}s`);
+    cloud.dataset.home = (i + h * 2) % CLOUD_SPOTS.length;
+    placeCloud(cloud, host, Number(cloud.dataset.home));
     cloud.addEventListener('click', () => morphCloud(cloud, host));
     host.prepend(cloud);
   }
@@ -394,6 +451,18 @@ document.querySelectorAll('[data-clouds]').forEach((host, h) => {
     if (hit) morphCloud(hit, host);
   });
 });
+// Fit whenever a cloud section changes size: first layout, the web font arriving and re-wrapping text,
+// images loading, rotating the phone. (The address bar sliding away doesn't resize sections, so clouds don't jump.)
+let fitTimer = 0;
+const refit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitClouds, 150); };
+const fitSizes = new WeakMap();
+const fitWatcher = new ResizeObserver((entries) => {
+  entries.forEach((e) => {
+    const size = `${Math.round(e.contentRect.width)}x${Math.round(e.contentRect.height)}`;
+    if (fitSizes.get(e.target) !== size) { fitSizes.set(e.target, size); refit(); }
+  });
+});
+document.querySelectorAll('[data-clouds]').forEach((host) => fitWatcher.observe(host));
 function morphCloud(cloud, host) {
   if (cloud.classList.contains('morphing')) return;
   const path = cloud.querySelector('path');
