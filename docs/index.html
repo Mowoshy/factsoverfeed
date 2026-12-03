@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261202h">
+<link rel="stylesheet" href="styles.css?v=20261202i">
 <noscript><style>.reveal { opacity: 1; translate: none; filter: none; }</style></noscript>
 </head>
 <body>
@@ -79,14 +79,15 @@
         <p>We're here with the evidence, so you can make your own informed decisions. No judgement.</p>
         <a class="btn" href="facts.html">Get the facts</a>
       </div>
-      <div class="intro-art reveal" aria-hidden="true">
-        <span class="app-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
-        <div class="ticket">
-          <p class="micro" style="color:var(--blue-700)">✦ on your feed</p>
+      <div class="intro-art reveal">
+        <span class="sticker-item s-milk" data-grocery="milk" aria-hidden="true"></span>
+        <div class="receipt">
+          <p class="meta">✦ on your feed</p>
           <p class="big-num">8 : 1</p>
           <p>For every #ozempic post from a healthcare professional, people taking it made 8 <span class="cite">(<a href="#ref-1" id="cite-1">Propfe &amp; Seifert, 2026</a>)</span>.</p>
+          <div class="bars" aria-hidden="true"></div>
         </div>
-        <span class="app-tile lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>
+        <span class="sticker-item s-cereal" data-grocery="cereal" aria-hidden="true"></span>
       </div>
     </div>
   </section>
@@ -186,21 +187,42 @@
     </div>
   </section>
 
-  <!-- Scroll smarter -->
+  <!-- Basket checklist: the four questions as groceries + a receipt -->
   <section class="band" data-clouds="2" data-twinkles="5">
     <div class="wrap">
       <div class="reveal">
         <button class="fofo-btn sm" data-pose="magnifier"></button>
-        <h2 class="section-title">Four questions for a <em>#FactOverFeed</em> scroll</h2>
-        <p style="max-width:560px;margin-top:12px">You don't have to quit social media. Just bring these with you the next time a GLP-1 post stops your thumb.</p>
+        <p class="tag-pill">✦ before you "check out" a GLP-1 post</p>
+        <h2 class="section-title">Got everything in <em>your basket?</em></h2>
+        <p style="max-width:560px;margin-top:12px">You don't have to quit social media. Just check these four things the next time a GLP-1 post stops your thumb. Tap each one into your basket.</p>
       </div>
-      <div class="path" data-scroll>
-        <div class="path-step s1"><span class="app-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><div><h3>Who's posting?</h3><p>Someone's story, a brand, or a qualified professional? Can you confirm their credentials outside the app?</p></div></div>
-        <div class="path-step s2"><span class="app-tile lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><div><h3>What's missing?</h3><p>Side effects, who it's prescribed for, who's supervising. If a post skips all of it, it isn't the full story.</p></div></div>
-        <div class="path-step s3"><span class="app-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M16.5 7.5C16 6 14.3 5 12 5c-2.8 0-4.5 1.4-4.5 3.3 0 4.4 9 2.4 9 7 0 2-1.8 3.7-4.5 3.7-2.6 0-4.3-1.2-4.8-3"/></svg></span><div><h3>Who profits?</h3><p>Codes, "link in bio," #ad, fast-access telehealth. "Not sponsored" can still mean affiliate money.</p></div></div>
-        <div class="path-step s4"><span class="app-tile lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a5 5 0 0 1 5 5v9H9a5 5 0 0 1-5-5z"/><path d="M8 10h8M8 14h5"/></svg></span><div><h3>Where's the source?</h3><p>Real evidence points somewhere you can check: a study, a health authority, a licensed pharmacist.</p></div></div>
+      <div class="basket-grid">
+        <div class="basket-wrap reveal">
+          <div class="basket" data-basket>
+            <span class="grocery deco g-banana" data-grocery="banana" aria-hidden="true"></span>
+            <span class="grocery deco g-tomato" data-grocery="tomato" aria-hidden="true"></span>
+            <button class="grocery" type="button" aria-pressed="false" data-item="creds" data-grocery="milk"><span class="check-pill"><i aria-hidden="true">+</i>qualified creator</span></button>
+            <button class="grocery" type="button" aria-pressed="false" data-item="money" data-grocery="cereal"><span class="check-pill lav"><i aria-hidden="true">+</i>not selling anything</span></button>
+            <button class="grocery" type="button" aria-pressed="false" data-item="risks" data-grocery="can"><span class="check-pill lav"><i aria-hidden="true">+</i>side effects mentioned</span></button>
+            <button class="grocery" type="button" aria-pressed="false" data-item="sources" data-grocery="jar"><span class="check-pill"><i aria-hidden="true">+</i>real sources linked</span></button>
+          </div>
+        </div>
+        <div class="receipt basket-receipt reveal" data-basket-receipt>
+          <p class="shop">fact over feed market</p>
+          <p class="meta">checkout · glp-1 aisle</p>
+          <ul class="receipt-list">
+            <li data-item="creds"><div><h3>Who's posting?</h3><p>Someone's story, a brand, or a qualified professional? Can you confirm their credentials outside the app?</p></div><b class="tick" aria-hidden="true"></b></li>
+            <li data-item="risks"><div><h3>What's missing?</h3><p>Side effects, who it's prescribed for, who's supervising. If a post skips all of it, it isn't the full story.</p></div><b class="tick" aria-hidden="true"></b></li>
+            <li data-item="money"><div><h3>Who profits?</h3><p>Codes, "link in bio," #ad, fast-access telehealth. "Not sponsored" can still mean affiliate money.</p></div><b class="tick" aria-hidden="true"></b></li>
+            <li data-item="sources"><div><h3>Where's the source?</h3><p>Real evidence points somewhere you can check: a study, a health authority, a licensed pharmacist.</p></div><b class="tick" aria-hidden="true"></b></li>
+          </ul>
+          <p class="total"><span>total</span><span data-basket-total aria-live="polite">0 of 4</span></p>
+          <p class="receipt-note" data-basket-note aria-live="polite">Tap each item to add it to your basket.</p>
+          <div class="bars" aria-hidden="true"></div>
+          <p class="thanks">✦ thanks for checking ✦</p>
+        </div>
       </div>
-      <div class="reveal"><a class="btn" href="scroll-smarter.html">See all tips</a></div>
+      <div class="reveal"><a class="btn" href="scroll-smarter.html#check">Check a post you saw</a></div>
     </div>
   </section>
 
@@ -256,6 +278,6 @@
 
 <a class="fab" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Quiz</a>
 
-<script src="script.js?v=20261202h"></script>
+<script src="script.js?v=20261202i"></script>
 </body>
 </html>

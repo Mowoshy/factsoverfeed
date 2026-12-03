@@ -175,6 +175,20 @@ if (checkForm) {
     }[band];
     out.hidden = false;
     out.querySelectorAll('[data-band]').forEach((d) => d.classList.toggle('on', d.dataset.band === band));
+    // Receipt lines: one per question, ticked, crossed or marked "?"
+    const lines = document.getElementById('check-lines');
+    if (lines) {
+      const names = ['qualified creator', 'risks & side effects', 'real sources', 'not selling anything'];
+      lines.innerHTML = '';
+      answers.forEach((a, i) => {
+        const li = document.createElement('li');
+        li.className = a;
+        li.innerHTML = '<span></span><b></b>';
+        li.firstChild.textContent = names[i];
+        li.lastChild.textContent = a === 'good' ? '✓' : a === 'bad' ? '✗' : '?';
+        lines.append(li);
+      });
+    }
     document.getElementById('check-title').textContent = copy[0];
     document.getElementById('check-text').textContent = copy[1];
     out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -503,6 +517,41 @@ document.querySelectorAll('.ig-post').forEach((post) => {
     verdict.append(head, post.dataset.why);
   }));
 });
+
+// ---------- Grocery stickers (the "basket" look) ----------
+// Die-cut sticker groceries, drawn into <span data-grocery="milk|can|cereal|jar|banana|tomato">
+const T = (x, y, s, fill, txt) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="800" fill="${fill}" font-family="Plus Jakarta Sans, sans-serif">${txt}</text>`;
+const GROCERY = {
+  milk: `<svg viewBox="0 0 120 210"><path d="M18 60 L40 20 H80 L102 60 V200 H18 Z" fill="#f4f8ff"/><path d="M40 20 L60 52 L80 20 Z" fill="#dbe7fb"/><path d="M18 60 L60 52 L102 60" fill="none" stroke="#c8d6ee" stroke-width="3"/><rect x="34" y="6" width="52" height="16" rx="4" fill="#2b9bff"/><rect x="18" y="96" width="84" height="64" fill="#2b9bff"/>${T(60, 136, 21, '#fff', 'CREDS')}<circle cx="60" cy="182" r="9" fill="#c8b5f3"/></svg>`,
+  can: `<svg viewBox="0 0 140 190"><rect x="12" y="16" width="116" height="160" rx="14" fill="#e7f3ff"/><ellipse cx="70" cy="18" rx="58" ry="12" fill="#cfe6ff"/><ellipse cx="70" cy="18" rx="46" ry="8" fill="#b6d8fb"/><rect x="12" y="58" width="116" height="84" fill="#c8b5f3"/>${T(70, 96, 21, '#fff', 'FINE')}${T(70, 122, 21, '#fff', 'PRINT')}<rect x="22" y="150" width="96" height="6" rx="3" fill="#cfe6ff"/></svg>`,
+  cereal: `<svg viewBox="0 0 150 200"><rect x="8" y="10" width="134" height="182" rx="12" fill="#c8b5f3"/><rect x="8" y="10" width="134" height="40" rx="12" fill="#9c82e6"/>${T(75, 40, 20, '#fff', 'CEREAL')}<circle cx="75" cy="112" r="40" fill="#fff"/>${T(75, 108, 22, '#6d4fc2', 'NO')}${T(75, 132, 22, '#6d4fc2', '#AD')}<rect x="22" y="166" width="106" height="12" rx="6" fill="#fff" opacity=".6"/></svg>`,
+  jar: `<svg viewBox="0 0 150 190"><rect x="30" y="8" width="90" height="30" rx="8" fill="#1872d0"/><rect x="30" y="8" width="90" height="10" rx="5" fill="#5db4ff"/><path d="M24 44 Q24 36 32 36 H118 Q126 36 126 44 V170 Q126 184 112 184 H38 Q24 184 24 170 Z" fill="#ffd54a"/><path d="M36 52 V160" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".45"/><rect x="30" y="80" width="90" height="62" rx="8" fill="#fff"/>${T(75, 118, 17, '#1458b0', 'SOURCES')}</svg>`,
+  banana: `<svg viewBox="0 0 300 150"><path d="M14 50 C 60 140, 220 150, 286 40 C 250 80, 110 100, 30 30 Z" fill="#ffd54a"/><path d="M30 30 C 110 96, 240 84, 282 44" fill="none" stroke="#f0b72a" stroke-width="6" stroke-linecap="round"/><path d="M14 50 L4 40 L18 30 L30 30" fill="#7a5a12"/><circle cx="286" cy="40" r="6" fill="#7a5a12"/></svg>`,
+  tomato: `<svg viewBox="0 0 200 200"><circle cx="100" cy="112" r="84" fill="#ff6f6f"/><ellipse cx="68" cy="84" rx="20" ry="12" fill="#fff" opacity=".45" transform="rotate(-30 68 84)"/><path d="M100 36 l14 -22 l2 26 l26 -6 l-18 20 l22 12 l-28 2 l-18 22 l-18 -22 l-28 -2 l22 -12 l-18 -20 l26 6 l2 -26 z" fill="#3fb27f"/></svg>`,
+};
+document.querySelectorAll('[data-grocery]').forEach((el) => el.insertAdjacentHTML('afterbegin', GROCERY[el.dataset.grocery] || ''));
+
+// Basket checklist (home): tap each grocery into the basket; the receipt ticks it off
+const basket = document.querySelector('[data-basket]');
+if (basket) {
+  const items = [...basket.querySelectorAll('button.grocery')];
+  const receipt = document.querySelector('[data-basket-receipt]');
+  const total = receipt.querySelector('[data-basket-total]');
+  const note = receipt.querySelector('[data-basket-note]');
+  items.forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    b.querySelector('.check-pill i').textContent = on ? '✓' : '+';
+    receipt.querySelector(`li[data-item="${b.dataset.item}"]`).classList.toggle('on', on);
+    const n = items.filter((x) => x.getAttribute('aria-pressed') === 'true').length;
+    total.textContent = n === items.length ? 'informed' : `${n} of ${items.length}`;
+    note.textContent = n === items.length
+      ? 'Full basket. It still isn\'t medical advice: bring it to a doctor or pharmacist.'
+      : n ? 'Missing an item? Put the post back.' : 'Tap each item to add it to your basket.';
+    receipt.classList.toggle('done', n === items.length);
+    if (on) burst(basket, b, n === items.length ? 'heart' : 'spark');
+  }));
+}
 
 // Fade sections in as they scroll into view
 const observer = new IntersectionObserver((entries) => {
