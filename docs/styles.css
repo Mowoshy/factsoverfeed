@@ -854,8 +854,6 @@ html.gram-lock-scroll { overflow: hidden; }
 @media (hover: hover) { .trust-line:hover b { text-decoration: underline; } }
 .trust-grid { display: grid; gap: 40px; align-items: center; }
 .trust .section-title em { display: inline-block; }
-.trust-receipt { width: min(100%, 440px); justify-self: center; rotate: -1.5deg; }
-.trust-receipt .total span:last-child { font-size: 17px; }
 .try-cite { margin-top: 16px !important; padding: 14px 16px; border-radius: 16px; background: var(--blue-100); border: 2px dashed var(--blue-200); font-weight: 700; }
 .try-cite .cite a { font-weight: 800; }
 .try-arrow { display: inline-block; margin-left: 4px; color: var(--lav-700); font-weight: 800; white-space: nowrap; animation: try-nudge 1.8s ease-in-out infinite; }
@@ -866,3 +864,25 @@ html.gram-lock-scroll { overflow: hidden; }
 }
 .quiz-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
 .quiz-tags .check-pill:nth-child(1) { rotate: -3deg; } .quiz-tags .check-pill:nth-child(3) { rotate: 2.5deg; }
+/* "Trust Facts": the site's own nutrition-facts style label */
+.trust-label {
+  width: min(100%, 400px); justify-self: center; rotate: -1.2deg; padding: 14px 18px 16px;
+  background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 6px;
+  font-size: 14.5px; line-height: 1.35; box-shadow: 0 22px 40px rgba(20,60,130,.16);
+}
+.trust-label p { margin: 0; }
+.tl-title { font: 800 clamp(34px, 10vw, 44px)/1 var(--display); letter-spacing: -.035em; padding-bottom: 6px; border-bottom: 1.5px solid var(--ink); }
+.tl-serving { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0 8px; font-size: 17px; font-weight: 800; border-bottom: 10px solid var(--ink); }
+.tl-small { padding-top: 6px; font-size: 12px; font-weight: 800; }
+.tl-big { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 6px; border-bottom: 5px solid var(--ink); }
+.tl-big span { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.tl-big b { font: 800 40px/1 var(--display); letter-spacing: -.04em; color: var(--blue-700); }
+.tl-head { display: flex; justify-content: flex-end; padding: 4px 0; font-size: 12px; font-weight: 800; border-bottom: 1px solid var(--ink); }
+.tl-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--ink); }
+.tl-row b { font-weight: 800; }
+.tl-row > span:last-child { font-weight: 800; }
+.tl-row.sub { padding-left: 18px; }
+.tl-row.end { border-bottom: 10px solid var(--ink); }
+.tl-made { padding-top: 8px; }
+.tl-contains { padding-top: 6px; }
+.tl-foot { margin-top: 10px !important; padding-top: 8px; border-top: 1px solid var(--ink); font-size: 12px; color: var(--muted); }
