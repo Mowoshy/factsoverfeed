@@ -649,3 +649,176 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '0px 0px -12% 0px' });
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+// ---------- Our posts: Instagram preview (our-posts.html) ----------
+// Grid tiles open a post viewer (swipeable slides, like/save, caption); highlight circles open a story viewer.
+// Likes and saves only change this screen: nothing is stored or sent.
+const gramView = document.getElementById('gram-view');
+if (gramView) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const posts = document.querySelector('.gram-posts');
+  const MULTI = '<svg viewBox="0 0 24 24"><rect x="7.5" y="7.5" width="12.5" height="12.5" rx="2.5"/><path d="M16.5 4h-10A2.5 2.5 0 0 0 4 6.5v10"/></svg>';
+  const lock = (on) => document.documentElement.classList.toggle('gram-lock-scroll', on);
+
+  // Carousel icon on multi-slide tiles
+  document.querySelectorAll('.gram-grid [data-post]').forEach((tile) => {
+    if (posts.querySelectorAll(`article[data-post="${tile.dataset.post}"] > img`).length > 1) {
+      tile.insertAdjacentHTML('beforeend', `<span class="multi" aria-hidden="true">${MULTI}</span>`);
+    }
+  });
+
+  // Colour hashtags blue (text nodes only, so links stay intact)
+  const tagify = (root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (/#\w/.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      const frag = document.createDocumentFragment();
+      node.nodeValue.split(/(#\w+)/).forEach((part) => {
+        if (!part) return;
+        if (part[0] === '#') { const s = document.createElement('span'); s.className = 'tag'; s.textContent = part; frag.append(s); }
+        else frag.append(part);
+      });
+      node.replaceWith(frag);
+    });
+  };
+
+  const track = gramView.querySelector('.gram-track');
+  const count = gramView.querySelector('.gram-count');
+  const dots = gramView.querySelector('.gram-dots');
+  const prev = gramView.querySelector('.gram-arrow.prev');
+  const next = gramView.querySelector('.gram-arrow.next');
+  const caption = gramView.querySelector('.gram-caption');
+  const text = gramView.querySelector('.gram-text');
+  const like = gramView.querySelector('.gram-like');
+  const save = gramView.querySelector('.gram-save');
+  const pop = gramView.querySelector('.gram-pop');
+  const liked = new Set(); const saved = new Set();
+  let current = null; let opener = null;
+
+  const slideIndex = () => Math.round(track.scrollLeft / (track.clientWidth || 1));
+  const sync = () => {
+    const n = track.children.length; const i = slideIndex();
+    count.textContent = n > 1 ? `${i + 1}/${n}` : '';
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    prev.hidden = n < 2 || i === 0; next.hidden = n < 2 || i === n - 1;
+  };
+  let queued = false;
+  track.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; sync(); }); } }, { passive: true });
+  const go = (d) => track.scrollTo({ left: (slideIndex() + d) * track.clientWidth, behavior: still.matches ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+
+  const setLike = (on) => {
+    on ? liked.add(current) : liked.delete(current);
+    like.setAttribute('aria-pressed', String(on)); like.setAttribute('aria-label', on ? 'Unlike' : 'Like');
+  };
+  like.addEventListener('click', () => setLike(!liked.has(current)));
+  save.addEventListener('click', () => {
+    const on = !saved.has(current); on ? saved.add(current) : saved.delete(current);
+    save.setAttribute('aria-pressed', String(on)); save.setAttribute('aria-label', on ? 'Remove from saved' : 'Save');
+  });
+  // Double-tap the picture to like it, like the real app
+  let lastTap = 0;
+  track.addEventListener('pointerup', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const now = performance.now();
+    if (now - lastTap < 320) {
+      setLike(true); pop.classList.remove('go'); void pop.offsetWidth; pop.classList.add('go'); lastTap = 0;
+    } else lastTap = now;
+  });
+  track.addEventListener('dblclick', (e) => e.preventDefault());
+  gramView.querySelector('.gram-more').addEventListener('click', () => text.classList.remove('short'));
+
+  const openPost = (id, from) => {
+    const data = posts.querySelector(`article[data-post="${id}"]`);
+    if (!data) return;
+    current = id; opener = from;
+    track.replaceChildren(...[...data.querySelectorAll(':scope > img')].map((img) => {
+      const c = img.cloneNode(); c.loading = 'eager'; c.draggable = false; return c;
+    }));
+    dots.replaceChildren(...(track.children.length > 1 ? [...track.children].map(() => document.createElement('i')) : []));
+    caption.innerHTML = '';
+    const body = data.querySelector('.gram-cap').cloneNode(true);
+    const first = body.querySelector('p');
+    const h = document.createElement('b'); h.className = 'h'; h.textContent = 'factoverfeed';
+    first.prepend(h);
+    caption.append(...body.childNodes);
+    tagify(caption);
+    text.classList.add('short');
+    gramView.querySelector('.gram-when').textContent = data.dataset.when || '';
+    like.setAttribute('aria-pressed', String(liked.has(id))); like.setAttribute('aria-label', liked.has(id) ? 'Unlike' : 'Like');
+    save.setAttribute('aria-pressed', String(saved.has(id))); save.setAttribute('aria-label', saved.has(id) ? 'Remove from saved' : 'Save');
+    gramView.setAttribute('aria-label', `Post: ${from?.querySelector('img')?.alt || 'Fact Over Feed'}`);
+    lock(true);
+    gramView.showModal();
+    track.scrollLeft = 0; gramView.querySelector('.gram-sheet').scrollTop = 0; text.scrollTop = 0;
+    sync();
+  };
+  const closePost = () => { if (gramView.open) gramView.close(); };
+  let jumpTo = null; // a citation tapped in a caption: scroll there once the post has closed (the browser moves focus back first)
+  gramView.addEventListener('close', () => {
+    lock(false);
+    if (jumpTo) { const t = jumpTo; jumpTo = null; t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); requestAnimationFrame(() => t.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' })); }
+    else opener?.focus();
+  });
+  gramView.querySelector('.gram-close').addEventListener('click', closePost);
+  gramView.addEventListener('click', (e) => { if (e.target === gramView) closePost(); }); // tap outside the post (desktop)
+  // A citation in a caption: close the post, then jump to the References list
+  caption.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault(); jumpTo = document.querySelector(a.getAttribute('href')); closePost();
+  });
+  document.querySelectorAll('.gram-grid [data-post]').forEach((tile) => tile.addEventListener('click', () => openPost(tile.dataset.post, tile)));
+
+  // Stories
+  const story = document.getElementById('gram-story');
+  const items = [...posts.querySelectorAll('[data-story-item]')];
+  const bars = story.querySelector('.story-bars');
+  const holder = story.querySelector('.story-img');
+  const link = story.querySelector('.story-link');
+  const STORY_MS = 6000;
+  let at = 0; let timer = 0; let started = 0; let left = STORY_MS; let storyOpener = null;
+  bars.replaceChildren(...items.map(() => { const i = document.createElement('i'); i.append(document.createElement('b')); return i; }));
+  bars.style.setProperty('--story-ms', `${STORY_MS}ms`);
+  const runTimer = (ms) => {
+    clearTimeout(timer);
+    if (still.matches) return; // reduced motion: no auto-advance, tap to move on
+    started = performance.now(); left = ms;
+    timer = setTimeout(() => show(at + 1), ms);
+  };
+  const show = (i) => {
+    if (i < 0) i = 0;
+    if (i >= items.length) { story.close(); return; }
+    at = i;
+    const img = items[i].querySelector('img').cloneNode(); img.loading = 'eager';
+    holder.replaceChildren(img);
+    link.href = items[i].dataset.link; link.querySelector('span').textContent = items[i].dataset.linkText;
+    [...bars.children].forEach((bar, k) => {
+      bar.classList.toggle('done', k < i);
+      bar.classList.remove('now');
+      if (k === i) { void bar.offsetWidth; bar.classList.add('now'); }
+    });
+    story.classList.remove('held');
+    runTimer(STORY_MS);
+  };
+  // Press and hold pauses, like the real app
+  const hold = () => { if (!timer) return; clearTimeout(timer); timer = 0; left -= performance.now() - started; story.classList.add('held'); };
+  const release = () => { if (story.classList.contains('held')) { story.classList.remove('held'); runTimer(Math.max(left, 200)); } };
+  story.querySelectorAll('.story-tap').forEach((tap) => {
+    let down = 0;
+    tap.addEventListener('pointerdown', () => { down = performance.now(); setTimeout(() => { if (down) hold(); }, 220); });
+    tap.addEventListener('pointerup', () => { const quick = performance.now() - down < 220; down = 0; if (!quick) { release(); return; } show(at + (tap.classList.contains('next') ? 1 : -1)); });
+    tap.addEventListener('pointerleave', () => { down = 0; release(); });
+    tap.addEventListener('click', (e) => { if (e.detail === 0) show(at + (tap.classList.contains('next') ? 1 : -1)); }); // keyboard "click"
+  });
+  story.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+  story.querySelector('.gram-close').addEventListener('click', () => story.close());
+  story.addEventListener('click', (e) => { if (e.target === story) story.close(); });
+  story.addEventListener('close', () => { clearTimeout(timer); timer = 0; lock(false); storyOpener?.focus(); });
+  document.querySelectorAll('[data-story]').forEach((b) => b.addEventListener('click', () => {
+    storyOpener = b; lock(true); story.showModal(); show(Number(b.dataset.story));
+  }));
+}

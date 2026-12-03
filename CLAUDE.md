@@ -3,7 +3,7 @@
 Mobile-first awareness site about GLP-1 posts on social media.
 
 ## Structure
-- All site files live in `/docs`. Pages: `index.html` (home), `facts.html`, `quiz.html`, `scroll-smarter.html`; shared `styles.css` and `script.js`. Header, menu, footer and floating quiz button are duplicated in each page, so change all four together.
+- All site files live in `/docs`. Pages: `index.html` (home), `facts.html`, `quiz.html`, `scroll-smarter.html`, `our-posts.html` (Instagram preview); shared `styles.css` and `script.js`. Header, menu, footer and floating quiz button are duplicated in each page, so change all five together.
 - Visual style is "dreamy sky": sky-blue heroes with clouds, twinkles and a peeling page corner, Plus Jakarta Sans for all text (no cursive or rounded "bubbly" fonts: the team wants it legible and not childish), lavender accents and the "grocery basket" look from the social posts: die-cut sticker groceries (white outline, drawn by `script.js` into `[data-grocery]`), white check pills, and zigzag-edged receipt cards (`.receipt`). The home page's four questions are a tappable basket plus receipt; the quiz and post-check results are receipts too. Keep the logo blues; lavender is only an accent. Clouds and twinkles are injected by `script.js` into `[data-clouds]` / `[data-twinkles]`.
 - Mascot "Factie" (code names use `fofo`): an original glossy periwinkle cat-ghost (inspired by, not copied from, a soft 3D character style the team liked). `script.js` draws it into every `<button class="fofo-btn" data-pose="wave|phone|magnifier|heart|star|sleep">`; optional `data-greet` shows a starting speech bubble, and tapping hops and shows a tip from `FOFO_TIPS` (advice only, no factual claims, so no citations needed).
 - Home hero: headline and buttons on the left, 3D logo card on the right (stacked on phones). The card (`#spinner`, texture `logo-3d.png`) that spins on drag, arrow keys, idle and scroll. The page structure follows the-proof.ca's landing page.
@@ -17,7 +17,7 @@ Mobile-first awareness site about GLP-1 posts on social media.
 - GitHub Pages serves from branch `main`, folder `/docs`.
 - Live site: https://mowoshy.github.io/factsoverfeed/
 - Pushing to `main` deploys; the site updates about a minute later.
-- GitHub Pages lets browsers cache files for 10 minutes. Every page loads `styles.css?v=…` and `script.js?v=…`: bump that version on all four pages whenever CSS or JS changes, or phones keep showing the old look.
+- GitHub Pages lets browsers cache files for 10 minutes. Every page loads `styles.css?v=…` and `script.js?v=…`: bump that version on all five pages whenever CSS or JS changes, or phones keep showing the old look.
 - Tooling: Git and GitHub CLI (`gh`) in PowerShell. The user works entirely in Claude Code / PowerShell, not VS Code.
 
 ## Social posts
@@ -25,7 +25,7 @@ Mobile-first awareness site about GLP-1 posts on social media.
 - `social/basket.html` is a single grocery-basket checklist post; `social/export-basket.ps1` saves it to `social/png/post-basket.png`.
 - `social/route.html` is a single "scroll smarter: the route" post (winding paper strip of 10 steps); `social/export-route.ps1` saves it to `social/png/post-route.png`.
 - `social/seamless.html` holds 3 seamless carousels (each one 4320×1350 panorama); `social/export-seamless.ps1` cuts them into 1080×1350 slides in `social/png/seamless/`.
-- `social/` is outside `/docs`, so it is not published on the website.
+- `social/` is outside `/docs`, so it is not published on the website. `docs/our-posts.html` shows the posts as an Instagram mock-up (profile grid, post viewer, story viewer) using compressed copies in `docs/posts/*.jpg` (75% size, JPEG quality 82). After re-exporting a post, refresh its JPG there too; captions on that page are copied from `captions.md` with linked citations.
 
 ## Remotes
 - `origin`: Mowoshy/factsoverfeed (this fork; push here).
