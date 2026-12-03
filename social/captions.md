@@ -115,3 +115,85 @@ Add a **link sticker** to https://mowoshy.github.io/factsoverfeed/facts.html
 Sources:
 - Wilding, J. P. H., Batterham, R. L., Davies, M., et al. (2022). Weight regain and cardiometabolic effects after withdrawal of semaglutide: The STEP 1 trial extension. Diabetes, Obesity and Metabolism, 24(8), 1553–1564.
 - Wharton, S., Lau, D. C. W., Vallis, M., et al. (2020). Obesity in adults: a clinical practice guideline. CMAJ, 192(31), E875–E891.
+
+---
+
+# Seamless carousels (3 × 4 slides, 4:5)
+
+Each is one panorama cut into 4 slides, so things cross the slide edges and the swipe feels continuous.
+Files are in `social/png/seamless/`: post `<name>-1.png` → `<name>-4.png` **in order, as one carousel**.
+`<name>-full.png` is a preview of the whole panorama (don't post it). Design file: `social/seamless.html`;
+re-export with `powershell -ExecutionPolicy Bypass -File social\export-seamless.ps1`.
+
+## Seamless 1: Meet the 3 posts on your feed
+Files: `meet-the-posts-1.png` → `meet-the-posts-4.png`
+
+**Caption**
+Meet the 3 posts on your feed ✦ swipe →
+
+🟣 The personal story: one person's experience. No risks, no sources.
+🩷 The ad: a code + "link in bio" means someone earns money if you buy (even when it says "not sponsored").
+🔵 The medical evidence: a qualified source, the risks, and links you can check.
+
+On your FYP they all look the same. Which one did you see today? Test yourself with the 2-minute quiz → link in bio
+
+Example posts written by Fact Over Feed, not real accounts.
+
+#FactOverFeed #SpotThePost #GLP1 #Ozempic #MediaLiteracy #HealthLiteracy
+
+**Alt text**
+1. Sky-blue graphic with clouds and sparkles: "Meet the 3 posts on your feed. Stories, promos and medical evidence all look the same when you scroll." Factie, a blue cat-ghost mascot, waves. A mock post starts on the right edge.
+2. A mock personal-story post ("best decision i ever made") with a purple "personal story" sticker, and a pink "ad / promo" sticker on a mock promo post. Labels: "The tell: one person's experience. No risks, no sources." and "The tell: a code + 'link in bio' = someone earns money if you buy."
+3. The promo post ("20% off, code GLOW20") continues from the left; a blue "medical evidence" sticker sits on a mock pharmacist post. Label: "The tell: a qualified source, the risks, and links you can check."
+4. The pharmacist post continues from the left. "So… which one is on your feed? Guess, then test yourself with our 2-minute quiz. It's private: only you see your answers. Take the quiz, link in bio." Factie holds a phone.
+
+## Seamless 2: Ask these 4 questions
+Files: `four-questions-1.png` → `four-questions-4.png`
+
+**Caption**
+Before you trust a GLP-1 post, ask these 4 ✦ save this for later
+
+01 Is the creator medically qualified?
+02 Are side effects mentioned? In one study, only 14% of #ozempic posts did (Propfe & Seifert, 2026).
+03 Is it a personal story or real evidence?
+04 Is it selling something?
+
+Passed all 4? It's still not medical advice. Bring it to a doctor, pharmacist or your campus clinic 💙
+Check a post you saw → link in bio
+
+#FactOverFeed #CheckBeforeYouTrust #GLP1 #Ozempic #HealthLiteracy
+
+Source: Propfe, L. E., & Seifert, R. (2026). Misrepresentation of semaglutide in social media. Naunyn-Schmiedeberg's Archives of Pharmacology, 399(1), 815–832.
+
+**Alt text**
+1. Pale blue graphic: "Before you trust a GLP-1 post, ask these 4 questions. Save this for the next time a transformation post stops your thumb." Factie holds a magnifying glass; a dotted path leads to the right.
+2. The dotted path connects two glass cards: "01 Is the creator medically qualified? A white coat or 'Dr.' in a username isn't proof." and "02 Are side effects mentioned? In one study, only 14% of #ozempic posts did (Propfe & Seifert, 2026)."
+3. The path continues to: "03 Story or real evidence? One person's results aren't medical advice. Look for sources you can check." and "04 Is it selling something? Codes, 'link in bio' and fast telehealth mean someone earns money."
+4. "Passed all 4? It's still not medical advice. Bring what you saw to a doctor, pharmacist or your campus clinic. Check a post, link in bio." Factie holds a gold star. Source: Propfe & Seifert (2026).
+
+## Seamless 3: What the before & after doesn't show you
+Files: `before-and-after-1.png` → `before-and-after-4.png`
+
+**Caption**
+What the before & after doesn't show you 👀 swipe →
+
+✦ Side effects: nausea, vomiting, diarrhea, constipation and headache are common (MedlinePlus, n.d.).
+✦ Who it's for: approved for weight management only in some adults, with a prescriber (Health Canada, n.d.).
+✦ Where it came from: fake GLP-1s are sold online. Real ones come from a pharmacy with an 8-digit DIN (Health Canada, 2026).
+✦ After stopping: in a trial follow-up, people regained about two-thirds of the weight they'd lost within a year (Wilding et al., 2022).
+
+Your feed isn't your doctor. No judgement about anyone's choices, just the full picture 💙 More facts → link in bio
+
+#FactOverFeed #GLP1 #Ozempic #Semaglutide #HealthLiteracy #AskYourPharmacist
+
+Sources:
+- Health Canada. (n.d.). Regulatory Decision Summary for Wegovy. https://dhpp.hpfb-dgpsa.ca/review-documents/resource/RDS00896
+- Health Canada. (2026, January 21). Thinking about buying GLP-1 drugs like Ozempic or Mounjaro? Beware of fake or unauthorized products.
+- MedlinePlus. (n.d.). Semaglutide injection. https://medlineplus.gov/druginfo/meds/a618008.html
+- Wilding, J. P. H., Batterham, R. L., Davies, M., et al. (2022). Diabetes, Obesity and Metabolism, 24(8), 1553–1564.
+
+**Alt text**
+1. Sky-blue graphic: "What the before & after doesn't show you. Swipe to see what the transformation post leaves out." Factie waves.
+2. Two glass callouts with dotted arrows pointing right toward a phone: "Side effects: nausea, vomiting, diarrhea, constipation and headache are common (MedlinePlus, n.d.)." and "Who it's for: approved for weight management only in some adults, with a prescriber (Health Canada, n.d.)." The left half of a phone showing a transformation post begins on the right.
+3. The right half of the phone, with two more callouts: "Where it came from: fake GLP-1s are sold online. Real ones come from a pharmacy with an 8-digit DIN (Health Canada, 2026)." and "After stopping: in a trial follow-up, people regained about two-thirds of the weight they'd lost within a year (Wilding et al., 2022)."
+4. "Your feed isn't your doctor. No judgement about anyone's choices. Just the full picture. More facts, link in bio." A list of sources, and Factie hugging a heart.
