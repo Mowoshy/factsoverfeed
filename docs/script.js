@@ -439,7 +439,12 @@ if (spinner) {
     card.style.setProperty('--sheen', `${(a / 360) * 200 - 50}%`);
     spinner.style.setProperty('--shadow', (0.55 + 0.45 * Math.abs(Math.cos(a * Math.PI / 180))).toFixed(3));
   };
+  // Only spin while the card is on screen; the loop stops completely once it scrolls away
+  let onScreen = true, looping = false;
+  const start = () => { if (!looping && onScreen) { looping = true; requestAnimationFrame(loop); } };
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; start(); }).observe(spinner);
   const loop = (t) => {
+    if (!onScreen && !dragging) { looping = false; return; }
     if (!dragging) {
       ry += vy; rx += vx;
       vy *= 0.95; vx *= 0.9;
@@ -473,8 +478,15 @@ if (spinner) {
     if (still.matches) return;
     vy += (scrollY - lastScroll) * 0.04; lastScroll = scrollY; idleAt = performance.now();
   }, { passive: true });
-  requestAnimationFrame(loop);
+  start();
 }
+
+// Pause the looping decorations (clouds, twinkles, Factie, stickers) in sections that are off screen,
+// so the phone only animates what you can actually see
+const pauser = new IntersectionObserver((entries) => {
+  entries.forEach((e) => e.target.classList.toggle('paused', !e.isIntersecting));
+}, { rootMargin: '120px 0px' });
+document.querySelectorAll('section, footer, .fofo-btn').forEach((el) => pauser.observe(el));
 
 // Example social posts: like (button or double-tap), save, comments, and an inline "what is this?" guess
 const LABELS = { story: 'a personal story', ad: 'a promotion', evidence: 'medical evidence' };
