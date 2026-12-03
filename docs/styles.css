@@ -170,15 +170,19 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 [data-clouds] .wrap, [data-clouds] .wrap * { pointer-events: none; }
 [data-clouds] .wrap :is(a, button, input, label, select, textarea, [tabindex], .spin-stage, .spin-stage *, .ig-post, .ig-post *, .feed, .track, .track *, .carousel, .dots, .result, .result *, .basket, .basket *, .receipt, .receipt *) { pointer-events: auto; }
 
+/* Twinkle = a <span> that animates (own GPU layer, so moving/fading it costs no repaint)
+   holding a still SVG with the glow (drawn once) */
 .twinkle {
-  position: absolute; z-index: 1; pointer-events: none; overflow: visible; animation: twinkle 3.6s ease-in-out infinite;
-  filter: drop-shadow(0 0 4px rgba(255,255,255,.95)) drop-shadow(0 0 12px rgba(255,255,255,.7));
+  position: absolute; z-index: 1; display: block; pointer-events: none; animation: twinkle 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
 }
+.twinkle-art { display: block; width: 100%; height: 100%; overflow: visible;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.95)) drop-shadow(0 0 12px rgba(255,255,255,.7)); }
 .twinkle path { fill: #fff; }
 .twinkle .glint { opacity: .75; } /* second, rotated sparkle that turns it into an eight-point starburst */
-.twinkle.lav { filter: drop-shadow(0 0 4px rgba(200,181,243,.95)) drop-shadow(0 0 12px rgba(200,181,243,.7)); }
+.twinkle.lav .twinkle-art { filter: drop-shadow(0 0 4px rgba(200,181,243,.95)) drop-shadow(0 0 12px rgba(200,181,243,.7)); }
 .twinkle.lav path { fill: #e4d8ff; }
-.twinkle.blue { filter: drop-shadow(0 0 4px rgba(43,155,255,.8)) drop-shadow(0 0 12px rgba(43,155,255,.5)); }
+.twinkle.blue .twinkle-art { filter: drop-shadow(0 0 4px rgba(43,155,255,.8)) drop-shadow(0 0 12px rgba(43,155,255,.5)); }
 .twinkle.blue path { fill: #bfe2ff; }
 @keyframes twinkle {
   0%, 100% { opacity: 1; scale: 1; rotate: 0deg; }
@@ -212,7 +216,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .spin-card .face { backface-visibility: hidden; overflow: hidden; }
 .spin-card .front { transform: translateZ(9px); }
 .spin-card .front img { display: block; width: 100%; height: 100%; }
-.spin-card .sheen { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.55) 45%, transparent 60%); background-size: 260% 100%; background-position: var(--sheen, 50%) 0; mix-blend-mode: screen; }
+.spin-card .sheen { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.42) 45%, transparent 60%); background-size: 260% 100%; background-position: var(--sheen, 50%) 0; } /* plain overlay: a blend mode inside the spinning 3D card re-composites it every frame */
 .spin-card .back {
   transform: rotateY(180deg) translateZ(9px); display: grid; place-items: center; align-content: center; gap: 14px;
   background: radial-gradient(120% 80% at 30% 20%, #8fd0ff, var(--blue) 55%, var(--blue-700)); border: 4px solid #fff;
@@ -526,7 +530,11 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
 .fofo-say { background: rgba(255,255,255,.72); }
 .fofo-say::after { background: rgba(255,255,255,.72); }
 .menu { background: rgba(238,246,255,.7); }
-.topbar { background: rgba(238,246,255,.55); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-bottom: 1px solid rgba(255,255,255,.7); box-shadow: 0 6px 24px rgba(31,80,160,.08); }
+/* Phones: a nearly solid bar (blurring whatever scrolls underneath costs every scroll frame); frosted on desktop */
+.topbar { background: rgba(238,246,255,.94); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid rgba(255,255,255,.7); box-shadow: 0 6px 24px rgba(31,80,160,.08); }
+@media (hover: hover) and (min-width: 760px) {
+  .topbar { background: rgba(238,246,255,.55); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+}
 .btn.ghost, .btn.white { color: var(--blue-800); }
 /* Real backdrop blur only on bigger screens with a mouse; phones get a slightly more solid milky fill,
    because blurring behind every card while scrolling is the most expensive thing a phone can draw */

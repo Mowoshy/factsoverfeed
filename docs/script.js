@@ -36,7 +36,8 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
     });
     buttons.forEach((b, i) => b.classList.toggle('on', i === best));
   };
-  track.addEventListener('scroll', update, { passive: true });
+  let queued = false; // at most one check per frame while swiping
+  track.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } }, { passive: true });
   update();
 });
 
@@ -414,14 +415,21 @@ document.querySelectorAll('[data-twinkles]').forEach((host, h) => {
     const [x, y, s] = TWINKLE_SPOTS[(i + h * 5) % TWINKLE_SPOTS.length];
     const tone = (i + h) % 4 === 1 ? ' lav' : (i + h) % 7 === 3 ? ' blue' : '';
     const size = Math.round(Math.max(18, s * 1.9)); // bigger sparkles
-    const star = deco('twinkle' + tone, '0 0 100 100', SPARK, `left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${-(i * 0.7) % 3.6}s;animation-duration:${3 + (i % 4) * 0.6}s`);
+    // The glowing SVG sits still inside a plain <span>; only the span animates. The GPU can then move and fade
+    // the already-drawn glow, instead of the browser repainting two glow filters for every star on every frame.
+    const art = deco('twinkle-art', '0 0 100 100', SPARK, '');
     if (i % 3 === 0) { // every third one gets a smaller diagonal glint: an eight-point starburst
       const glint = document.createElementNS(SVGNS, 'path');
       glint.setAttribute('d', SPARK);
       glint.setAttribute('class', 'glint');
       glint.setAttribute('transform', 'rotate(45 50 50) scale(.6) translate(33 33)');
-      star.append(glint);
+      art.append(glint);
     }
+    const star = document.createElement('span');
+    star.className = 'twinkle' + tone;
+    star.setAttribute('aria-hidden', 'true');
+    star.style.cssText = `left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${-(i * 0.7) % 3.6}s;animation-duration:${3 + (i % 4) * 0.6}s`;
+    star.append(art);
     host.prepend(star);
   }
 });
