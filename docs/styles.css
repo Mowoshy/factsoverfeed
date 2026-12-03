@@ -51,7 +51,7 @@ button { font: inherit; cursor: pointer; }
 .skip:focus { left: 8px; }
 
 /* ---------- Tiny caps + script ---------- */
-.micro { font-size: 10.5px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+.micro { font-size: 11.5px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
 .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--blue-700); }
 .eyebrow::before { content: "✦ "; color: var(--lav-700); }
 .section-title { margin-top: 10px; font: 900 clamp(30px, 8.4vw, 54px)/1.05 var(--sans); letter-spacing: -.015em; }
@@ -75,7 +75,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
   position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 14px; height: 62px; padding: 0 max(var(--gutter), (100% - var(--wrap)) / 2 + var(--gutter));
   background: rgba(238,246,255,.82); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(24,114,208,.12);
 }
-.logo { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 900; font-size: 18px; letter-spacing: -.01em; }
+.logo { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 900; font-size: 18px; letter-spacing: -.01em; min-height: 44px; }
 .logo img { width: 28px; height: 28px; }
 .nav { display: none; margin-left: auto; gap: 24px; }
 .nav a { color: var(--ink); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; }
@@ -374,7 +374,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .fact { position: relative; padding: 24px; border-radius: var(--radius); background: var(--paper); box-shadow: 0 16px 34px rgba(24,114,208,.1); }
 .fact b { display: block; font: 900 46px/1 var(--sans); letter-spacing: -.03em; color: var(--blue-700); }
 .fact p { margin-top: 8px; font-size: 14px; }
-.fact .src { display: block; margin-top: 12px; padding-top: 10px; border-top: 1.5px dotted var(--blue-200); font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.fact .src { display: block; margin-top: 12px; padding-top: 10px; border-top: 1.5px dotted var(--blue-200); font-size: 11.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
 /* About */
 .about-grid { display: grid; gap: 28px; align-items: center; }
@@ -419,7 +419,7 @@ sup a { font-size: 11px; font-weight: 900; text-decoration: none; }
 .type.evidence::before, .type.se-common::before { background: var(--blue); }
 .type h3 { font-size: 22px; font-weight: 900; }
 .type dl { margin: 10px 0 0; }
-.type dt { margin-top: 10px; font-size: 10.5px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.type dt { margin-top: 10px; font-size: 11.5px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .type dd { margin: 2px 0 0; }
 .se-list { margin: 10px 0 0; padding-left: 20px; }
 .se-list li { margin-top: 6px; }
@@ -479,6 +479,7 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
 .refs ol { margin: 14px 0 0; padding-left: 22px; }
 .refs li { margin-top: 8px; scroll-margin-top: 90px; }
 .refs li:target { background: var(--lav-100); }
+.refs a { display: inline-block; padding: 8px 4px; margin: -8px -4px; } /* bigger tap area for the small reference links on phones */
 .footer { position: relative; overflow: hidden; padding: 34px 0 44px; background: linear-gradient(180deg, var(--sky), var(--sky-deep)); color: var(--ink); font-size: 13px; }
 .footer p { margin-top: 6px; }
 .footer .micro { margin-top: 14px; color: #fff; }
@@ -580,7 +581,7 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
    Same language as the "got everything in your basket?" post. */
 :root { --sticker: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 12px 14px rgba(20,60,130,.25)); }
 [data-grocery] svg { display: block; width: 100%; height: auto; overflow: visible; filter: var(--sticker); }
-.tag-pill { display: inline-block; margin-top: 16px; padding: 8px 16px; border-radius: 99px; background: #fff; color: var(--blue-700); font-size: 10.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; box-shadow: 0 8px 18px rgba(24,114,208,.14); }
+.tag-pill { display: inline-block; margin-top: 16px; padding: 8px 16px; border-radius: 99px; background: #fff; color: var(--blue-700); font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; box-shadow: 0 8px 18px rgba(24,114,208,.14); }
 .tag-pill + .section-title { margin-top: 12px; }
 
 /* Check pill: white sticker pill with a round tick */
@@ -592,10 +593,10 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
 .receipt { position: relative; padding: 24px 22px 22px; border-radius: 4px 4px 0 0; background: #fff; color: var(--ink); text-align: left; overflow: visible; filter: drop-shadow(0 18px 26px rgba(20,60,130,.18)); }
 .receipt::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: conic-gradient(from 135deg at 50% 0, #fff 90deg, #0000 0) 0 0 / 22px 12px repeat-x; }
 .receipt .shop { font-size: 20px; font-weight: 800; letter-spacing: -.02em; text-align: center; }
-.receipt .meta { margin: 2px 0 0; font-size: 10.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; text-align: center; color: var(--muted); }
+.receipt .meta { margin: 2px 0 0; font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; text-align: center; color: var(--muted); }
 .receipt .shop + .meta { padding-bottom: 14px; border-bottom: 2px dashed var(--blue-200); }
 .receipt .bars { height: 40px; margin-top: 16px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 9px, var(--ink) 9px 12px, transparent 12px 14px); opacity: .85; }
-.receipt .thanks { margin-top: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--muted); }
+.receipt .thanks { margin-top: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--muted); }
 .receipt .total { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 2px dashed var(--blue-200); font-size: 20px; font-weight: 800; }
 .receipt .total span:last-child { color: var(--blue-700); }
 
@@ -704,7 +705,7 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
 /* ---------- Our posts: Instagram preview (our-posts.html) ---------- */
 .gram-layout { display: grid; gap: 34px; justify-items: center; }
 .gram-intro { max-width: 520px; }
-.gram-phone { width: 100%; max-width: 420px; }
+.gram-phone { width: 100%; max-width: 420px; min-width: 0; }
 .gram {
   --g-ink: #121826; --g-line: #e3e8f0; --g-soft: #eef2f7;
   overflow: hidden; border-radius: 28px; background: #fff; color: var(--g-ink); font-size: 14px; line-height: 1.4;
@@ -875,7 +876,7 @@ html.gram-lock-scroll { overflow: hidden; }
 .trust-stamps { display: grid; grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
 /* Phones: one big stamp per row, zigzagging like a winding path, so the text always has room */
 .trust-stamps li:nth-child(odd) { justify-self: start; } .trust-stamps li:nth-child(even) { justify-self: end; }
-.trust-stamps li { width: min(74%, 280px); }
+.trust-stamps li { width: min(84%, 280px); }
 .trust-stamps li + li { margin-top: -6%; }
 @media (min-width: 600px) {
   .trust-stamps { grid-template-columns: 1fr 1fr; gap: 4px 10px; }
@@ -913,3 +914,13 @@ html.gram-lock-scroll { overflow: hidden; }
 .home-hero .btn.ghost { background: linear-gradient(145deg, #cdeaff, #8fd0ff); color: #0f4a96; box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 10px 22px rgba(24,114,208,.22); }
 /* Inside the inset panels, take the panel's own margin off the padding so content lines up with every other section */
 .band.dark > .wrap, .band.lav > .wrap { max-width: calc(var(--wrap) - 2 * var(--inset)); padding-inline: calc(var(--gutter) - var(--inset)); }
+
+/* Small phones (under 360px): keep the Instagram mock-up inside the screen */
+@media (max-width: 359px) {
+  .gram-head { gap: 12px; padding-inline: 12px; }
+  .gram-avatar { width: 70px; height: 70px; }
+  .gram-stats p { font-size: 12px; }
+  .gram-stats b { font-size: 15px; }
+  .gram-highlights { gap: 12px; padding-inline: 12px; }
+  .gram-highlights span { width: 56px; height: 56px; }
+}
