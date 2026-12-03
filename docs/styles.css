@@ -847,3 +847,21 @@ html.gram-lock-scroll { overflow: hidden; }
   .gram-pop.go { animation: none; }
   .story-bars i.now b { animation: none; scale: 1 1; }
 }
+
+/* ---------- Home: why trust us (right under the hero) ---------- */
+.trust-line { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin-top: 18px; padding: 8px 16px; border-radius: 99px; background: rgba(255,255,255,.55); color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.8); }
+.trust-line b { color: var(--blue-800); }
+@media (hover: hover) { .trust-line:hover b { text-decoration: underline; } }
+.trust-grid { display: grid; gap: 40px; align-items: center; }
+.trust .section-title em { display: inline-block; }
+.trust-receipt { width: min(100%, 440px); justify-self: center; rotate: -1.5deg; }
+.trust-receipt .total span:last-child { font-size: 17px; }
+.trust-receipt .receipt-note { min-height: 0; margin-top: 10px; }
+.try-cite { margin-top: 16px !important; padding: 14px 16px; border-radius: 16px; background: var(--blue-100); border: 2px dashed var(--blue-200); font-weight: 700; }
+.try-cite .cite a { font-weight: 800; }
+.try-arrow { display: inline-block; margin-left: 4px; color: var(--lav-700); font-weight: 800; white-space: nowrap; animation: try-nudge 1.8s ease-in-out infinite; }
+@keyframes try-nudge { 0%, 100% { translate: 0 0; } 50% { translate: -5px 0; } }
+@media (min-width: 760px) {
+  .trust-line { justify-content: flex-start; }
+  .trust-grid { grid-template-columns: 1.05fr .95fr; gap: 56px; }
+}
