@@ -135,7 +135,7 @@ Meet the 3 posts on your feed ✦ swipe →
 🩷 The ad: a code + "link in bio" means someone earns money if you buy (even when it says "not sponsored").
 🔵 The medical evidence: a qualified source, the risks, and links you can check.
 
-On your FYP they all look the same. Which one did you see today? Test yourself with the 2-minute quiz → link in bio
+On your FYP they all look the same. Which one can you trust? Test yourself with the 2-minute quiz → link in bio
 
 Example posts written by Fact Over Feed, not real accounts.
 
@@ -145,7 +145,7 @@ Example posts written by Fact Over Feed, not real accounts.
 1. Sky-blue graphic with clouds and sparkles: "Meet the 3 posts on your feed. Stories, promos and medical evidence all look the same when you scroll." Factie, a blue cat-ghost mascot, waves. A mock post starts on the right edge.
 2. A mock personal-story post ("best decision i ever made") with a purple "personal story" sticker, and a pink "ad / promo" sticker on a mock promo post. Labels: "The tell: one person's experience. No risks, no sources." and "The tell: a code + 'link in bio' = someone earns money if you buy."
 3. The promo post ("20% off, code GLOW20") continues from the left; a blue "medical evidence" sticker sits on a mock pharmacist post. Label: "The tell: a qualified source, the risks, and links you can check."
-4. The pharmacist post continues from the left. "So… which one is on your feed? Guess, then test yourself with our 2-minute quiz. It's private: only you see your answers. Take the quiz, link in bio." Factie holds a phone.
+4. The pharmacist post continues from the left. "So… which one can you trust? Practise spotting the difference with our 2-minute quiz. It's private: only you see your answers. Take the quiz, link in bio." Factie holds a phone.
 
 ## Seamless 2: Ask these 4 questions
 Files: `four-questions-1.png` → `four-questions-4.png`
