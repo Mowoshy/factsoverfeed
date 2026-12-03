@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>factoverfeed handle pill: print export</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+  /* The "@factoverfeed" handle pill from the posts, alone on a transparent page.
+     ?style=print  solid white, no shadow (for printing)
+     ?style=shadow the posts' look: soft blue shadow (for digital use)
+     export-pill.ps1 screenshots both. */
+  html, body { margin: 0; background: transparent; }
+  body { display: grid; place-items: center; width: 100vw; height: 100vh; font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #1b2a45; }
+  .handle { display: flex; align-items: center; gap: 14px; padding: 12px 24px 12px 14px; border-radius: 99px; background: #fff; font-weight: 800; font-size: 28px; line-height: 1.2; white-space: nowrap; }
+  .handle img { width: 44px; height: 44px; }
+  .shadow .handle { box-shadow: 0 10px 24px rgba(20,88,176,.15); }
+</style>
+</head>
+<body>
+<span class="handle"><img src="../docs/badge.png" alt="">factoverfeed</span>
+<script>
+  if (new URLSearchParams(location.search).get('style') === 'shadow') document.body.classList.add('shadow');
+</script>
+</body>
+</html>
