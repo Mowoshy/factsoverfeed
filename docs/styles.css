@@ -867,18 +867,6 @@ html.gram-lock-scroll { overflow: hidden; }
 /* Why trust us: the site's own four-question check, as ticked cards with a "passed" stamp */
 .trust-check { position: relative; width: 100%; max-width: 560px; justify-self: center; }
 .trust-cap { margin-bottom: 14px; padding-right: 104px; min-height: 52px; display: flex; align-items: flex-end; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--lav-700); }
-.trust-cards { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: q; }
-.trust-cards li {
-  position: relative; padding: 18px 18px 18px 64px; border-radius: 22px; background: #fff;
-  box-shadow: 0 12px 26px rgba(24,90,170,.1), inset 0 0 0 1.5px var(--blue-100);
-}
-.trust-cards .tick {
-  position: absolute; left: 16px; top: 16px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
-  background: linear-gradient(145deg, #5db4ff, var(--blue-700)); color: #fff; font-style: normal; font-weight: 800; font-size: 17px;
-  box-shadow: 0 6px 12px rgba(24,114,208,.3);
-}
-.trust-cards h3 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
-.trust-cards p { margin-top: 4px; font-size: 14px; color: var(--muted); }
 .trust-stamp {
   position: absolute; right: -6px; top: -30px; z-index: 2; display: grid; place-items: center; align-content: center;
   width: 96px; height: 96px; border-radius: 50%; rotate: 12deg;
@@ -890,8 +878,23 @@ html.gram-lock-scroll { overflow: hidden; }
 .trust-check.seen .trust-stamp { animation: stamp .55s .5s var(--soft) backwards; }
 @keyframes stamp { 0% { opacity: 0; scale: 1.8; } 60% { opacity: 1; scale: .92; } 100% { scale: 1; } }
 @media (min-width: 760px) {
-  .trust-cards { grid-template-columns: 1fr 1fr; }
-  .trust-cards li { padding: 64px 20px 20px; }
-  .trust-cards li:nth-child(odd) { rotate: -1deg; } .trust-cards li:nth-child(even) { rotate: 1deg; translate: 0 14px; }
   .trust-stamp { right: -18px; top: -42px; width: 110px; height: 110px; }
 }
+/* The four answers as die-cut stamps in our shapes: logo seal, star, heart, cloud */
+.trust-stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin: 0; padding: 0; list-style: none; }
+.trust-stamps li { position: relative; container-type: inline-size; aspect-ratio: 1; }
+.st-shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 14px rgba(24,90,170,.18)); }
+.st-text { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 66%; text-align: center; }
+.st-text i { display: inline-grid; place-items: center; width: 11cqw; height: 11cqw; min-width: 20px; min-height: 20px; border-radius: 50%; background: var(--st, var(--blue-700)); color: #fff; font-style: normal; font-weight: 800; font-size: clamp(11px, 6cqw, 15px); }
+.st-text h3 { margin-top: 2cqw; font-size: clamp(12px, 8.4cqw, 20px); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: var(--st, var(--blue-700)); }
+.st-text p { margin-top: 2cqw; font-size: clamp(10px, 6cqw, 14.5px); font-weight: 700; line-height: 1.25; color: var(--ink); }
+.st-seal { --st: var(--blue-700); rotate: -4deg; }
+.st-star { --st: var(--lav-700); rotate: 5deg; }
+.st-star .st-text { top: 59%; width: 44%; }
+.st-star .st-text h3 { font-size: clamp(11px, 7.4cqw, 18px); }
+.st-star .st-text p { font-size: clamp(9.5px, 5.4cqw, 13px); }
+.st-heart { --st: #c2407e; rotate: 3deg; }
+.st-heart .st-text { top: 43%; width: 64%; }
+.st-cloud { --st: var(--blue-800); rotate: -3deg; }
+.st-cloud .st-text { top: 61%; width: 70%; }
+@media (hover: hover) { .trust-stamps li { transition: scale .4s var(--soft); } .trust-stamps li:hover { scale: 1.04; } }
