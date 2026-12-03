@@ -534,7 +534,7 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
 .ig-guess { border-width: 1px 0 0; border-radius: 0; box-shadow: none; background: rgba(241,235,255,.55); }
 .fofo-say { background: rgba(255,255,255,.72); }
 .fofo-say::after { background: rgba(255,255,255,.72); }
-.menu { background: rgba(238,246,255,.7); }
+.menu { background: rgba(238,246,255,.98); } /* phones only (no blur there), so nearly solid: the page title must not show through the links */
 /* Phones: a nearly solid bar (blurring whatever scrolls underneath costs every scroll frame); frosted on desktop */
 .topbar { background: rgba(238,246,255,.94); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid rgba(255,255,255,.7); box-shadow: 0 6px 24px rgba(31,80,160,.08); }
 @media (hover: hover) and (min-width: 760px) {
@@ -933,3 +933,8 @@ html.gram-lock-scroll { overflow: hidden; }
 .gram.show-reels .gram-grid li:not(.reel) { display: none; }
 .gram.show-reels .gram-grid button { aspect-ratio: 9 / 16; }
 .gram-track video { flex: 0 0 100%; width: 100%; aspect-ratio: 9 / 16; max-height: 78svh; object-fit: contain; background: #000; scroll-snap-align: start; }
+
+/* Bigger tap areas on phones without changing the look */
+.dots button { position: relative; }
+.dots button::after { content: ""; position: absolute; inset: -4px; } /* 40x40 touch target around each 32px dot */
+.stat a, .gram-bio a { display: inline-block; padding: 12px 0; margin: -12px 0; }
