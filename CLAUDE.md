@@ -12,7 +12,7 @@ Mobile-first awareness site about GLP-1 posts on social media.
 - Every factual claim needs an APA in-text citation before the full stop: `<span class="cite">(<a href="#ref-N">Author, Year</a>)</span>`, linking to that page's References list. Same author and year twice on a page → 2026a/2026b (or n.d.-a/n.d.-b), and the reference entry shows the same date. Only cite sources whose link has been checked.
 - Plain HTML/CSS/JS. No build step, no package manager, no frameworks.
 - Design mobile-first: base styles target phones, add wider layouts with `min-width` media queries.
-- Side margins: everything lines up on `--gutter` (20px on phones, 32px from 760px; content max 1100px). The top bar, `.wrap`, inset blue/lavender panels (`--inset`) and `.wrap.narrow` reading columns (same left edge, 680px line length) all use it, so don't add other side paddings.
+- Side margins: everything lines up on `--gutter` (20px on phones, 32px from 760px; content max 1100px). `.wrap`, inset blue/lavender panels (`--inset`) and `.wrap.narrow` reading columns (same left edge, 680px line length) all use it, so don't add other side paddings. The top bar is the exception: it spans the full screen width (just `--gutter` from each edge).
 
 ## Deploying
 - GitHub Pages serves from branch `main`, folder `/docs`.
