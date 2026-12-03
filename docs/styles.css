@@ -536,6 +536,24 @@ a.resource:hover { box-shadow: 0 0 0 2px var(--blue-700), 0 10px 24px rgba(24,11
   .fact, .slide, .type, .stat, .resource, .check-q, .post-card, .scale div, .menu,
   .btn.ghost, .btn.white, .fofo-say, .ig-guess, .dots button:not(.on) { -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
 }
+/* Clear glass: the swipe cards on the blue bands (facts "what viral posts often leave out", scroll-smarter habits).
+   See-through fill, bright rim, inner highlight and a diagonal sheen, so the sky shows through */
+.band.dark .slide {
+  position: relative; overflow: hidden;
+  background: linear-gradient(140deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.1) 55%, rgba(255,255,255,.18) 100%);
+  border: 1.5px solid rgba(255,255,255,.75);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.3), 0 8px 18px rgba(20,88,176,.1);
+}
+.band.dark .slide::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(120deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 72%, rgba(255,255,255,.22) 100%);
+}
+.band.dark .slide > * { position: relative; }
+.band.dark .track { padding-bottom: 26px; margin-bottom: -12px; } /* room for the soft shadow, so the scroller does not cut it off */
+.band.dark .slide .cite a { color: var(--ink); opacity: .75; }
+@media (hover: hover) and (min-width: 760px) {
+  .band.dark .slide { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+}
 /* Sections that are off screen stop their looping decorations (script.js toggles .paused) */
 .paused, .paused * { animation-play-state: paused !important; }
 /* Glass sheen: a soft diagonal light streak across bigger panels */
