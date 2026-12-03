@@ -218,3 +218,29 @@ Full checklist → link in bio
 
 **Alt text**
 Sky-blue graphic with clouds and sparkles: "Before you 'check out' a GLP-1 post: got everything in your basket?" A blue shopping basket holds sticker-style groceries: a milk carton labelled "FACTS", a cereal box labelled "No #ad", a banana and a tomato, plus Factie holding a phone with a checkmark. Check labels read "qualified creator", "not selling anything", "side effects mentioned" and "real sources linked". A receipt from "fact over feed market, GLP-1 aisle" ticks off the same four items, with "total: informed". Bottom: "Missing an item? Put the post back. Checklist, link in bio."
+
+## Single: Scroll smarter, the route
+File: `post-route.png` (design: `route.html`, export: `export-route.ps1`)
+
+**Caption**
+Your route for the next GLP-1 post that stops your thumb 🗺️✦
+
+1. Pause before you save
+2. Who's posting? Story, brand or pro
+3. Check their creds outside the app
+4. Spot the #ad: codes, "link in bio"
+5. Read the fine print
+6. What's missing? Risks, who it's for
+7. Find the source
+8. Ask a real person: a doctor or pharmacist
+9. Tune your feed
+10. Share the facts with #FactOverFeed
+
+Save this for your next scroll 💙 More tips → link in bio
+
+#FactOverFeed #CheckBeforeYouTrust #GLP1 #Ozempic #HealthLiteracy #ScrollSmarter
+
+(Advice only, no factual claims, so no sources needed.)
+
+**Alt text**
+Sky-blue graphic with clouds and sparkles: "Before you trust a GLP-1 post: scroll smarter, the route." A white paper strip winds down the image in an S shape with numbered stops: 1 Pause, before you save. 2 Who's posting? Story, brand or pro. 3 Check the creds, outside the app. 4 Spot the #ad, codes and "link in bio". 5, on a pink star: Read the fine print. 6, on a lavender heart: What's missing? Risks, who it's for. 7, on a cloud: Find the source. 8, on a blue circle: Ask a real person, doctor or pharmacist. 9 Tune your feed, "not interested". 10 Share the facts, #FactOverFeed. The route ends at a blue starburst: "Checked! Fact over feed." Factie holds a phone in the corner. Footer: "Fact over feed, check before you trust."

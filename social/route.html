@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fact Over Feed: scroll smarter route post</title>
+<!-- 1080x1350 Instagram post: a winding receipt-paper route of steps for checking a GLP-1 post. Export with export-route.ps1. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --sky: #86c8fb; --sky-deep: #5fb3f6; --ink: #1b2a45; --muted: #5d6b85; --blue-800: #1458b0; --blue-700: #1872d0; --blue: #2b9bff; --blue-200: #cfe6ff; --lav: #c8b5f3; --lav-700: #6d4fc2; --pink: #ffc9de; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); background: #dbe9f7; }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; isolation: isolate;
+    background: radial-gradient(120% 75% at 50% 0%, #b4ddff 0%, var(--sky) 46%, var(--sky-deep) 100%); }
+  .post::after { content: ""; position: absolute; inset: 0; z-index: 40; pointer-events: none; opacity: .13;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='2.6' intercept='-0.8'/><feFuncG type='linear' slope='2.6' intercept='-0.8'/><feFuncB type='linear' slope='2.6' intercept='-0.8'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"); }
+  .curl { position: absolute; left: 0; top: 0; z-index: 2; width: 190px; height: 190px; }
+  .curl::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #fff 0%, #f6faff 47%, transparent 47.5%); }
+  .curl::after { content: ""; position: absolute; inset: 0; clip-path: polygon(100% 0, 0 100%, 62% 62%); background: linear-gradient(315deg, #d6ebff 0%, #fff 55%, #eef6ff 100%); filter: drop-shadow(8px 8px 14px rgba(20,80,160,.25)); }
+  .abs { position: absolute; }
+  .cloud { position: absolute; z-index: 1; fill: #fff; filter: drop-shadow(0 12px 18px rgba(20,88,176,.14)); }
+  .cloud.heart { fill: var(--pink); z-index: 3; }
+  .twinkle { position: absolute; z-index: 30; filter: drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 18px rgba(255,255,255,.7)); }
+  .twinkle path { fill: #fff; } .twinkle.lav path { fill: #e4d8ff; } .twinkle .glint { opacity: .75; }
+  .kicker { display: inline-block; padding: 10px 24px; border: 2.5px solid #fff; border-radius: 99px; color: #fff; font-weight: 800; font-size: 21px; letter-spacing: .18em; text-transform: uppercase; }
+  h1 { font-weight: 800; font-size: 132px; line-height: 1; letter-spacing: -.055em; color: #fff; text-align: center;
+    text-shadow: 0 6px 0 var(--blue-800), 0 18px 28px rgba(14,60,140,.3); }
+  .stamp { display: inline-block; padding: 10px 24px 9px; border: 4px solid #fff; border-radius: 12px; background: var(--lav-700); color: #fff; font-weight: 800; font-size: 30px; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 12px 24px rgba(40,30,110,.3); }
+  /* Receipt-paper route */
+  .route { position: absolute; inset: 0; z-index: 4; overflow: visible; }
+  /* Steps on the paper */
+  .tile { position: absolute; z-index: 6; width: 190px; height: 170px; display: grid; align-content: center; justify-items: center; text-align: center; padding: 0 10px; }
+  .num { font-weight: 800; font-size: 74px; line-height: .9; letter-spacing: -.04em; color: #c4def7; text-shadow: 0 -2px 0 rgba(20,88,176,.45), 0 2px 0 #fff; }
+  .tile .t, .shape .t { margin-top: 8px; font-size: 19px; font-weight: 800; line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; color: var(--blue-800); }
+  .tile .h, .shape .h { margin-top: 5px; font-size: 15.5px; font-weight: 600; line-height: 1.2; color: var(--muted); }
+  .sep { position: absolute; z-index: 5; width: 0; height: 150px; border-left: 3px dashed #c9dcf0; }
+  /* Shaped stamps: die-cut stickers */
+  .shape { position: absolute; z-index: 7; }
+  .shape svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 16px 20px rgba(20,60,130,.3)); }
+  .shape .in { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; padding: 0 30px; }
+  .shape .num { font-size: 60px; color: #fff; text-shadow: 0 3px 0 rgba(20,60,130,.25); }
+  .shape.light .num { color: var(--blue-700); text-shadow: none; }
+  .shape.dark .t { color: #fff; } .shape.dark .h { color: rgba(255,255,255,.88); }
+  .shape.pink .t { color: #9b2c5c; } .shape.pink .h { color: #8a4a66; }
+  .fofo-btn { position: absolute; z-index: 14; padding: 0; border: 0; background: none; }
+  .fofo-btn svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 26px rgba(30,60,160,.35)); }
+  .fofo-say { display: none; }
+  .item { position: absolute; z-index: 9; }
+  .item svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 12px 16px rgba(20,60,130,.3)); }
+  .foot { position: absolute; left: 0; right: 0; top: 1268px; z-index: 20; text-align: center; color: #fff; font-weight: 800; font-size: 22px; letter-spacing: .24em; text-transform: uppercase; text-shadow: 0 2px 8px rgba(14,60,140,.3); }
+</style>
+</head>
+<body>
+<section class="post" id="route">
+  <div class="curl"></div>
+  <div class="abs" style="left:0;right:0;top:64px;text-align:center;z-index:25"><span class="kicker">✦ before you trust a GLP-1 post</span></div>
+  <h1 class="abs" style="left:0;right:0;top:118px;z-index:25">scroll smarter</h1>
+  <div class="abs" style="left:640px;top:268px;z-index:26;rotate:-4deg"><span class="stamp">the route ✦</span></div>
+
+  <!-- The winding paper strip: shadow, paper, then a faint inner edge -->
+  <svg class="route" viewBox="0 0 1080 1350" aria-hidden="true">
+    <defs>
+      <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef5fd"/></linearGradient>
+    </defs>
+    <g style="rotate:-1.5deg;transform-origin:540px 760px">
+      <path d="M 40 470 H 850 A 140 140 0 0 1 850 750 H 200 A 140 140 0 0 0 200 1030 H 1060" fill="none" stroke="rgba(14,60,140,.22)" stroke-width="186" transform="translate(0 14)"/>
+      <path d="M 40 470 H 850 A 140 140 0 0 1 850 750 H 200 A 140 140 0 0 0 200 1030 H 1060" fill="none" stroke="#9fcdf6" stroke-width="186"/>
+      <path d="M 40 470 H 850 A 140 140 0 0 1 850 750 H 200 A 140 140 0 0 0 200 1030 H 1060" fill="none" stroke="url(#paper)" stroke-width="172"/>
+      <path d="M 40 470 H 850 A 140 140 0 0 1 850 750 H 200 A 140 140 0 0 0 200 1030 H 1060" fill="none" stroke="#dcebfa" stroke-width="3" stroke-dasharray="2 14" transform="translate(0 72)"/>
+    </g>
+  </svg>
+
+  <!-- Row 1 -->
+  <div class="tile" style="left:62px;top:380px"><span class="num">1</span><p class="t">Pause</p><p class="h">before you save</p></div>
+  <span class="sep" style="left:258px;top:390px"></span>
+  <div class="tile" style="left:262px;top:378px"><span class="num">2</span><p class="t">Who's posting?</p><p class="h">story, brand or pro</p></div>
+  <span class="sep" style="left:458px;top:386px"></span>
+  <div class="tile" style="left:462px;top:373px"><span class="num">3</span><p class="t">Check the creds</p><p class="h">outside the app</p></div>
+  <span class="sep" style="left:658px;top:381px"></span>
+  <div class="tile" style="left:662px;top:368px"><span class="num">4</span><p class="t">Spot the #ad</p><p class="h">codes, "link in bio"</p></div>
+
+  <!-- Right turn: star -->
+  <div class="shape pink" style="left:842px;top:478px;width:236px;height:236px;rotate:8deg">
+    <svg viewBox="0 0 100 100"><path d="M50 4 L62 34 L95 36 L69 57 L78 90 L50 72 L22 90 L31 57 L5 36 L38 34 Z" fill="#ffc9de" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+    <div class="in" style="padding-top:22px"><span class="num" style="font-size:52px">5</span><p class="t" style="font-size:16px">Read the<br>fine print</p></div>
+  </div>
+
+  <!-- Row 2 (right to left) -->
+  <div class="shape" style="left:590px;top:636px;width:250px;height:226px;rotate:-5deg">
+    <svg viewBox="0 0 120 108"><path d="M60 102C14 72 2 48 6 28 10 9 32 2 46 12c6 4 10 10 14 16 4-6 8-12 14-16 14-10 36-3 40 16 4 20-8 44-54 74Z" fill="#c8b5f3" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+    <div class="in" style="padding:0 46px 18px"><span class="num" style="font-size:54px">6</span><p class="t" style="font-size:16px;color:#3a2a72">What's missing?</p><p class="h" style="font-size:13.5px;color:#4b3d80">risks, who it's for</p></div>
+  </div>
+  <div class="shape light" style="left:300px;top:654px;width:290px;height:190px;rotate:4deg">
+    <svg viewBox="0 0 120 64"><path d="M14 60C-1 60-2 39 13 37 11 20 33 12 43 25 47 7 75 5 80 24 88 13 108 17 106 35 121 35 123 60 108 60Z" fill="#fff" stroke="#9fcdf6" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <div class="in" style="padding:34px 40px 0"><span class="num" style="font-size:50px">7</span><p class="t" style="font-size:16px">Find the source</p></div>
+  </div>
+
+  <!-- Left turn: blue badge -->
+  <div class="shape dark" style="left:-6px;top:786px;width:224px;height:224px;rotate:-6deg">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="url(#bb)" stroke="#fff" stroke-width="4"/><defs><linearGradient id="bb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5db4ff"/><stop offset="1" stop-color="#1458b0"/></linearGradient></defs></svg>
+    <div class="in" style="padding:0 34px"><span class="num" style="font-size:52px">8</span><p class="t" style="font-size:16px">Ask a real person</p><p class="h" style="font-size:13px">doctor or pharmacist</p></div>
+  </div>
+
+  <!-- Row 3 -->
+  <div class="tile" style="left:262px;top:948px"><span class="num">9</span><p class="t">Tune your feed</p><p class="h">"not interested"</p></div>
+  <span class="sep" style="left:458px;top:958px"></span>
+  <div class="tile" style="left:462px;top:954px"><span class="num">10</span><p class="t">Share the facts</p><p class="h">#FactOverFeed</p></div>
+
+  <!-- Finish: burst sticker -->
+  <div class="shape dark" style="left:690px;top:880px;width:300px;height:300px;rotate:-10deg">
+    <svg viewBox="0 0 100 100"><path d="M50 2 58 20 76 8 76 29 97 30 85 47 99 62 79 68 84 89 64 82 54 99 44 82 24 91 27 70 6 64 19 48 6 31 27 30 25 9 43 20Z" fill="#2b9bff" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg>
+    <div class="in" style="padding:0 70px"><span class="num" style="font-size:58px">✓</span><p class="t" style="font-size:19px">Checked!</p><p class="h" style="font-size:14px">fact over feed</p></div>
+  </div>
+
+  <!-- Stickers -->
+  <span class="item" data-grocery="tomato" style="left:228px;top:612px;width:74px;rotate:-12deg"></span>
+  <button class="fofo-btn" data-pose="phone" style="left:30px;top:1110px;width:170px"></button>
+
+  <p class="foot">fact over feed ✦ check before you trust</p>
+</section>
+
+<script src="../docs/script.js"></script>
+<script>
+{ // own scope: the site script already declares CLOUD, HEART and SPARK
+  const C = 'M12 56C-2 56-3 36 12 35 10 19 31 12 41 24 45 7 73 5 78 23 86 13 106 17 104 34 119 34 121 56 106 56Z';
+  const H = 'M60 56C22 33 25 7 45 8c8 .5 12 6 15 11 3-5 7-10.5 15-11 20-1 23 25-15 48Z';
+  const S = 'M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z';
+  const post = document.getElementById('route');
+  const add = (cls, vb, d, css, extra = '') => post.insertAdjacentHTML('beforeend', `<svg class="${cls}" viewBox="${vb}" style="${css}" aria-hidden="true"><path d="${d}"/>${extra}</svg>`);
+  [[840, 40, 230], [-60, 270, 210], [900, 1150, 230], [-60, 1190, 170]].forEach(([x, y, w]) => add('cloud', '0 0 120 60', C, `left:${x}px;top:${y}px;width:${w}px`));
+  [[60, 250, 80], [960, 330, 70]].forEach(([x, y, w]) => add('cloud heart', '0 0 120 60', H, `left:${x}px;top:${y}px;width:${w}px`));
+  [[150, 40, 36], [1000, 200, 42], [60, 640, 30], [560, 600, 34], [1010, 820, 30], [560, 870, 28], [640, 1200, 40], [300, 1190, 30]].forEach(([x, y, s], i) =>
+    add('twinkle' + (i % 3 === 1 ? ' lav' : ''), '0 0 100 100', S, `left:${x}px;top:${y}px;width:${s}px;height:${s}px`, i % 3 === 0 ? `<path class="glint" d="${S}" transform="rotate(45 50 50) scale(.6) translate(33 33)"/>` : ''));
+}
+</script>
+</body>
+</html>
